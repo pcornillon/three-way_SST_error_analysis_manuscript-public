@@ -1,0 +1,14 @@
+rows 2484326
+distinct buoy observations 2475343; used more than once 8108 (rows in them 17091)
+distinct (orbit, L2eqa cell) 706398; shared by >1 row 549251 (rows 2327179)
+(3-deg cell, orbit) groups 447254; rows per group: mean 5.55 median 6; share of rows in groups of >=2: 0.99
+groups with >=2 rows: 418751; distinct buoy positions per group median 4; groups with only 1 distinct position 0.00
+time spread of buoy obs within group (h): median 4.70, 90th pct 5.25
+time_diff_hours: median |dt| 1.45, max 3.00; distance_km median 4.02 max 7.35
+platform 3 (moored) share: all rows 0.12
+219 cells; median half-width A / M / B
+  single matchups      0.0193 0.0213 0.0219
+  satellite cell       0.0412 0.0446 0.0454
+  whole orbit          0.0463 0.0498 0.0499
+rows if one per satellite cell: 706398 of 2484326
+global sigma all rows 0.3206 0.2685 0.2323; one row per satellite cell (first) 0.3187 0.2694 0.2438

@@ -1,0 +1,142 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+
+################ 1. iter_sigma_sweep ################
+clip 1.5: 71 iter  N        42  sigA 0.0004  sigM NaN  sigB 0.2423  boot SD 0.0008 0.0008 0.0178
+clip 1.6: 109 iter  N        84  sigA NaN  sigM 0.0007  sigB 0.2346  boot SD 0.0008 0.0008 0.0209
+clip 1.7: 284 iter  N      1491  sigA 0.0029  sigM NaN  sigB 0.2779  boot SD 0.0015 0.0016 0.0077
+clip 1.8: 78 iter  N    262697  sigA 0.1268  sigM 0.1021  sigB 0.2759  boot SD 0.0004 0.0004 0.0006
+clip 1.9: 47 iter  N    361697  sigA 0.1860  sigM 0.1493  sigB 0.2669  boot SD 0.0004 0.0005 0.0006
+clip 2.0: 29 iter  N    410885  sigA 0.2217  sigM 0.1788  sigB 0.2599  boot SD 0.0004 0.0005 0.0006
+clip 2.1: 22 iter  N    438903  sigA 0.2458  sigM 0.1992  sigB 0.2540  boot SD 0.0004 0.0005 0.0006
+clip 2.2: 19 iter  N    456462  sigA 0.2630  sigM 0.2148  sigB 0.2494  boot SD 0.0004 0.0005 0.0006
+clip 2.3: 17 iter  N    468438  sigA 0.2765  sigM 0.2272  sigB 0.2455  boot SD 0.0004 0.0005 0.0006
+clip 2.4: 15 iter  N    476498  sigA 0.2865  sigM 0.2371  sigB 0.2425  boot SD 0.0004 0.0005 0.0008
+clip 2.5: 11 iter  N    482321  sigA 0.2946  sigM 0.2453  sigB 0.2400  boot SD 0.0005 0.0005 0.0007
+clip 2.6: 14 iter  N    486366  sigA 0.3007  sigM 0.2518  sigB 0.2379  boot SD 0.0005 0.0005 0.0007
+clip 2.7:  9 iter  N    489456  sigA 0.3060  sigM 0.2572  sigB 0.2363  boot SD 0.0005 0.0006 0.0007
+clip 2.8:  9 iter  N    491899  sigA 0.3106  sigM 0.2620  sigB 0.2349  boot SD 0.0005 0.0006 0.0007
+clip 2.9:  9 iter  N    493732  sigA 0.3142  sigM 0.2661  sigB 0.2337  boot SD 0.0005 0.0006 0.0007
+clip 3.0:  9 iter  N    495187  sigA 0.3171  sigM 0.2699  sigB 0.2327  boot SD 0.0005 0.0006 0.0007
+clip 3.1:  8 iter  N    496370  sigA 0.3196  sigM 0.2733  sigB 0.2319  boot SD 0.0005 0.0006 0.0007
+clip 3.2:  9 iter  N    497305  sigA 0.3218  sigM 0.2763  sigB 0.2311  boot SD 0.0006 0.0007 0.0007
+clip 3.3:  8 iter  N    498020  sigA 0.3235  sigM 0.2787  sigB 0.2306  boot SD 0.0006 0.0006 0.0008
+clip 3.4:  7 iter  N    498626  sigA 0.3252  sigM 0.2809  sigB 0.2301  boot SD 0.0006 0.0007 0.0008
+clip 3.5:  6 iter  N    499098  sigA 0.3265  sigM 0.2828  sigB 0.2297  boot SD 0.0006 0.0007 0.0008
+clip 3.6:  6 iter  N    499534  sigA 0.3277  sigM 0.2848  sigB 0.2293  boot SD 0.0006 0.0007 0.0008
+clip 3.7:  6 iter  N    499912  sigA 0.3287  sigM 0.2867  sigB 0.2289  boot SD 0.0006 0.0007 0.0008
+clip 3.8:  5 iter  N    500252  sigA 0.3298  sigM 0.2884  sigB 0.2285  boot SD 0.0006 0.0007 0.0007
+clip 3.9:  6 iter  N    500531  sigA 0.3306  sigM 0.2900  sigB 0.2282  boot SD 0.0006 0.0007 0.0008
+clip 4.0:  6 iter  N    500775  sigA 0.3313  sigM 0.2915  sigB 0.2279  boot SD 0.0006 0.0007 0.0007
+wrote ISSUE_ANALYSES/figure_label_typesetting/hat_2026-11-12/iter_sigma_sweep.pdf
+TIME iter_sigma_sweep 0.1 min
+
+################ 2. wind_matched_day_night ################
+
+=== sigma_AMSR-E vs wind, -90 to 90, day >= 6 m/s, night >= 0 m/s ===
+     0-2    night sd(A-M) 0.425  sd(A-B) 0.395  sd(M-B) 0.378
+     0-2     day NaN (n=0)  night 0.311 (n=20007)  dayNoR6 NaN (n=0)   gap NaN -> NaN   | MODIS day NaN night 0.289 | buoy day NaN night 0.244
+     2-4    night sd(A-M) 0.409  sd(A-B) 0.368  sd(M-B) 0.374
+     2-4     day NaN (n=0)  night 0.286 (n=45601)  dayNoR6 NaN (n=0)   gap NaN -> NaN   | MODIS day NaN night 0.293 | buoy day NaN night 0.231
+     4-6    night sd(A-M) 0.396  sd(A-B) 0.353  sd(M-B) 0.362
+     4-6     day NaN (n=0)  night 0.275 (n=78288)  dayNoR6 NaN (n=0)   gap NaN -> NaN   | MODIS day NaN night 0.286 | buoy day NaN night 0.222
+     6-8    day   sd(A-M) 0.414  sd(A-B) 0.377  sd(M-B) 0.353
+     6-8    night sd(A-M) 0.406  sd(A-B) 0.376  sd(M-B) 0.348
+     6-8     day 0.308 (n=114284)  night 0.303 (n=83581)  dayNoR6 0.308 (n=114284)   gap +0.004 -> +0.004   | MODIS day 0.277 night 0.269 | buoy day 0.218 night 0.221
+     8-10   day   sd(A-M) 0.421  sd(A-B) 0.408  sd(M-B) 0.349
+     8-10   night sd(A-M) 0.415  sd(A-B) 0.409  sd(M-B) 0.344
+     8-10    day 0.333 (n=62882)  night 0.333 (n=50505)  dayNoR6 0.333 (n=62882)   gap +0.001 -> +0.001   | MODIS day 0.258 night 0.248 | buoy day 0.236 night 0.238
+    10-12   day   sd(A-M) 0.451  sd(A-B) 0.472  sd(M-B) 0.367
+    10-12   night sd(A-M) 0.443  sd(A-B) 0.474  sd(M-B) 0.357
+    10-12    day 0.382 (n=15175)  night 0.383 (n=14076)  dayNoR6 0.382 (n=15175)   gap -0.002 -> -0.002   | MODIS day 0.239 night 0.222 | buoy day 0.278 night 0.280
+    12-14   day   sd(A-M) 0.485  sd(A-B) 0.537  sd(M-B) 0.366
+    12-14   night sd(A-M) 0.476  sd(A-B) 0.530  sd(M-B) 0.358
+    12-14    day 0.442 (n=3468)  night 0.435 (n=3478)  dayNoR6 0.442 (n=3468)   gap +0.006 -> +0.006   | MODIS day 0.201 night 0.192 | buoy day 0.305 night 0.303
+    14-20   day   sd(A-M) 0.506  sd(A-B) 0.583  sd(M-B) 0.373
+    14-20   night sd(A-M) 0.509  sd(A-B) 0.559  sd(M-B) 0.328
+    14-20    day 0.478 (n=1566)  night 0.481 (n=1901)  dayNoR6 0.478 (n=1566)   gap -0.003 -> -0.003   | MODIS day 0.165 night 0.166 | buoy day 0.334 night 0.283
+  wrote ISSUE_ANALYSES/figure_label_typesetting/hat_2026-11-12/wind_matched_day_night.pdf
+
+TIME wind_matched_day_night 0.1 min
+
+################ 3. cloud_proximity ################
+    n3x3_nan    N_preclip      N_perbin             sigma_perbin                           sd_perbin                    N_pooled             sigma_pooled              sd_pooled 
+    ________    __________    __________    _____________________________    ______________________________________    __________    _____________________________    ___________
+
+       0        5.0272e+05    4.9519e+05    0.31709    0.26994    0.23272     0.0005156    0.00062218    0.00071246    4.9737e+05    0.32119    0.27763    0.23127    0    0    0
+       1        1.7182e+05      1.69e+05    0.32188    0.27955     0.2336    0.00085164    0.00093099     0.0011403     1.695e+05    0.32472    0.28433    0.23234    0    0    0
+       2        1.3027e+05    1.2813e+05    0.33071    0.29016    0.23962    0.00098015     0.0010987     0.0013601    1.2830e+05    0.33231    0.29198    0.23928    0    0    0
+       3        1.1533e+05    1.1334e+05    0.34121    0.29971    0.24764     0.0011674      0.001204        0.0014    1.1326e+05    0.34085    0.29825    0.24787    0    0    0
+       4             96800         95176    0.34528    0.31277    0.25041     0.0011741     0.0013269     0.0015438         94862    0.34273    0.30694    0.25147    0    0    0
+       5             86181         84621    0.34699     0.3222    0.25728     0.0013831     0.0014189     0.0015228         84264    0.34383    0.31472    0.25849    0    0    0
+       6             79010         77630    0.35148    0.33612    0.25913     0.0013015      0.001598     0.0019075         77101    0.34544    0.32508    0.26201    0    0    0
+       7             75551         74138    0.34931    0.35614    0.26516      0.001426     0.0016558     0.0016676         73344    0.34105      0.338    0.26818    0    0    0
+       8             58870         57771    0.34392    0.37437     0.2721      0.001698     0.0017872     0.0020785         57077    0.33634    0.35274    0.27555    0    0    0
+       9             96917         94937    0.33712    0.42171    0.28274     0.0013106     0.0015086     0.0017281         93036    0.32457    0.38642    0.28719    0    0    0
+
+wrote ISSUE_ANALYSES/figure_label_typesetting/hat_2026-11-12/cloud_proximity.pdf
+TIME cloud_proximity 0.1 min
+
+################ 4. spatial_sigma ################
+cells with N >= 200: 746 (of 1433 occupied); matchups in them 441021 of 495187
+cells with a NaN (negative-variance) sigma: A 0  M 2  B 0
+median cell sigma: A 0.292  M 0.238  B 0.215
+[Warning: Vectorized content might take a long time to create, or it might
+contain unexpected results. Set 'ContentType' to 'image' for better
+performance. <a href="matlab:warning('off',
+'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see this
+message again.] 
+wrote ISSUE_ANALYSES/figure_label_typesetting/hat_2026-11-12/spatial_sigma.pdf
+TIME spatial_sigma 0.4 min
+
+################ 5. hovmoller_profiles ################
+month x lat bins: 1013 occupied, 680 with N >= 200 (468997 matchups of 495187)
+wrote ISSUE_ANALYSES/figure_label_typesetting/hat_2026-11-12/hovmoller_zonal.pdf
+TIME hovmoller_profiles 0.1 min
+
+################ 6. sigma_sst_wind_map ################
+pcmask1c: 494999 matchups binned, 106 bins with N >= 200 (491860 matchups)
+wrote ISSUE_ANALYSES/figure_label_typesetting/hat_2026-11-12/sigma_sst_wind_map_amsre_modis_buoy.pdf
+TIME sigma_sst_wind_map 0.0 min
+
+################ 7. sigma_vs_3x3_spread ################
+generation pcmask1c: 495187 matchups, 495187 with a finite 3x3 spread
+spread quantile edges (degC): 0.005 0.051 0.068 0.083 0.098 0.116 0.136 0.163 0.203 0.277 4.331 
+spread               N  median | sigma A  M  buoy      | boot SD A M buoy
+0.005-0.051    49518   0.041 | 0.314 0.235 0.148 | 0.0013 0.0015 0.0018
+0.051-0.068    49519   0.060 | 0.309 0.240 0.163 | 0.0014 0.0015 0.0017
+0.068-0.083    49519   0.075 | 0.310 0.241 0.171 | 0.0013 0.0015 0.0016
+0.083-0.098    49519   0.090 | 0.310 0.250 0.180 | 0.0014 0.0014 0.0016
+0.098-0.116    49518   0.107 | 0.309 0.255 0.190 | 0.0013 0.0015 0.0017
+0.116-0.136    49518   0.125 | 0.314 0.258 0.200 | 0.0013 0.0014 0.0015
+0.136-0.163    49520   0.149 | 0.315 0.266 0.220 | 0.0015 0.0015 0.0018
+0.163-0.203    49519   0.181 | 0.316 0.277 0.238 | 0.0015 0.0016 0.0016
+0.203-0.277    49518   0.233 | 0.321 0.293 0.276 | 0.0016 0.0016 0.0019
+0.277-4.331    49519   0.362 | 0.336 0.330 0.425 | 0.0020 0.0022 0.0026
+range over deciles: A 0.027  M 0.094  buoy 0.278
+wrote ISSUE_ANALYSES/figure_label_typesetting/hat_2026-11-12/sigma_vs_3x3_spread.pdf
+TIME sigma_vs_3x3_spread 0.1 min
+
+################ 8. latband_sigma_across_track ################
+swath side: 11201 day orbits usable; d(lon)/d(col) > 0 in 0.9 %, median -0.1021 deg/px
+matchups with all of A, B, Mc, Me finite: 495187; of those, 1 km M1 not finite: 3
+
+-- all filtered matchups: pooled sigma A / M / B, convolved | L2eqa | 1 km; sigma_M min-max over column bins
+70°S–40°S N   35468 | conv 0.4265 0.1853 0.3185 | L2eqa 0.4857 0.2092 0.2178 | 1km 0.5012 0.2334 0.1794 | sigM conv 0.1414-0.2207 L2eqa 0.1685-0.2537 1km 0.1965-0.2848
+40°S–15°S N  119029 | conv 0.3228 0.2281 0.2413 | L2eqa 0.3583 0.2588 0.1845 | 1km 0.3686 0.3006 0.1629 | sigM conv 0.1916-0.3217 L2eqa 0.2182-0.3593 1km 0.2609-0.3881
+15°S–15°N N  166169 | conv 0.2699 0.2994 0.1465 | L2eqa 0.2757 0.3317 0.1352 | 1km 0.2778 0.3771 0.1309 | sigM conv 0.2653-0.3881 L2eqa 0.2881-0.4356 1km 0.3359-0.4703
+15°N–40°N N  146198 | conv 0.2997 0.2866 0.2533 | L2eqa 0.3318 0.3194 0.2095 | 1km 0.3421 0.3595 0.1923 | sigM conv 0.2488-0.3846 L2eqa 0.2731-0.4310 1km 0.3151-0.4645
+40°N–80°N N   28320 | conv 0.4186 0.2443 0.3370 | L2eqa 0.4809 0.2803 0.2399 | 1km 0.4980 0.3091 0.2020 | sigM conv 0.2076-0.2979 L2eqa 0.2350-0.3226 1km 0.2582-0.3535
+largest per-bin sigma A / M / B over all regions and fields: 0.5518 0.4703 0.3756 (axis top 0.6)
+[Warning: Vectorized content might take a long time to create, or it might
+contain unexpected results. Set 'ContentType' to 'image' for better
+performance. <a href="matlab:warning('off',
+'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see this
+message again.] 
+wrote ISSUE_ANALYSES/figure_label_typesetting/hat_2026-11-12/appendix/appendix_region_sigma_profiles.pdf
+[Warning: Vectorized content might take a long time to create, or it might
+contain unexpected results. Set 'ContentType' to 'image' for better
+performance. <a href="matlab:warning('off',
+'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see this
+message again.] 
+wrote ISSUE_ANALYSES/figure_label_typesetting/hat_2026-11-12/latband_sigma_across_track.pdf
+TIME latband_sigma_across_track 0.3 min

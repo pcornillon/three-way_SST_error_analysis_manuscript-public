@@ -1,0 +1,9 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+Generation pcmask, pre-clip rows 2521372; max |stored M_cs - recomputed| 0 degC
+Correction -dT_cs: mean +0.1991  SD 0.0466  min +0.1413  max +0.4400 degC
+
+configuration                          N  iter |    sigA    sigM    sigB | mean M-B mean A-M
+(a) corrected, own clip          2484326     9 |  0.3206  0.2685  0.2323 |  -0.0002  -0.0305
+(b) uncorrected, own clip        2484701     8 |  0.3207  0.2726  0.2320 |  -0.1995  +0.1690
+(c) uncorrected, rows of (a)     2484326   NaN |  0.3208  0.2723  0.2320 |  -0.1994  +0.1687
+Rows in (a) not (b): 1685; in (b) not (a): 2060

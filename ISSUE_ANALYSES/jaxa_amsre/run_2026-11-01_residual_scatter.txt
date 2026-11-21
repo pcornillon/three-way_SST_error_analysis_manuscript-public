@@ -1,0 +1,19 @@
+jaxa pre-clip rows: 2598959
+all   N 2378981  RSS-buoy -0.031 +/- 0.406  JAXA-buoy +0.052 +/- 0.401  r 0.637  JAXA-RSS +0.084, SD 0.343, robust SD 0.320
+day   N 940236  RSS-buoy -0.017 +/- 0.419  JAXA-buoy +0.070 +/- 0.402  r 0.628  JAXA-RSS +0.087, SD 0.354, robust SD 0.327
+night N 1438745  RSS-buoy -0.041 +/- 0.397  JAXA-buoy +0.040 +/- 0.399  r 0.644  JAXA-RSS +0.081, SD 0.336, robust SD 0.316
+least squares, JAXA-buoy on RSS-buoy: slope 0.629, intercept +0.072
+  RSS-buoy on JAXA-buoy, as dy/dx: slope 1.550;  major axis: slope 0.981
+outside +/-3 degC on either axis: 119 (0.005%)
+Saved ISSUE_ANALYSES/jaxa_amsre/figures/jaxa_vs_rss_minus_buoy.pdf and .png
+
+ans = 
+
+  struct with fields:
+
+          all: [1×1 struct]
+          day: [1×1 struct]
+        night: [1×1 struct]
+          fit: [1×1 struct]
+    n_outside: 119
+

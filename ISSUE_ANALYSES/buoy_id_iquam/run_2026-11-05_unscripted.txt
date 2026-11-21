@@ -1,0 +1,49 @@
+generation pcmask1c
+study period 2002-09 to 2011-08 (D66)
+
+#### platform
+type          N    sd(A-B)  sd(M-B)  | clipped within type: sd(A-B)  sd(M-B)
+   1     118767     0.863    0.862  |                      0.857    0.840
+   2     451977     0.415    0.395  |                      0.402    0.360
+   3      50750     0.295    0.353  |                      0.291    0.320
+   4      27472     0.589    0.542  |                      0.575    0.519
+   5      22855     0.430    0.409  |                      0.420    0.376
+   7        559     0.499    0.456  |                      0.472    0.430
+TIME platform 11.4 min
+
+#### unique
+raw:      75050376 rows, 64253118 buoy observations, 1.1680 per observation, 13.75 % on >1 orbit
+filtered: 495187 rows, 495141 buoy observations, 1.0001 per observation, 0.01 % on >1 orbit
+TIME unique 13.2 min
+
+#### bootstrap
+B = 1000, N = 495187
+95% CI width: A 0.0018  M 0.0020  B 0.0025 degC (bootstrap sd 0.0005 0.0005 0.0007)
+TIME bootstrap 0.7 min
+
+#### bounds
+recovered sigma A 0.3171  M 0.2699  B 0.2327;  sd(A-B) 0.3933  sd(M-B) 0.3564
+c <= 0.0542 degC^2: sigma_A <= 0.3933  sigma_M <= 0.3564  r_AM <= 0.3863
+buoy 0.15 degC: c <= 0.0317: sigma_A <= 0.3636  sigma_M <= 0.3233  r_AM <= 0.2693
+TIME bounds 0.0 min
+
+#### lenient
+NaN <= 0: pre-clip 502719, post-clip 495187 (9 iterations); sigma 0.3171  0.2699  0.2327
+NaN <= 4: pre-clip 1016942, post-clip 1000566 (12 iterations); sigma 0.3248  0.2838  0.2375
+TIME lenient 0.0 min
+
+#### spread
+R1:  118 bins, per-bin sigma(A-B) 0.383-0.623, sd 0.0537
+R2:  200 bins, per-bin sigma(A-B) 0.271-0.385, sd 0.0302
+R3:  384 bins, per-bin sigma(A-B) 0.338-0.678, sd 0.0683
+R4:  210 bins, per-bin sigma(A-B) 0.268-0.440, sd 0.0362
+R5:  116 bins, per-bin sigma(A-B) 0.367-0.692, sd 0.0577
+years 2002-2011, bins with >= 10 matchups: 1028 (1028 inside a region)
+mean within-region sd 0.0492   whole occupied grid sd 0.0997   R3 0.338-0.678
+TIME spread 0.0 min
+
+#### windmatch
+60S-10S: 176404 matchups; R6 holds 0.0 % of them (0.0 % of daytime; 0.0 % of those >= 6 m/s)
+mean wind day - night: 1.80 m/s overall, 1.82 m/s averaged over the 12 monthly differences
+TIME windmatch 0.0 min
+Elapsed time is 1518.245273 seconds.

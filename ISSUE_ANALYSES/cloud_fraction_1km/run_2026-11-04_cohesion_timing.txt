@@ -1,0 +1,12 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+6122354 matchups in 46006 orbits; budget 9.00 h, cap 20 orbits
+skip AQUA_MODIS_orbit_013401_20041109T115205_L2_SST-URI_24-2.nc4: Index exceeds array bounds.
+    10 orbits,     231 s, 23.13 s per orbit (wall)
+    20 orbits,     295 s, 14.76 s per orbit (wall)
+done: 20 orbits, 2747 matchups, 295 s
+rows 2747, finite Cu 2700
+numchk median 1.000 mean 1.0000 share==1 1.000 min 1.000
+|f1fp-ffp| median 0.0066 90pct 0.0138
+Cu 0.916 0.951 0.980; C1u 0.910 0.964 0.988; C2u 0.721 0.876 0.966; cohP 0.912 0.950 0.984
+corr(Cu,cohP) 0.937 corr(Cu,ffp) 0.260 corr(kappa,ffp) -0.461
+sec/orbit serial median 6.50

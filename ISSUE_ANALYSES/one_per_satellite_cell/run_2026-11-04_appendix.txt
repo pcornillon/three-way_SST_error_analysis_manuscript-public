@@ -1,0 +1,16 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+
+################ 12. latband_sigma_across_track ################
+swath side: 14702 day orbits usable; d(lon)/d(col) > 0 in 1.4 %, median -0.1024 deg/px
+matchups with all of A, B, Mc, Me finite: 706326; of those, 1 km M1 not finite: 4
+
+-- all filtered matchups: pooled sigma A / M / B, convolved | L2eqa | 1 km; sigma_M min-max over column bins
+70°S–40°S N   53323 | conv 0.4285 0.1820 0.3277 | L2eqa 0.4893 0.2127 0.2272 | 1km 0.5068 0.2362 0.1849 | sigM conv 0.1244-0.2326 L2eqa 0.1586-0.2607 1km 0.1895-0.2880
+40°S–15°S N  170454 | conv 0.3249 0.2266 0.2463 | L2eqa 0.3605 0.2599 0.1906 | 1km 0.3717 0.3018 0.1677 | sigM conv 0.1916-0.3218 L2eqa 0.2197-0.3599 1km 0.2612-0.3883
+15°S–15°N N  226934 | conv 0.2694 0.2977 0.1508 | L2eqa 0.2753 0.3303 0.1398 | 1km 0.2774 0.3750 0.1356 | sigM conv 0.2653-0.3892 L2eqa 0.2862-0.4376 1km 0.3343-0.4752
+15°N–40°N N  213541 | conv 0.3013 0.2857 0.2566 | L2eqa 0.3334 0.3207 0.2133 | 1km 0.3439 0.3605 0.1959 | sigM conv 0.2446-0.3816 L2eqa 0.2765-0.4245 1km 0.3180-0.4558
+40°N–80°N N   42070 | conv 0.4224 0.2429 0.3429 | L2eqa 0.4854 0.2839 0.2458 | 1km 0.5033 0.3120 0.2066 | sigM conv 0.2041-0.2950 L2eqa 0.2390-0.3251 1km 0.2588-0.3536
+largest per-bin sigma A / M / B over all regions and fields: 0.5500 0.4752 0.3898 (axis top 0.6)
+wrote ISSUE_ANALYSES/one_per_satellite_cell/figures/_raw/appendix/appendix_region_sigma_profiles.pdf
+wrote ISSUE_ANALYSES/one_per_satellite_cell/figures/_raw/latband_sigma_across_track.pdf
+TIME latband_sigma_across_track 0.4 min

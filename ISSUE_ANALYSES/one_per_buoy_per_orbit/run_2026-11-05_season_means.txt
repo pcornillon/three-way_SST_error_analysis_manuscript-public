@@ -1,0 +1,88 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+band        N_win  N_sum  wind win-sum  SST win-sum
+ -70  -60      32    229  -0.25  -1.40
+ -60  -50    1837   3523  +0.70  -2.08
+ -50  -40    4583   8807  +1.19  -3.27
+ -40  -35    3632   6758  +1.66  -4.13
+ -35  -30    4976  10336  +1.35  -4.27
+  30   35    5067  12338  +2.14  -6.01
+  35   40    2479   8785  +2.48  -7.49
+  40   50    3190   5827  +2.32  -8.66
+  50   60    1100   1585  +2.10  -4.12
+  60   70     488   1071  +2.02  -3.48
+  70   80     305    930  +3.54  -1.57
+
+--------------------------------------------------------------------------------
+          Segmentation violation detected at 2026-11-05 15:10:46 -0500
+--------------------------------------------------------------------------------
+
+Configuration:
+  Crash Decoding           : Disabled - No sandbox or build area path
+  Crash Mode               : continue (default)
+  Default Encoding         : UTF-8
+  Deployed                 : false
+  Graphics Driver          : Uninitialized hardware 
+  MATLAB Architecture      : maca64
+  MATLAB Entitlement ID    : 6232403
+  MATLAB Root              : /Applications/MATLAB_R2025b.app
+  MATLAB Version           : 25.2.0.2998904 (R2025b)
+  OpenGL                   : hardware
+  Operating System         : Mac OS Version 14.7.1 (Build 23H222)
+  Process ID               : 8213
+  Processor ID             : ABI64 ARM ARM64E
+  Session Key              : 86sykxn9b22x6sdii3wazm80m
+  Window System            : Quartz
+
+Fault Count: 1
+
+
+Abnormal termination:
+Segmentation violation
+
+Current Thread: 'GTP_6' id 0x1711e3000
+
+Register State (from fault):
+   X0 = 0000600006df5218   X1 = 00000001711e2b18
+   X2 = fffffffffffffff0   X3 = 000060000cf6c030
+   X4 = 000060000cf6c080   X5 = 0000000000000440
+   X6 = 000060000bf98440   X7 = 0000000000000000
+   X8 = 0000000000000000   X9 = 0000000000000000
+  X10 = 000000016adf1318  X11 = 00000000070069a0
+  X12 = 0000000000000000  X13 = 0000000000000000
+  X14 = 00000000cf048ffb  X15 = 00000000000007fb
+  X16 = 000000018983c4ec  X17 = 00000001fbd97d90
+  X18 = 0000000000000000  X19 = 000000016adf12c0
+  X20 = 0000000107323940  X21 = 000000016adf1000
+  X22 = 00000001711e2b38  X23 = 000000003b9aca00
+  X24 = 0000000000000000  X25 = 534255535f43494c
+  X26 = 000000016adf1300  X27 = 0000000107748000
+  X28 = 00000001711e2db8
+
+   FP = 00000001711e2bb0   LR = 686a80016adba260
+   SP = 00000001711e2ae0   PC = 000000016adba280
+
+ CPSR = 60001000
+
+
+Stack Trace (from fault):
+[  0] 0x00000001009ae820 /Applications/MATLAB_R2025b.app/bin/maca64/libmwfl.dylib+00010272 _ZN10foundation4core4diag15stacktrace_base7captureERKNS1_14thread_contextEm+00000064
+[  1] 0x00000001009b18bc /Applications/MATLAB_R2025b.app/bin/maca64/libmwfl.dylib+00022716 _ZN10foundation4core4test17terminate_handledERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE+00002208
+[  2] 0x00000001009b0d14 /Applications/MATLAB_R2025b.app/bin/maca64/libmwfl.dylib+00019732 _ZN10foundation4core4diag13terminate_logEPKcPK17__darwin_ucontext+00000140
+[  3] 0x0000000108329188 /Applications/MATLAB_R2025b.app/bin/maca64/libmwmcr.dylib+00479624 _Z19mnPrintErrorMessageRKNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE+00011664
+[  4] 0x00000001083270e0 /Applications/MATLAB_R2025b.app/bin/maca64/libmwmcr.dylib+00471264 _Z19mnPrintErrorMessageRKNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE+00003304
+[  5] 0x0000000108324a90 /Applications/MATLAB_R2025b.app/bin/maca64/libmwmcr.dylib+00461456 mnFatalSignalHandler+00000136
+[  6] 0x0000000189872584           /usr/lib/system/libsystem_platform.dylib+00017796 _sigtramp+00000056
+[  7] 0x000000016adba260 /Applications/MATLAB_R2025b.app/bin/maca64/ddux/ddux_matlab/ddux_matlab/mwddux_matlab.dylib+00205408 _ZN4ddux6matlab13LicenseLogger10initializeEv+00000148
+[  8] 0x0000000107736d64 /Applications/MATLAB_R2025b.app/bin/maca64/libmwddux.dylib+00060772 _ZN4ddux16getEntitlementIdEv+00022132
+[  9] 0x0000000100c13bfc /Applications/MATLAB_R2025b.app/bin/maca64/libmwfoundation_threadpool.dylib+00048124 _ZN10foundation10concurrent10threadpool6Thread7runTaskENSt3__110shared_ptrINS2_5StateEEEPNS1_11SharedQueueENS3_4pairINS9_INS3_8functionIFvvEEENS3_8optionalINS1_11stop_sourceEEEEEN7mwboost13intrusive_ptrINS1_11ClientQueueEEEEE+00000176
+[ 10] 0x0000000100c13500 /Applications/MATLAB_R2025b.app/bin/maca64/libmwfoundation_threadpool.dylib+00046336 _ZN10foundation10concurrent10threadpool6Thread16workerThreadProcEPS2_NSt3__110shared_ptrINS2_5StateEEENS5_INS1_11SharedQueueEEENS4_6chrono8durationIxNS4_5ratioILl1ELl1000EEEEE+00001992
+[ 11] 0x0000000100c1e6e0 /Applications/MATLAB_R2025b.app/bin/maca64/libmwfoundation_threadpool.dylib+00091872 _ZNK10foundation10concurrent10threadpool10ThreadPool22getPeakNumberOfThreadsEv+00022432
+[ 12] 0x0000000189841f94            /usr/lib/system/libsystem_pthread.dylib+00028564 _pthread_start+00000136
+[ 13] 0x000000018983cd34            /usr/lib/system/libsystem_pthread.dylib+00007476 thread_start+00000008
+
+** This crash report has been saved to disk as /Users/petercornillon/matlab_crash_dump.8213-1 **
+
+
+
+MATLAB is exiting because of fatal error
+/private/tmp/claude-502/-Users-petercornillon-Git-Repos-three-way-SST-error-analysis-manuscript/466d9cfa-0d5b-4e0d-b60d-f57f16a167af/scratchpad/run65.sh: line 3:  8213 Killed: 9               arch -arm64 /Applications/MATLAB_R2025b.app/bin/matlab -batch "addpath('ISSUE_ANALYSES/Matlab'); try, $1, catch e, disp(getReport(e)), end"

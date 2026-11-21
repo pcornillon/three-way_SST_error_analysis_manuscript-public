@@ -1,0 +1,5 @@
+pcmask1c, 5-degree cells with N >= 200: 746, matchups 441021
+identity check: max |cov - sigma_buoy_hat^2| over cells with a real sigma_buoy = 5.83e-16 degC^2 (746 cells)
+cov quantiles (min, 10, 50, 90 %, max): [0.00613 0.0178 0.0462 0.109 0.499] degC^2
+cells with cov < 0: 0 of 746 (matchups 0); with cov < 0.01: 11
+wrote ISSUE_ANALYSES/sign_of_cAM/figures/cell_covariance.pdf

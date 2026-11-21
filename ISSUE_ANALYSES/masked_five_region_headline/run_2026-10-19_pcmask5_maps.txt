@@ -1,0 +1,56 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+generation pcmask5, /Users/petercornillon/Data/three-way/PCC-matchups_natural_pcmask
+study period 2002-09 to 2011-08 (D66)
+
+################ 8. sigma_region_season_maps ################
+Loaded /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/pcmask5/region_season_three_way.mat
+
+=== Region x season sigma maps ===
+grid 29x63 bins, occupied across-track 5-25, along-track 3-59
+Equator at nadir: along-track row 15.00  (ascending / day)
+Equator at nadir: along-track row 46.18  (descending / night)
+[Warning: Vectorized content might take a long time to create, or it might
+contain unexpected results. Set 'ContentType' to 'image' for better
+performance. <a href="matlab:warning('off',
+'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see this
+message again.] 
+  wrote ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/sigma_region_season_maps_all.pdf
+AMSR-E  sigma range 0.266-0.422, colour scale [0.10 0.60]  (common)
+MODIS   sigma range 0.179-0.308, colour scale [0.10 0.60]  (common)
+buoy    sigma range 0.177-0.322, colour scale [0.10 0.60]  (common)
+
+TIME sigma_region_season_maps 0.9 min
+
+################ 9. sd_pairwise_region_season_maps ################
+Loaded /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/pcmask5/region_season_three_way.mat
+
+=== Region x season sigma maps ===
+grid 29x63 bins, occupied across-track 5-25, along-track 3-59
+Equator at nadir: along-track row 15.00  (ascending / day)
+Equator at nadir: along-track row 46.18  (descending / night)
+[Warning: Vectorized content might take a long time to create, or it might
+contain unexpected results. Set 'ContentType' to 'image' for better
+performance. <a href="matlab:warning('off',
+'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see this
+message again.] 
+  wrote ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/sd_pairwise_region_season_maps_all.pdf
+AMSR-E - buoy sigma range 0.321-0.522, colour scale [0.30 0.70]  (common)
+MODIS - buoy sigma range 0.321-0.412, colour scale [0.30 0.70]  (common)
+
+TIME sd_pairwise_region_season_maps 0.5 min
+
+################ 21. figures to manuscript names ################
+  ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/residual_distribution.pdf -> ISSUE_ANALYSES/masked_five_region_headline/figures/residual_distribution.pdf
+  ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/iter_sigma_sweep.pdf -> ISSUE_ANALYSES/masked_five_region_headline/figures/iter_sigma_sweep.pdf
+  ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/orbit_sigma_pair.pdf -> ISSUE_ANALYSES/masked_five_region_headline/figures/orbit_sigma_pair.pdf
+  ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/modis_3x3_range_hist.pdf -> ISSUE_ANALYSES/masked_five_region_headline/figures/modis_3x3_range.pdf
+  ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/wind_speed_stages13.pdf -> ISSUE_ANALYSES/masked_five_region_headline/figures/wind_speed.pdf
+  ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/wind_matched_day_night.pdf -> ISSUE_ANALYSES/masked_five_region_headline/figures/wind_matched_day_night.pdf
+  ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/cloud_proximity.pdf -> ISSUE_ANALYSES/masked_five_region_headline/figures/cloud_proximity.pdf
+  ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/spatial_sigma.pdf -> ISSUE_ANALYSES/masked_five_region_headline/figures/spatial_sigma.pdf
+  ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/hovmoller.pdf -> ISSUE_ANALYSES/masked_five_region_headline/figures/hovmoller.pdf
+  ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/sigma_region_season_maps_all.pdf -> ISSUE_ANALYSES/masked_five_region_headline/figures/sigma_region_season_maps.pdf
+  ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/sd_pairwise_region_season_maps_all.pdf -> ISSUE_ANALYSES/masked_five_region_headline/figures/sd_pairwise_region_season_maps.pdf
+  ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/sigma_appendix_pair.pdf -> ISSUE_ANALYSES/masked_five_region_headline/figures/sigma_scatter_pair.pdf
+  ISSUE_ANALYSES/masked_five_region_headline/figures/_raw/region_sigma_across_track.pdf -> ISSUE_ANALYSES/masked_five_region_headline/figures/region_sigma_across_track.pdf
+TIME figures to manuscript names 0.0 min

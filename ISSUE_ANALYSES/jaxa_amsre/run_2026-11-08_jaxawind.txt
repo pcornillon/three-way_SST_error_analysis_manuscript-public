@@ -1,0 +1,2127 @@
+generation jaxawind, /Users/petercornillon/Data/three-way/PCC-matchups_natural_jaxawind
+study period 2002-09 to 2011-08 (D66)
+
+################ 1. JAXA matchups, 2002-2011 ################
+build_jaxa_matchups: /Users/petercornillon/Data/three-way/PCC-matchups_natural_jaxawind/matchups_2002.parquet, 1606530 rows, 0.4 min
+  finite AMSR-E SST: RSS 416183, JAXA 514033, both 388085; wind masked 416183, unmasked 643734; JAXA with wind 514033
+build_jaxa_matchups: /Users/petercornillon/Data/three-way/PCC-matchups_natural_jaxawind/matchups_2003.parquet, 4037739 rows, 1.0 min
+  finite AMSR-E SST: RSS 1075947, JAXA 1319674, both 999636; wind masked 1075947, unmasked 1692764; JAXA with wind 1319674
+build_jaxa_matchups: /Users/petercornillon/Data/three-way/PCC-matchups_natural_jaxawind/matchups_2004.parquet, 4707858 rows, 1.2 min
+  finite AMSR-E SST: RSS 1268747, JAXA 1549599, both 1179128; wind masked 1268747, unmasked 1984125; JAXA with wind 1549599
+build_jaxa_matchups: /Users/petercornillon/Data/three-way/PCC-matchups_natural_jaxawind/matchups_2005.parquet, 6712793 rows, 1.7 min
+  finite AMSR-E SST: RSS 1799674, JAXA 2179928, both 1676708; wind masked 1799674, unmasked 2698128; JAXA with wind 2179928
+build_jaxa_matchups: /Users/petercornillon/Data/three-way/PCC-matchups_natural_jaxawind/matchups_2006.parquet, 8200749 rows, 2.1 min
+  finite AMSR-E SST: RSS 2344876, JAXA 2810605, both 2182337; wind masked 2344876, unmasked 3383667; JAXA with wind 2810605
+build_jaxa_matchups: /Users/petercornillon/Data/three-way/PCC-matchups_natural_jaxawind/matchups_2007.parquet, 8659236 rows, 2.2 min
+  finite AMSR-E SST: RSS 2409002, JAXA 2899792, both 2223600; wind masked 2409002, unmasked 3587149; JAXA with wind 2899792
+build_jaxa_matchups: /Users/petercornillon/Data/three-way/PCC-matchups_natural_jaxawind/matchups_2008.parquet, 10469430 rows, 2.7 min
+  finite AMSR-E SST: RSS 2802962, JAXA 3441006, both 2590656; wind masked 2802962, unmasked 4321803; JAXA with wind 3441006
+build_jaxa_matchups: /Users/petercornillon/Data/three-way/PCC-matchups_natural_jaxawind/matchups_2009.parquet, 11159314 rows, 2.9 min
+  finite AMSR-E SST: RSS 2777846, JAXA 3381111, both 2561627; wind masked 2777846, unmasked 4361360; JAXA with wind 3381111
+build_jaxa_matchups: /Users/petercornillon/Data/three-way/PCC-matchups_natural_jaxawind/matchups_2010.parquet, 12272871 rows, 3.2 min
+  finite AMSR-E SST: RSS 3190342, JAXA 3865442, both 2951238; wind masked 3190342, unmasked 4881587; JAXA with wind 3865442
+build_jaxa_matchups: /Users/petercornillon/Data/three-way/PCC-matchups_natural_jaxawind/matchups_2011.parquet, 10153989 rows, 2.6 min
+  finite AMSR-E SST: RSS 2125366, JAXA 2610674, both 1970480; wind masked 2125366, unmasked 3409306; JAXA with wind 2610674
+TIME JAXA matchups, 2002-2011 20.6 min
+
+################ 2. filtered (Table 1 cascade) ################
+2002: kept 38324 after diurnal filter
+2003: kept 142519 after diurnal filter
+2004: kept 172987 after diurnal filter
+2005: kept 277272 after diurnal filter
+2006: kept 374104 after diurnal filter
+2007: kept 324895 after diurnal filter
+2008: kept 350681 after diurnal filter
+2009: kept 356772 after diurnal filter
+2010: kept 428337 after diurnal filter
+2011: kept 274425 after diurnal filter
+
+--- Filter cascade, source jaxawind (N ; manuscript v2 target) ---
+raw         75050376   77980509
+platform    44014350   45472832
+missingSST   8577858
+missingWS    8577858
+3x3valid     3572677
+diurnal      2740316    2959813
+onePerCell   2740316
+onePerBuoy   2740316
+iter3sig     2701573    2892670   (7 iterations)
+
+Writing 2701573 rows x 62 columns to:
+  /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+Done.
+TIME filtered (Table 1 cascade) 8.9 min
+
+################ 3. preclip ################
+build_preclip_matchups: 2002 -> 38324 rows
+build_preclip_matchups: 2003 -> 142519 rows
+build_preclip_matchups: 2004 -> 172987 rows
+build_preclip_matchups: 2005 -> 277272 rows
+build_preclip_matchups: 2006 -> 374104 rows
+build_preclip_matchups: 2007 -> 324895 rows
+build_preclip_matchups: 2008 -> 350681 rows
+build_preclip_matchups: 2009 -> 356772 rows
+build_preclip_matchups: 2010 -> 428337 rows
+build_preclip_matchups: 2011 -> 274425 rows
+build_preclip_matchups: built 2740316 rows, cached to /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_preclip_jaxawind.parquet
+TIME preclip 8.8 min
+
+################ 4. cloudbin ################
+build_cloudbin_matchups: 2002 -> 97729 rows
+build_cloudbin_matchups: 2003 -> 353674 rows
+build_cloudbin_matchups: 2004 -> 442240 rows
+build_cloudbin_matchups: 2005 -> 701831 rows
+build_cloudbin_matchups: 2006 -> 955487 rows
+build_cloudbin_matchups: 2007 -> 868425 rows
+build_cloudbin_matchups: 2008 -> 909043 rows
+build_cloudbin_matchups: 2009 -> 911621 rows
+build_cloudbin_matchups: 2010 -> 1095553 rows
+build_cloudbin_matchups: 2011 -> 673911 rows
+build_cloudbin_matchups: built 7009514 rows, cached to /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_cloudbin_jaxawind.parquet
+  n3x3_nan histogram: 2740316 788600 581969 517904 434179 389507 362487 354799 278194 
+TIME cloudbin 8.6 min
+
+################ 5. Tables 2-4, Fig. 4 (modis_3x3_range) ################
+
+################ Table 3 ################
+build_preclip_matchups: loaded cache (2740316 rows) from /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_preclip_jaxawind.parquet
+
+Global iterative-3sigma clip converged in 7 iterations; kept 2701573 of 2740316.
+
+=== Table 2 replication (MATLAB vs manuscript) ===
+Column      | sigma_AMSR-E     | sigma_MODIS      | sigma_buoy       | N           
+------------------------------------------------------------------------------------
+Iter3s-All  |  0.326 (0.374)  |  0.278 (0.270)  |  0.227 (0.243)  |  2701573 ( 2892670)
+Iter3s-Day  |  0.325 (0.407)  |  0.279 (0.260)  |  0.228 (0.249)  |  1067896 ( 1167000)
+Iter3s-Ngt  |  0.326 (0.349)  |  0.278 (0.278)  |  0.225 (0.236)  |  1633677 ( 1725000)
+Unclipped   |  0.345 (0.471)  |  0.327 (0.312)  |  0.219 (0.235)  |  2740316 ( 2959813)
+MAD-based   |  0.327 (0.363)  |  0.270 (0.269)  |  0.169 (0.169)  |  2740316 ( 2959813)
+Gentemann   |    NaN (0.280)  |    NaN (0.380)  |    NaN (0.200)  |      NaN (  178353)
+------------------------------------------------------------------------------------
+(each cell: MATLAB (manuscript);  Gentemann column is literature, not recomputed)
+TIME table3 0.2 min
+
+################ orbit-position caches ################
+
+===== Year 2002 (1 of 10) =====
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 37775 kept (subset "all", years 2002).
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_2002_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: 2002
+matchups  : 37775 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 889 bins (48.7%), median count 35, max 222
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80      551 | +0.0695 0.0230 +0.0715 | +0.0922 0.0223 +0.0880 | +0.0226 0.0182 +0.0166
+    44     -72     1454 | -0.0349 0.0129 -0.0351 | -0.0413 0.0118 -0.0447 | -0.0064 0.0112 -0.0096
+    52     -64     1472 | -0.0580 0.0124 -0.0609 | -0.0299 0.0110 -0.0296 | +0.0281 0.0096 +0.0313
+    60     -56     1612 | -0.1070 0.0113 -0.1086 | -0.0572 0.0097 -0.0644 | +0.0499 0.0090 +0.0442
+    68     -48     1812 | -0.0722 0.0100 -0.0706 | +0.0022 0.0096 +0.0008 | +0.0744 0.0081 +0.0715
+    76     -40     2066 | -0.0709 0.0095 -0.0795 | -0.0556 0.0091 -0.0593 | +0.0154 0.0075 +0.0202
+    84     -32     2296 | -0.0355 0.0093 -0.0344 | -0.0199 0.0089 -0.0234 | +0.0156 0.0074 +0.0110
+    92     -24     2041 | +0.0200 0.0090 +0.0150 | +0.0208 0.0090 +0.0136 | +0.0008 0.0075 -0.0013
+   100     -16     2170 | +0.0039 0.0084 +0.0033 | +0.0153 0.0082 +0.0177 | +0.0114 0.0072 +0.0144
+   108      -8     2291 | +0.0205 0.0086 +0.0216 | +0.0102 0.0079 +0.0050 | -0.0103 0.0067 -0.0167
+   116       0     2209 | +0.0354 0.0080 +0.0340 | +0.0209 0.0081 +0.0197 | -0.0145 0.0073 -0.0143
+   124       8     2528 | +0.0537 0.0080 +0.0573 | +0.0383 0.0079 +0.0425 | -0.0153 0.0068 -0.0149
+   132      16     2118 | +0.0670 0.0093 +0.0583 | +0.0362 0.0086 +0.0383 | -0.0307 0.0072 -0.0200
+   140      24     2200 | +0.0416 0.0087 +0.0443 | +0.0304 0.0087 +0.0322 | -0.0113 0.0073 -0.0121
+   148      32     1962 | +0.0668 0.0089 +0.0683 | +0.0481 0.0085 +0.0503 | -0.0186 0.0077 -0.0180
+   156      40     2006 | +0.0367 0.0093 +0.0429 | +0.0445 0.0090 +0.0528 | +0.0078 0.0075 +0.0099
+   164      48     1720 | +0.0705 0.0109 +0.0703 | +0.0494 0.0105 +0.0542 | -0.0211 0.0090 -0.0161
+   172      56     1655 | +0.1002 0.0107 +0.0991 | +0.0661 0.0103 +0.0665 | -0.0341 0.0090 -0.0326
+   180      64     1452 | +0.1076 0.0123 +0.1101 | +0.0856 0.0110 +0.0902 | -0.0221 0.0106 -0.0199
+   188      72     1340 | +0.0666 0.0134 +0.0729 | +0.0098 0.0125 +0.0107 | -0.0568 0.0108 -0.0622
+   196      80      820 | +0.1765 0.0184 +0.1866 | +0.0645 0.0150 +0.0695 | -0.1120 0.0149 -0.1171
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0211  Var(b) 0.00402 degC^2  sd(b) 0.0634 degC  range 0.2952 degC
+  A-B   mean +0.0173  Var(b) 0.00167 degC^2  sd(b) 0.0409 degC  range 0.1546 degC
+  M-B   mean -0.0038  Var(b) 0.00101 degC^2  sd(b) 0.0317 degC  range 0.1886 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0340     0.0000     0.0197     0.0000    -0.0143     0.0000
+     8     0.0395     0.0179     0.0237     0.0188    -0.0158     0.0009
+    16     0.0308     0.0275     0.0280     0.0103    -0.0028    -0.0172
+    24     0.0296     0.0147     0.0229     0.0093    -0.0067    -0.0054
+    32     0.0169     0.0514     0.0135     0.0369    -0.0035    -0.0145
+    40    -0.0183     0.0612    -0.0032     0.0560     0.0151    -0.0052
+    48    -0.0002     0.0705     0.0275     0.0267     0.0277    -0.0438
+    56    -0.0047     0.1038     0.0011     0.0655     0.0058    -0.0384
+    64     0.0246     0.0855     0.0303     0.0599     0.0057    -0.0256
+    72     0.0189     0.0540    -0.0170     0.0277    -0.0359    -0.0263
+    80     0.1290     0.0576     0.0788    -0.0093    -0.0503    -0.0669
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00077  Var(odd) 0.00315  degC^2   -> odd is 80% of the total
+  A-B   Var(even) 0.00034  Var(odd) 0.00133  degC^2   -> odd is 80% of the total
+  M-B   Var(even) 0.00033  Var(odd) 0.00063  degC^2   -> odd is 66% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +0.97 | ascending -1.34 | descending +2.52   max +4.18 at 61 deg N
+  even M-B (MODIS)    all +0.92 | ascending +0.24 | descending +1.37   max +8.91 at 60 deg S
+  odd A-M             all +1.01 | ascending -0.80 | descending +2.23   max +5.98 at 61 deg N
+
+Across-track sampling (occupied bins only):
+  21 occupied of 29 bins, columns 36-196 px; min 551, median 1962, max 2528
+=======================================
+
+
+===== Year 2003 (2 of 10) =====
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 140178 kept (subset "all", years 2003).
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_2003_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: 2003
+matchups  : 140178 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 969 bins (53.0%), median count 124, max 741
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80     2044 | -0.0136 0.0115 -0.0168 | +0.0026 0.0104 -0.0043 | +0.0163 0.0100 +0.0124
+    44     -72     5150 | -0.0396 0.0068 -0.0357 | -0.0251 0.0059 -0.0258 | +0.0144 0.0059 +0.0099
+    52     -64     6055 | -0.0668 0.0062 -0.0652 | -0.0226 0.0055 -0.0231 | +0.0441 0.0052 +0.0422
+    60     -56     6491 | -0.0586 0.0055 -0.0611 | -0.0342 0.0053 -0.0380 | +0.0244 0.0049 +0.0231
+    68     -48     7152 | -0.0575 0.0051 -0.0572 | -0.0112 0.0049 -0.0128 | +0.0463 0.0045 +0.0444
+    76     -40     7168 | -0.0476 0.0051 -0.0478 | +0.0004 0.0049 -0.0012 | +0.0480 0.0042 +0.0466
+    84     -32     8467 | -0.0069 0.0046 -0.0072 | +0.0240 0.0045 +0.0216 | +0.0309 0.0040 +0.0288
+    92     -24     8192 | -0.0096 0.0048 -0.0105 | +0.0126 0.0045 +0.0094 | +0.0222 0.0039 +0.0199
+   100     -16     8296 | +0.0113 0.0046 +0.0095 | +0.0311 0.0046 +0.0288 | +0.0197 0.0038 +0.0193
+   108      -8     8252 | +0.0168 0.0045 +0.0187 | +0.0372 0.0044 +0.0369 | +0.0204 0.0037 +0.0182
+   116       0     8122 | +0.0374 0.0045 +0.0398 | +0.0447 0.0043 +0.0471 | +0.0073 0.0037 +0.0073
+   124       8     8085 | +0.0609 0.0046 +0.0613 | +0.0645 0.0045 +0.0665 | +0.0036 0.0039 +0.0052
+   132      16     7874 | +0.0508 0.0048 +0.0485 | +0.0265 0.0047 +0.0289 | -0.0243 0.0040 -0.0196
+   140      24     7893 | +0.0561 0.0047 +0.0568 | +0.0482 0.0045 +0.0521 | -0.0079 0.0039 -0.0047
+   148      32     6941 | +0.0593 0.0050 +0.0577 | +0.0734 0.0048 +0.0759 | +0.0141 0.0042 +0.0181
+   156      40     6779 | +0.0317 0.0053 +0.0313 | +0.0533 0.0049 +0.0560 | +0.0216 0.0044 +0.0246
+   164      48     6366 | +0.0313 0.0056 +0.0312 | +0.0526 0.0050 +0.0549 | +0.0213 0.0045 +0.0236
+   172      56     6152 | +0.0094 0.0057 +0.0110 | +0.0447 0.0052 +0.0457 | +0.0352 0.0050 +0.0347
+   180      64     5857 | +0.0662 0.0061 +0.0638 | +0.0599 0.0057 +0.0607 | -0.0064 0.0054 -0.0031
+   188      72     5691 | +0.0396 0.0066 +0.0406 | +0.0239 0.0056 +0.0227 | -0.0157 0.0057 -0.0179
+   196      80     3149 | +0.0944 0.0091 +0.0953 | +0.0843 0.0083 +0.0825 | -0.0101 0.0078 -0.0127
+   204      88        2 | +0.2636 0.0000     NaN | -0.1746 0.0000     NaN | -0.4381 0.0000     NaN
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0125  Var(b) 0.00189 degC^2  sd(b) 0.0435 degC  range 0.1605 degC
+  A-B   mean +0.0286  Var(b) 0.00104 degC^2  sd(b) 0.0323 degC  range 0.1205 degC
+  M-B   mean +0.0161  Var(b) 0.00034 degC^2  sd(b) 0.0185 degC  range 0.0662 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0398     0.0000     0.0471     0.0000     0.0073     0.0000
+     8     0.0400     0.0213     0.0517     0.0148     0.0117    -0.0065
+    16     0.0290     0.0195     0.0289     0.0000    -0.0001    -0.0195
+    24     0.0232     0.0337     0.0307     0.0214     0.0076    -0.0123
+    32     0.0253     0.0325     0.0487     0.0271     0.0235    -0.0053
+    40    -0.0082     0.0396     0.0274     0.0286     0.0356    -0.0110
+    48    -0.0130     0.0442     0.0210     0.0338     0.0340    -0.0104
+    56    -0.0250     0.0360     0.0039     0.0419     0.0289     0.0058
+    64    -0.0007     0.0645     0.0188     0.0419     0.0195    -0.0226
+    72     0.0025     0.0381    -0.0015     0.0243    -0.0040    -0.0139
+    80     0.0392     0.0560     0.0391     0.0434    -0.0001    -0.0126
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00047  Var(odd) 0.00139  degC^2   -> odd is 74% of the total
+  A-B   Var(even) 0.00027  Var(odd) 0.00077  degC^2   -> odd is 74% of the total
+  M-B   Var(even) 0.00018  Var(odd) 0.00016  degC^2   -> odd is 47% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +1.07 | ascending -0.14 | descending +1.81   max +21.69 at 65 deg N
+  even M-B (MODIS)    all +0.93 | ascending +1.19 | descending +0.77   max +9.39 at 65 deg N
+  odd A-M             all +1.05 | ascending +0.06 | descending +1.67   max +13.29 at 65 deg N
+
+Across-track sampling (occupied bins only):
+  22 occupied of 29 bins, columns 36-204 px; min 2, median 6860, max 8467
+=======================================
+
+
+===== Year 2004 (3 of 10) =====
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 170381 kept (subset "all", years 2004).
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_2004_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: 2004
+matchups  : 170381 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 967 bins (52.9%), median count 135, max 723
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80     2683 | +0.0206 0.0092 +0.0269 | +0.0357 0.0082 +0.0304 | +0.0151 0.0081 +0.0034
+    44     -72     6225 | -0.0399 0.0060 -0.0406 | +0.0055 0.0052 +0.0034 | +0.0455 0.0052 +0.0440
+    52     -64     7123 | -0.0859 0.0053 -0.0869 | -0.0255 0.0047 -0.0299 | +0.0604 0.0045 +0.0570
+    60     -56     8124 | -0.0638 0.0048 -0.0650 | -0.0004 0.0043 -0.0038 | +0.0634 0.0041 +0.0612
+    68     -48     8872 | -0.0505 0.0045 -0.0539 | +0.0050 0.0042 -0.0002 | +0.0555 0.0039 +0.0537
+    76     -40     9302 | -0.0461 0.0042 -0.0490 | +0.0001 0.0040 -0.0042 | +0.0463 0.0036 +0.0447
+    84     -32    10068 | -0.0013 0.0040 -0.0055 | +0.0368 0.0037 +0.0312 | +0.0381 0.0034 +0.0367
+    92     -24    10439 | +0.0053 0.0041 +0.0047 | +0.0348 0.0039 +0.0309 | +0.0296 0.0034 +0.0261
+   100     -16    10668 | +0.0305 0.0038 +0.0276 | +0.0553 0.0037 +0.0518 | +0.0248 0.0031 +0.0242
+   108      -8     9914 | +0.0302 0.0041 +0.0275 | +0.0468 0.0038 +0.0461 | +0.0165 0.0033 +0.0187
+   116       0    10005 | +0.0348 0.0041 +0.0347 | +0.0433 0.0038 +0.0452 | +0.0085 0.0034 +0.0105
+   124       8     9795 | +0.0415 0.0040 +0.0424 | +0.0524 0.0037 +0.0576 | +0.0109 0.0034 +0.0152
+   132      16     9795 | +0.0406 0.0040 +0.0429 | +0.0503 0.0039 +0.0564 | +0.0097 0.0033 +0.0134
+   140      24     9039 | +0.0348 0.0043 +0.0344 | +0.0580 0.0038 +0.0628 | +0.0232 0.0035 +0.0284
+   148      32     8395 | +0.0468 0.0046 +0.0488 | +0.0716 0.0042 +0.0778 | +0.0248 0.0038 +0.0290
+   156      40     8186 | +0.0147 0.0046 +0.0217 | +0.0639 0.0042 +0.0716 | +0.0491 0.0040 +0.0499
+   164      48     7449 | +0.0568 0.0051 +0.0583 | +0.0792 0.0044 +0.0852 | +0.0225 0.0043 +0.0268
+   172      56     7175 | +0.0192 0.0052 +0.0226 | +0.0695 0.0046 +0.0724 | +0.0503 0.0046 +0.0498
+   180      64     6834 | +0.0317 0.0056 +0.0300 | +0.0790 0.0048 +0.0774 | +0.0473 0.0049 +0.0474
+   188      72     6416 | +0.0205 0.0060 +0.0240 | +0.0535 0.0051 +0.0504 | +0.0329 0.0052 +0.0264
+   196      80     3874 | +0.0445 0.0079 +0.0496 | +0.0702 0.0065 +0.0684 | +0.0257 0.0070 +0.0189
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0090  Var(b) 0.00165 degC^2  sd(b) 0.0406 degC  range 0.1452 degC
+  A-B   mean +0.0417  Var(b) 0.00095 degC^2  sd(b) 0.0308 degC  range 0.1151 degC
+  M-B   mean +0.0328  Var(b) 0.00024 degC^2  sd(b) 0.0156 degC  range 0.0577 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0347     0.0000     0.0452     0.0000     0.0105     0.0000
+     8     0.0349     0.0075     0.0519     0.0057     0.0169    -0.0018
+    16     0.0353     0.0077     0.0541     0.0023     0.0188    -0.0054
+    24     0.0196     0.0148     0.0468     0.0160     0.0273     0.0011
+    32     0.0217     0.0271     0.0545     0.0233     0.0328    -0.0039
+    40    -0.0136     0.0353     0.0337     0.0379     0.0473     0.0026
+    48     0.0022     0.0561     0.0425     0.0427     0.0403    -0.0134
+    56    -0.0212     0.0438     0.0343     0.0381     0.0555    -0.0057
+    64    -0.0285     0.0584     0.0237     0.0536     0.0522    -0.0048
+    72    -0.0083     0.0323     0.0269     0.0235     0.0352    -0.0088
+    80     0.0383     0.0113     0.0494     0.0190     0.0111     0.0077
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00054  Var(odd) 0.00108  degC^2   -> odd is 67% of the total
+  A-B   Var(even) 0.00011  Var(odd) 0.00084  degC^2   -> odd is 89% of the total
+  M-B   Var(even) 0.00021  Var(odd) 0.00004  degC^2   -> odd is 15% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +0.98 | ascending +0.08 | descending +1.58   max +4.25 at 50 deg S
+  even M-B (MODIS)    all +0.97 | ascending +1.53 | descending +0.59   max +6.33 at 62 deg N
+  odd A-M             all +0.99 | ascending +0.33 | descending +1.44   max +5.40 at 50 deg S
+
+Across-track sampling (occupied bins only):
+  21 occupied of 29 bins, columns 36-196 px; min 2683, median 8395, max 10668
+=======================================
+
+
+===== Year 2005 (4 of 10) =====
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 274314 kept (subset "all", years 2005).
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_2005_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: 2005
+matchups  : 274314 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 970 bins (53.1%), median count 231, max 1202
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80     4099 | +0.0654 0.0077 +0.0679 | +0.0385 0.0068 +0.0308 | -0.0270 0.0062 -0.0372
+    44     -72    10752 | +0.0384 0.0045 +0.0363 | +0.0198 0.0039 +0.0164 | -0.0186 0.0038 -0.0199
+    52     -64    11250 | +0.0032 0.0042 +0.0053 | +0.0009 0.0038 +0.0000 | -0.0023 0.0037 -0.0053
+    60     -56    12930 | +0.0052 0.0039 +0.0053 | +0.0038 0.0035 +0.0005 | -0.0014 0.0033 -0.0048
+    68     -48    13352 | -0.0102 0.0036 -0.0116 | -0.0007 0.0033 -0.0054 | +0.0094 0.0030 +0.0061
+    76     -40    14272 | +0.0294 0.0035 +0.0236 | +0.0173 0.0033 +0.0134 | -0.0121 0.0029 -0.0102
+    84     -32    16133 | +0.0402 0.0031 +0.0391 | +0.0400 0.0030 +0.0372 | -0.0002 0.0025 -0.0019
+    92     -24    16003 | +0.0557 0.0031 +0.0529 | +0.0384 0.0030 +0.0352 | -0.0173 0.0026 -0.0177
+   100     -16    16551 | +0.0637 0.0031 +0.0614 | +0.0402 0.0030 +0.0366 | -0.0235 0.0025 -0.0248
+   108      -8    16295 | +0.0685 0.0032 +0.0697 | +0.0454 0.0030 +0.0465 | -0.0231 0.0025 -0.0233
+   116       0    16313 | +0.0821 0.0031 +0.0837 | +0.0488 0.0029 +0.0518 | -0.0333 0.0026 -0.0318
+   124       8    16468 | +0.1056 0.0031 +0.1062 | +0.0716 0.0030 +0.0753 | -0.0340 0.0026 -0.0309
+   132      16    14869 | +0.1118 0.0033 +0.1131 | +0.0877 0.0031 +0.0915 | -0.0241 0.0026 -0.0217
+   140      24    15566 | +0.0781 0.0032 +0.0794 | +0.0627 0.0031 +0.0654 | -0.0153 0.0027 -0.0140
+   148      32    13977 | +0.0816 0.0035 +0.0834 | +0.0639 0.0033 +0.0683 | -0.0177 0.0029 -0.0150
+   156      40    13355 | +0.0798 0.0035 +0.0813 | +0.0777 0.0033 +0.0809 | -0.0021 0.0031 -0.0004
+   164      48    12215 | +0.0825 0.0038 +0.0837 | +0.0912 0.0035 +0.0933 | +0.0087 0.0032 +0.0096
+   172      56    11802 | +0.0548 0.0040 +0.0575 | +0.0663 0.0035 +0.0689 | +0.0116 0.0034 +0.0114
+   180      64    11240 | +0.0816 0.0044 +0.0798 | +0.0767 0.0038 +0.0758 | -0.0049 0.0039 -0.0040
+   188      72    10426 | +0.0832 0.0046 +0.0860 | +0.0644 0.0039 +0.0655 | -0.0188 0.0039 -0.0205
+   196      80     6446 | +0.0976 0.0061 +0.0964 | +0.0707 0.0051 +0.0716 | -0.0268 0.0057 -0.0248
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0620  Var(b) 0.00112 degC^2  sd(b) 0.0335 degC  range 0.1247 degC
+  A-B   mean +0.0489  Var(b) 0.00087 degC^2  sd(b) 0.0296 degC  range 0.0987 degC
+  M-B   mean -0.0131  Var(b) 0.00017 degC^2  sd(b) 0.0129 degC  range 0.0486 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0837     0.0000     0.0518     0.0000    -0.0318     0.0000
+     8     0.0880     0.0182     0.0609     0.0144    -0.0271    -0.0038
+    16     0.0873     0.0259     0.0641     0.0274    -0.0232     0.0015
+    24     0.0661     0.0133     0.0503     0.0151    -0.0158     0.0018
+    32     0.0613     0.0221     0.0528     0.0156    -0.0085    -0.0065
+    40     0.0524     0.0288     0.0472     0.0337    -0.0053     0.0049
+    48     0.0361     0.0476     0.0439     0.0493     0.0079     0.0017
+    56     0.0314     0.0261     0.0347     0.0342     0.0033     0.0081
+    64     0.0425     0.0372     0.0379     0.0379    -0.0046     0.0006
+    72     0.0612     0.0249     0.0410     0.0245    -0.0202    -0.0003
+    80     0.0822     0.0142     0.0512     0.0204    -0.0310     0.0062
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00039  Var(odd) 0.00072  degC^2   -> odd is 65% of the total
+  A-B   Var(even) 0.00008  Var(odd) 0.00079  degC^2   -> odd is 91% of the total
+  M-B   Var(even) 0.00015  Var(odd) 0.00002  degC^2   -> odd is 10% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +1.04 | ascending +0.43 | descending +1.41   max +19.12 at 65 deg S
+  even M-B (MODIS)    all +1.02 | ascending +0.13 | descending +1.57   max +4.98 at 41 deg N
+  odd A-M             all +1.03 | ascending +0.46 | descending +1.39   max +14.99 at 65 deg S
+
+Across-track sampling (occupied bins only):
+  21 occupied of 29 bins, columns 36-196 px; min 4099, median 13355, max 16551
+=======================================
+
+
+===== Year 2006 (5 of 10) =====
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 369178 kept (subset "all", years 2006).
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_2006_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: 2006
+matchups  : 369178 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 1031 bins (56.4%), median count 320, max 1481
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80     5727 | +0.0929 0.0067 +0.0938 | +0.0880 0.0060 +0.0758 | -0.0049 0.0056 -0.0180
+    44     -72    13656 | +0.0546 0.0040 +0.0515 | +0.0308 0.0036 +0.0249 | -0.0238 0.0034 -0.0266
+    52     -64    15807 | +0.0268 0.0035 +0.0248 | +0.0179 0.0032 +0.0122 | -0.0089 0.0031 -0.0126
+    60     -56    17238 | +0.0190 0.0033 +0.0172 | +0.0305 0.0030 +0.0261 | +0.0115 0.0028 +0.0089
+    68     -48    18382 | +0.0091 0.0032 +0.0069 | +0.0325 0.0029 +0.0265 | +0.0234 0.0026 +0.0196
+    76     -40    20261 | +0.0372 0.0029 +0.0339 | +0.0319 0.0028 +0.0268 | -0.0053 0.0025 -0.0072
+    84     -32    21508 | +0.0623 0.0028 +0.0594 | +0.0507 0.0027 +0.0475 | -0.0115 0.0023 -0.0118
+    92     -24    22100 | +0.0724 0.0027 +0.0683 | +0.0569 0.0027 +0.0518 | -0.0155 0.0022 -0.0165
+   100     -16    22679 | +0.0658 0.0027 +0.0630 | +0.0527 0.0026 +0.0490 | -0.0131 0.0021 -0.0140
+   108      -8    21215 | +0.0796 0.0027 +0.0807 | +0.0611 0.0026 +0.0614 | -0.0186 0.0022 -0.0193
+   116       0    21075 | +0.0847 0.0028 +0.0848 | +0.0553 0.0026 +0.0568 | -0.0294 0.0023 -0.0279
+   124       8    20984 | +0.0912 0.0028 +0.0933 | +0.0655 0.0027 +0.0702 | -0.0256 0.0023 -0.0231
+   132      16    20052 | +0.1068 0.0029 +0.1090 | +0.0914 0.0027 +0.0967 | -0.0153 0.0023 -0.0123
+   140      24    20173 | +0.0926 0.0028 +0.0964 | +0.0865 0.0027 +0.0925 | -0.0061 0.0023 -0.0039
+   148      32    18817 | +0.1059 0.0030 +0.1086 | +0.0874 0.0029 +0.0937 | -0.0185 0.0025 -0.0149
+   156      40    18321 | +0.0878 0.0032 +0.0896 | +0.0784 0.0029 +0.0854 | -0.0094 0.0026 -0.0042
+   164      48    16932 | +0.0902 0.0034 +0.0958 | +0.0895 0.0030 +0.0961 | -0.0008 0.0028 +0.0003
+   172      56    15809 | +0.0756 0.0035 +0.0790 | +0.0999 0.0031 +0.1042 | +0.0242 0.0031 +0.0252
+   180      64    15239 | +0.1012 0.0037 +0.1028 | +0.1004 0.0032 +0.1028 | -0.0008 0.0032 +0.0000
+   188      72    14410 | +0.1058 0.0040 +0.1061 | +0.1040 0.0034 +0.1024 | -0.0018 0.0035 -0.0037
+   196      80     8793 | +0.1527 0.0052 +0.1503 | +0.1059 0.0045 +0.1058 | -0.0468 0.0048 -0.0445
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0745  Var(b) 0.00105 degC^2  sd(b) 0.0323 degC  range 0.1433 degC
+  A-B   mean +0.0652  Var(b) 0.00088 degC^2  sd(b) 0.0296 degC  range 0.0936 degC
+  M-B   mean -0.0093  Var(b) 0.00021 degC^2  sd(b) 0.0143 degC  range 0.0697 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0848     0.0000     0.0568     0.0000    -0.0279     0.0000
+     8     0.0870     0.0063     0.0658     0.0044    -0.0212    -0.0019
+    16     0.0860     0.0230     0.0728     0.0238    -0.0132     0.0008
+    24     0.0823     0.0140     0.0721     0.0204    -0.0102     0.0063
+    32     0.0840     0.0246     0.0706     0.0231    -0.0134    -0.0015
+    40     0.0618     0.0279     0.0561     0.0293    -0.0057     0.0015
+    48     0.0514     0.0445     0.0613     0.0348     0.0099    -0.0096
+    56     0.0481     0.0309     0.0652     0.0391     0.0171     0.0081
+    64     0.0638     0.0390     0.0575     0.0453    -0.0063     0.0063
+    72     0.0788     0.0273     0.0636     0.0388    -0.0151     0.0114
+    80     0.1220     0.0282     0.0908     0.0150    -0.0312    -0.0132
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00029  Var(odd) 0.00073  degC^2   -> odd is 72% of the total
+  A-B   Var(even) 0.00006  Var(odd) 0.00081  degC^2   -> odd is 93% of the total
+  M-B   Var(even) 0.00016  Var(odd) 0.00004  degC^2   -> odd is 20% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +1.04 | ascending +0.71 | descending +1.25   max +5.19 at 39 deg S
+  even M-B (MODIS)    all +0.99 | ascending -0.10 | descending +1.69   max +7.95 at 62 deg S
+  odd A-M             all +1.05 | ascending +0.56 | descending +1.35   max +5.35 at 39 deg S
+
+Across-track sampling (occupied bins only):
+  21 occupied of 29 bins, columns 36-196 px; min 5727, median 18382, max 22679
+=======================================
+
+
+===== Year 2007 (6 of 10) =====
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 320540 kept (subset "all", years 2007).
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_2007_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: 2007
+matchups  : 320540 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 1058 bins (57.9%), median count 266, max 1289
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80     5064 | +0.0828 0.0068 +0.0842 | +0.0604 0.0061 +0.0505 | -0.0225 0.0059 -0.0337
+    44     -72    11941 | +0.0389 0.0043 +0.0397 | +0.0121 0.0038 +0.0091 | -0.0268 0.0037 -0.0306
+    52     -64    13257 | -0.0010 0.0039 +0.0006 | +0.0015 0.0036 -0.0016 | +0.0025 0.0033 -0.0022
+    60     -56    14582 | -0.0175 0.0036 -0.0178 | -0.0044 0.0033 -0.0092 | +0.0131 0.0031 +0.0086
+    68     -48    16844 | +0.0124 0.0033 +0.0139 | +0.0328 0.0031 +0.0293 | +0.0204 0.0027 +0.0154
+    76     -40    17124 | +0.0144 0.0032 +0.0155 | +0.0236 0.0030 +0.0208 | +0.0092 0.0026 +0.0053
+    84     -32    18965 | +0.0335 0.0029 +0.0329 | +0.0300 0.0030 +0.0260 | -0.0035 0.0025 -0.0069
+    92     -24    18680 | +0.0541 0.0030 +0.0511 | +0.0449 0.0029 +0.0412 | -0.0092 0.0023 -0.0099
+   100     -16    19630 | +0.0617 0.0029 +0.0599 | +0.0564 0.0030 +0.0543 | -0.0053 0.0024 -0.0056
+   108      -8    18995 | +0.0701 0.0029 +0.0713 | +0.0512 0.0029 +0.0515 | -0.0189 0.0024 -0.0198
+   116       0    19058 | +0.0813 0.0030 +0.0808 | +0.0618 0.0030 +0.0640 | -0.0195 0.0026 -0.0168
+   124       8    18216 | +0.0887 0.0030 +0.0899 | +0.0631 0.0030 +0.0663 | -0.0256 0.0025 -0.0236
+   132      16    17647 | +0.0832 0.0030 +0.0826 | +0.0704 0.0029 +0.0731 | -0.0128 0.0025 -0.0095
+   140      24    17815 | +0.0827 0.0031 +0.0837 | +0.0708 0.0029 +0.0746 | -0.0119 0.0027 -0.0092
+   148      32    15702 | +0.0925 0.0033 +0.0905 | +0.0831 0.0033 +0.0876 | -0.0094 0.0028 -0.0029
+   156      40    15814 | +0.0819 0.0034 +0.0831 | +0.0822 0.0032 +0.0855 | +0.0003 0.0029 +0.0023
+   164      48    14380 | +0.0635 0.0036 +0.0636 | +0.0584 0.0033 +0.0652 | -0.0051 0.0030 +0.0016
+   172      56    13674 | +0.0652 0.0038 +0.0667 | +0.0686 0.0035 +0.0710 | +0.0034 0.0033 +0.0043
+   180      64    12572 | +0.0796 0.0041 +0.0792 | +0.0988 0.0037 +0.1018 | +0.0192 0.0035 +0.0226
+   188      72    13027 | +0.1053 0.0041 +0.1063 | +0.0948 0.0037 +0.0938 | -0.0105 0.0037 -0.0125
+   196      80     7553 | +0.1349 0.0057 +0.1310 | +0.0866 0.0047 +0.0859 | -0.0483 0.0052 -0.0452
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0603  Var(b) 0.00115 degC^2  sd(b) 0.0339 degC  range 0.1488 degC
+  A-B   mean +0.0536  Var(b) 0.00089 degC^2  sd(b) 0.0298 degC  range 0.1110 degC
+  M-B   mean -0.0066  Var(b) 0.00019 degC^2  sd(b) 0.0139 degC  range 0.0678 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0808     0.0000     0.0640     0.0000    -0.0168     0.0000
+     8     0.0806     0.0093     0.0589     0.0074    -0.0217    -0.0019
+    16     0.0713     0.0113     0.0637     0.0094    -0.0076    -0.0020
+    24     0.0674     0.0163     0.0579     0.0167    -0.0095     0.0004
+    32     0.0617     0.0288     0.0568     0.0308    -0.0049     0.0020
+    40     0.0493     0.0338     0.0531     0.0323     0.0038    -0.0015
+    48     0.0387     0.0249     0.0472     0.0180     0.0085    -0.0069
+    56     0.0245     0.0423     0.0309     0.0401     0.0064    -0.0022
+    64     0.0399     0.0393     0.0501     0.0517     0.0102     0.0124
+    72     0.0730     0.0333     0.0514     0.0423    -0.0216     0.0090
+    80     0.1076     0.0234     0.0682     0.0177    -0.0394    -0.0057
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00040  Var(odd) 0.00071  degC^2   -> odd is 64% of the total
+  A-B   Var(even) 0.00008  Var(odd) 0.00080  degC^2   -> odd is 91% of the total
+  M-B   Var(even) 0.00017  Var(odd) 0.00003  degC^2   -> odd is 14% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +1.02 | ascending +0.73 | descending +1.21   max +9.68 at 65 deg S
+  even M-B (MODIS)    all +0.99 | ascending +0.03 | descending +1.63   max +12.19 at 67 deg S
+  odd A-M             all +1.06 | ascending +0.63 | descending +1.34   max +9.82 at 65 deg S
+
+Across-track sampling (occupied bins only):
+  21 occupied of 29 bins, columns 36-196 px; min 5064, median 15814, max 19630
+=======================================
+
+
+===== Year 2008 (7 of 10) =====
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 345808 kept (subset "all", years 2008).
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_2008_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: 2008
+matchups  : 345808 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 1088 bins (59.6%), median count 248, max 1317
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80     5309 | +0.0372 0.0067 +0.0396 | +0.0580 0.0059 +0.0505 | +0.0207 0.0056 +0.0109
+    44     -72    12412 | +0.0173 0.0042 +0.0156 | +0.0334 0.0037 +0.0293 | +0.0161 0.0035 +0.0137
+    52     -64    14626 | -0.0502 0.0038 -0.0512 | -0.0155 0.0033 -0.0186 | +0.0347 0.0031 +0.0327
+    60     -56    15663 | -0.0194 0.0035 -0.0221 | +0.0039 0.0031 -0.0006 | +0.0233 0.0029 +0.0215
+    68     -48    17030 | -0.0379 0.0032 -0.0398 | -0.0104 0.0030 -0.0145 | +0.0275 0.0027 +0.0253
+    76     -40    18449 | -0.0144 0.0030 -0.0158 | +0.0082 0.0029 +0.0050 | +0.0225 0.0025 +0.0208
+    84     -32    19876 | +0.0012 0.0028 -0.0017 | +0.0147 0.0028 +0.0109 | +0.0135 0.0024 +0.0126
+    92     -24    20450 | +0.0225 0.0028 +0.0214 | +0.0305 0.0027 +0.0280 | +0.0081 0.0023 +0.0067
+   100     -16    20806 | +0.0344 0.0028 +0.0328 | +0.0316 0.0027 +0.0296 | -0.0028 0.0022 -0.0032
+   108      -8    20715 | +0.0585 0.0028 +0.0574 | +0.0518 0.0027 +0.0501 | -0.0067 0.0023 -0.0073
+   116       0    20736 | +0.0485 0.0027 +0.0476 | +0.0414 0.0027 +0.0430 | -0.0071 0.0021 -0.0047
+   124       8    19765 | +0.0526 0.0029 +0.0543 | +0.0496 0.0027 +0.0530 | -0.0030 0.0023 -0.0013
+   132      16    19024 | +0.0476 0.0029 +0.0453 | +0.0537 0.0028 +0.0559 | +0.0061 0.0023 +0.0107
+   140      24    19241 | +0.0494 0.0029 +0.0517 | +0.0584 0.0027 +0.0621 | +0.0091 0.0023 +0.0104
+   148      32    18042 | +0.0392 0.0031 +0.0402 | +0.0536 0.0029 +0.0581 | +0.0145 0.0024 +0.0179
+   156      40    16890 | +0.0549 0.0032 +0.0566 | +0.0696 0.0030 +0.0726 | +0.0148 0.0026 +0.0159
+   164      48    15752 | +0.0412 0.0034 +0.0444 | +0.0787 0.0031 +0.0843 | +0.0375 0.0029 +0.0399
+   172      56    15354 | +0.0508 0.0035 +0.0560 | +0.0817 0.0032 +0.0862 | +0.0309 0.0029 +0.0303
+   180      64    14335 | +0.0631 0.0037 +0.0641 | +0.0817 0.0031 +0.0848 | +0.0185 0.0032 +0.0207
+   188      72    13234 | +0.0691 0.0042 +0.0734 | +0.0750 0.0036 +0.0746 | +0.0059 0.0037 +0.0012
+   196      80     8099 | +0.1176 0.0053 +0.1167 | +0.0893 0.0046 +0.0885 | -0.0283 0.0047 -0.0282
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0307  Var(b) 0.00134 degC^2  sd(b) 0.0366 degC  range 0.1679 degC
+  A-B   mean +0.0425  Var(b) 0.00099 degC^2  sd(b) 0.0315 degC  range 0.1071 degC
+  M-B   mean +0.0118  Var(b) 0.00020 degC^2  sd(b) 0.0141 degC  range 0.0681 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0476     0.0000     0.0430     0.0000    -0.0047     0.0000
+     8     0.0558    -0.0015     0.0516     0.0015    -0.0043     0.0030
+    16     0.0390     0.0062     0.0428     0.0132     0.0037     0.0070
+    24     0.0365     0.0152     0.0451     0.0170     0.0086     0.0019
+    32     0.0193     0.0210     0.0345     0.0236     0.0152     0.0026
+    40     0.0204     0.0362     0.0388     0.0338     0.0183    -0.0024
+    48     0.0023     0.0421     0.0349     0.0494     0.0326     0.0073
+    56     0.0169     0.0390     0.0428     0.0434     0.0259     0.0044
+    64     0.0064     0.0577     0.0331     0.0517     0.0267    -0.0060
+    72     0.0445     0.0289     0.0519     0.0226     0.0074    -0.0062
+    80     0.0781     0.0386     0.0695     0.0190    -0.0086    -0.0196
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00037  Var(odd) 0.00092  degC^2   -> odd is 71% of the total
+  A-B   Var(even) 0.00007  Var(odd) 0.00091  degC^2   -> odd is 93% of the total
+  M-B   Var(even) 0.00016  Var(odd) 0.00004  degC^2   -> odd is 19% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +1.08 | ascending +0.64 | descending +1.37   max +25.07 at 77 deg N
+  even M-B (MODIS)    all +0.99 | ascending +2.25 | descending +0.16   max +28.67 at 78 deg N
+  odd A-M             all +1.05 | ascending +0.51 | descending +1.41   max +10.29 at 73 deg N
+
+Across-track sampling (occupied bins only):
+  21 occupied of 29 bins, columns 36-196 px; min 5309, median 17030, max 20806
+=======================================
+
+
+===== Year 2009 (8 of 10) =====
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 350972 kept (subset "all", years 2009).
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_2009_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: 2009
+matchups  : 350972 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 1070 bins (58.6%), median count 253, max 1579
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80     5228 | +0.0822 0.0069 +0.0885 | +0.0566 0.0064 +0.0461 | -0.0256 0.0060 -0.0423
+    44     -72    12902 | +0.0493 0.0043 +0.0537 | +0.0183 0.0037 +0.0184 | -0.0311 0.0037 -0.0354
+    52     -64    14386 | -0.0013 0.0038 +0.0061 | -0.0151 0.0033 -0.0155 | -0.0138 0.0031 -0.0216
+    60     -56    16123 | +0.0239 0.0034 +0.0242 | +0.0117 0.0031 +0.0078 | -0.0122 0.0028 -0.0164
+    68     -48    17947 | +0.0121 0.0032 +0.0151 | +0.0088 0.0029 +0.0047 | -0.0033 0.0026 -0.0104
+    76     -40    18929 | +0.0311 0.0030 +0.0323 | +0.0232 0.0029 +0.0208 | -0.0078 0.0025 -0.0115
+    84     -32    19639 | +0.0470 0.0030 +0.0485 | +0.0336 0.0028 +0.0309 | -0.0134 0.0024 -0.0176
+    92     -24    21076 | +0.0676 0.0028 +0.0697 | +0.0448 0.0027 +0.0410 | -0.0228 0.0023 -0.0287
+   100     -16    21553 | +0.0636 0.0027 +0.0637 | +0.0408 0.0026 +0.0396 | -0.0227 0.0022 -0.0241
+   108      -8    21680 | +0.0968 0.0027 +0.0965 | +0.0596 0.0027 +0.0589 | -0.0373 0.0021 -0.0376
+   116       0    20689 | +0.0995 0.0028 +0.0986 | +0.0664 0.0027 +0.0707 | -0.0332 0.0022 -0.0279
+   124       8    20109 | +0.1018 0.0028 +0.1051 | +0.0641 0.0026 +0.0697 | -0.0377 0.0023 -0.0353
+   132      16    18856 | +0.0974 0.0030 +0.0943 | +0.0624 0.0029 +0.0655 | -0.0350 0.0024 -0.0288
+   140      24    19342 | +0.1043 0.0029 +0.1025 | +0.0783 0.0028 +0.0821 | -0.0260 0.0024 -0.0204
+   148      32    18094 | +0.0919 0.0031 +0.0873 | +0.0720 0.0030 +0.0761 | -0.0199 0.0027 -0.0112
+   156      40    16973 | +0.0927 0.0032 +0.0913 | +0.0801 0.0030 +0.0848 | -0.0126 0.0027 -0.0065
+   164      48    16446 | +0.0761 0.0033 +0.0733 | +0.0736 0.0031 +0.0745 | -0.0025 0.0028 +0.0012
+   172      56    15274 | +0.0901 0.0036 +0.0880 | +0.0840 0.0031 +0.0894 | -0.0061 0.0031 +0.0014
+   180      64    14087 | +0.1072 0.0038 +0.1027 | +0.1142 0.0034 +0.1129 | +0.0070 0.0033 +0.0102
+   188      72    13905 | +0.1141 0.0039 +0.1126 | +0.1053 0.0034 +0.0967 | -0.0088 0.0035 -0.0159
+   196      80     7734 | +0.1223 0.0055 +0.1184 | +0.0897 0.0046 +0.0855 | -0.0326 0.0049 -0.0329
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0739  Var(b) 0.00099 degC^2  sd(b) 0.0315 degC  range 0.1123 degC
+  A-B   mean +0.0546  Var(b) 0.00104 degC^2  sd(b) 0.0323 degC  range 0.1284 degC
+  M-B   mean -0.0193  Var(b) 0.00017 degC^2  sd(b) 0.0129 degC  range 0.0525 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0986     0.0000     0.0707     0.0000    -0.0279     0.0000
+     8     0.1008     0.0043     0.0643     0.0054    -0.0365     0.0011
+    16     0.0790     0.0153     0.0525     0.0129    -0.0265    -0.0023
+    24     0.0861     0.0164     0.0616     0.0205    -0.0245     0.0041
+    32     0.0679     0.0194     0.0535     0.0226    -0.0144     0.0032
+    40     0.0618     0.0295     0.0528     0.0320    -0.0090     0.0025
+    48     0.0442     0.0291     0.0396     0.0349    -0.0046     0.0058
+    56     0.0561     0.0319     0.0486     0.0408    -0.0075     0.0089
+    64     0.0544     0.0483     0.0487     0.0642    -0.0057     0.0159
+    72     0.0831     0.0294     0.0575     0.0392    -0.0256     0.0097
+    80     0.1034     0.0150     0.0658     0.0197    -0.0376     0.0047
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00034  Var(odd) 0.00063  degC^2   -> odd is 65% of the total
+  A-B   Var(even) 0.00007  Var(odd) 0.00097  degC^2   -> odd is 94% of the total
+  M-B   Var(even) 0.00013  Var(odd) 0.00004  degC^2   -> odd is 26% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +1.01 | ascending +0.68 | descending +1.23   max +5.71 at 51 deg S
+  even M-B (MODIS)    all +1.04 | ascending +0.18 | descending +1.59   max +8.54 at 57 deg N
+  odd A-M             all +1.02 | ascending +0.42 | descending +1.41   max +6.96 at 56 deg S
+
+Across-track sampling (occupied bins only):
+  21 occupied of 29 bins, columns 36-196 px; min 5228, median 17947, max 21680
+=======================================
+
+
+===== Year 2010 (9 of 10) =====
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 421936 kept (subset "all", years 2010).
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_2010_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: 2010
+matchups  : 421936 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 1082 bins (59.2%), median count 290, max 1971
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80     7031 | +0.0512 0.0061 +0.0552 | +0.0451 0.0054 +0.0417 | -0.0061 0.0054 -0.0135
+    44     -72    16035 | -0.0009 0.0038 +0.0024 | +0.0174 0.0032 +0.0169 | +0.0183 0.0033 +0.0146
+    52     -64    17262 | -0.0004 0.0035 +0.0032 | +0.0262 0.0030 +0.0248 | +0.0267 0.0031 +0.0216
+    60     -56    19597 | -0.0049 0.0032 -0.0034 | +0.0252 0.0029 +0.0246 | +0.0302 0.0028 +0.0280
+    68     -48    21093 | +0.0031 0.0029 +0.0053 | +0.0346 0.0027 +0.0341 | +0.0315 0.0025 +0.0288
+    76     -40    21472 | +0.0123 0.0029 +0.0129 | +0.0315 0.0027 +0.0293 | +0.0192 0.0024 +0.0165
+    84     -32    23899 | +0.0208 0.0027 +0.0221 | +0.0402 0.0026 +0.0389 | +0.0194 0.0022 +0.0168
+    92     -24    25479 | +0.0494 0.0026 +0.0513 | +0.0526 0.0024 +0.0520 | +0.0033 0.0021 +0.0007
+   100     -16    25548 | +0.0580 0.0026 +0.0577 | +0.0581 0.0025 +0.0543 | +0.0001 0.0021 -0.0034
+   108      -8    24973 | +0.0677 0.0026 +0.0672 | +0.0602 0.0025 +0.0595 | -0.0075 0.0021 -0.0077
+   116       0    25011 | +0.0877 0.0025 +0.0875 | +0.0791 0.0024 +0.0799 | -0.0086 0.0021 -0.0076
+   124       8    23717 | +0.0915 0.0026 +0.0908 | +0.0790 0.0025 +0.0823 | -0.0125 0.0021 -0.0085
+   132      16    23478 | +0.0904 0.0026 +0.0883 | +0.0906 0.0025 +0.0910 | +0.0001 0.0022 +0.0027
+   140      24    23062 | +0.0792 0.0027 +0.0777 | +0.0870 0.0026 +0.0902 | +0.0078 0.0022 +0.0124
+   148      32    21931 | +0.0765 0.0028 +0.0732 | +0.0832 0.0026 +0.0851 | +0.0068 0.0024 +0.0119
+   156      40    20787 | +0.0755 0.0030 +0.0741 | +0.0938 0.0027 +0.0979 | +0.0183 0.0025 +0.0238
+   164      48    19115 | +0.0716 0.0032 +0.0694 | +0.0957 0.0030 +0.0945 | +0.0242 0.0028 +0.0251
+   172      56    18332 | +0.0811 0.0033 +0.0788 | +0.1103 0.0029 +0.1112 | +0.0292 0.0028 +0.0324
+   180      64    17569 | +0.0852 0.0036 +0.0839 | +0.1103 0.0029 +0.1091 | +0.0251 0.0031 +0.0252
+   188      72    16191 | +0.0833 0.0039 +0.0861 | +0.0921 0.0032 +0.0929 | +0.0089 0.0033 +0.0067
+   196      80    10354 | +0.0921 0.0050 +0.0890 | +0.1016 0.0041 +0.1009 | +0.0095 0.0044 +0.0119
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0562  Var(b) 0.00105 degC^2  sd(b) 0.0324 degC  range 0.0941 degC
+  A-B   mean +0.0671  Var(b) 0.00086 degC^2  sd(b) 0.0293 degC  range 0.0943 degC
+  M-B   mean +0.0110  Var(b) 0.00018 degC^2  sd(b) 0.0134 degC  range 0.0460 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0875     0.0000     0.0799     0.0000    -0.0076     0.0000
+     8     0.0790     0.0118     0.0709     0.0114    -0.0081    -0.0004
+    16     0.0730     0.0153     0.0727     0.0184    -0.0003     0.0031
+    24     0.0645     0.0132     0.0711     0.0191     0.0066     0.0059
+    32     0.0477     0.0256     0.0620     0.0231     0.0144    -0.0025
+    40     0.0435     0.0306     0.0636     0.0343     0.0201     0.0037
+    48     0.0373     0.0321     0.0643     0.0302     0.0269    -0.0018
+    56     0.0377     0.0411     0.0679     0.0433     0.0302     0.0022
+    64     0.0435     0.0403     0.0669     0.0421     0.0234     0.0018
+    72     0.0443     0.0419     0.0549     0.0380     0.0106    -0.0039
+    80     0.0721     0.0169     0.0713     0.0296    -0.0008     0.0127
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00028  Var(odd) 0.00076  degC^2   -> odd is 73% of the total
+  A-B   Var(even) 0.00003  Var(odd) 0.00082  degC^2   -> odd is 96% of the total
+  M-B   Var(even) 0.00017  Var(odd) 0.00002  degC^2   -> odd is 9% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +1.04 | ascending +0.41 | descending +1.46   max +12.70 at 60 deg S
+  even M-B (MODIS)    all +1.03 | ascending +2.24 | descending +0.23   max +17.55 at 78 deg N
+  odd A-M             all +1.03 | ascending +0.29 | descending +1.51   max +11.35 at 60 deg S
+
+Across-track sampling (occupied bins only):
+  21 occupied of 29 bins, columns 36-196 px; min 7031, median 21093, max 25548
+=======================================
+
+
+===== Year 2011 (10 of 10) =====
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 270491 kept (subset "all", years 2011).
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_2011_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: 2011
+matchups  : 270491 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 1074 bins (58.8%), median count 184, max 1260
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80     4219 | +0.0885 0.0076 +0.0892 | +0.0639 0.0067 +0.0510 | -0.0247 0.0065 -0.0382
+    44     -72    10217 | +0.0354 0.0046 +0.0363 | +0.0049 0.0041 +0.0023 | -0.0304 0.0039 -0.0339
+    52     -64    11309 | +0.0073 0.0043 +0.0084 | +0.0077 0.0039 +0.0028 | +0.0004 0.0037 -0.0055
+    60     -56    12864 | +0.0176 0.0039 +0.0138 | +0.0169 0.0035 +0.0109 | -0.0006 0.0033 -0.0029
+    68     -48    13190 | +0.0224 0.0037 +0.0191 | +0.0306 0.0035 +0.0263 | +0.0082 0.0031 +0.0072
+    76     -40    14716 | +0.0339 0.0034 +0.0325 | +0.0368 0.0033 +0.0339 | +0.0030 0.0029 +0.0014
+    84     -32    15646 | +0.0638 0.0033 +0.0619 | +0.0435 0.0030 +0.0377 | -0.0204 0.0027 -0.0242
+    92     -24    15828 | +0.0577 0.0033 +0.0553 | +0.0414 0.0032 +0.0378 | -0.0163 0.0027 -0.0175
+   100     -16    16696 | +0.0898 0.0032 +0.0864 | +0.0725 0.0031 +0.0662 | -0.0173 0.0026 -0.0202
+   108      -8    16073 | +0.0794 0.0032 +0.0782 | +0.0419 0.0031 +0.0419 | -0.0375 0.0026 -0.0363
+   116       0    15718 | +0.0860 0.0032 +0.0861 | +0.0495 0.0031 +0.0534 | -0.0366 0.0027 -0.0326
+   124       8    15890 | +0.0945 0.0032 +0.0989 | +0.0766 0.0030 +0.0804 | -0.0179 0.0026 -0.0184
+   132      16    14847 | +0.0843 0.0033 +0.0849 | +0.0518 0.0032 +0.0571 | -0.0325 0.0027 -0.0278
+   140      24    14711 | +0.0854 0.0033 +0.0877 | +0.0663 0.0032 +0.0730 | -0.0192 0.0030 -0.0146
+   148      32    13652 | +0.0955 0.0036 +0.0963 | +0.0760 0.0033 +0.0810 | -0.0195 0.0030 -0.0152
+   156      40    13108 | +0.0787 0.0037 +0.0833 | +0.0815 0.0034 +0.0871 | +0.0028 0.0032 +0.0038
+   164      48    11831 | +0.0814 0.0040 +0.0839 | +0.0859 0.0036 +0.0915 | +0.0045 0.0034 +0.0077
+   172      56    11712 | +0.0641 0.0041 +0.0684 | +0.0765 0.0036 +0.0818 | +0.0124 0.0036 +0.0134
+   180      64    10871 | +0.0867 0.0043 +0.0897 | +0.1062 0.0037 +0.1072 | +0.0195 0.0039 +0.0175
+   188      72    10682 | +0.1200 0.0046 +0.1194 | +0.1196 0.0040 +0.1174 | -0.0004 0.0040 -0.0020
+   196      80     6711 | +0.1628 0.0059 +0.1546 | +0.1306 0.0050 +0.1315 | -0.0322 0.0053 -0.0230
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0712  Var(b) 0.00103 degC^2  sd(b) 0.0321 degC  range 0.1462 degC
+  A-B   mean +0.0586  Var(b) 0.00105 degC^2  sd(b) 0.0325 degC  range 0.1292 degC
+  M-B   mean -0.0126  Var(b) 0.00025 degC^2  sd(b) 0.0159 degC  range 0.0557 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0861     0.0000     0.0534     0.0000    -0.0326     0.0000
+     8     0.0885     0.0103     0.0612     0.0193    -0.0274     0.0089
+    16     0.0856    -0.0008     0.0616    -0.0045    -0.0240    -0.0038
+    24     0.0715     0.0162     0.0554     0.0176    -0.0161     0.0014
+    32     0.0791     0.0172     0.0593     0.0217    -0.0197     0.0045
+    40     0.0579     0.0254     0.0605     0.0266     0.0026     0.0012
+    48     0.0515     0.0324     0.0589     0.0326     0.0074     0.0002
+    56     0.0411     0.0273     0.0463     0.0355     0.0053     0.0082
+    64     0.0490     0.0407     0.0550     0.0522     0.0060     0.0115
+    72     0.0778     0.0416     0.0599     0.0575    -0.0180     0.0160
+    80     0.1219     0.0327     0.0913     0.0403    -0.0306     0.0076
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00036  Var(odd) 0.00062  degC^2   -> odd is 63% of the total
+  A-B   Var(even) 0.00006  Var(odd) 0.00096  degC^2   -> odd is 94% of the total
+  M-B   Var(even) 0.00020  Var(odd) 0.00005  degC^2   -> odd is 20% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +1.01 | ascending +0.29 | descending +1.49   max +6.02 at 56 deg S
+  even M-B (MODIS)    all +1.05 | ascending +0.05 | descending +1.72   max +9.02 at 57 deg N
+  odd A-M             all +1.07 | ascending -0.14 | descending +1.87   max +8.17 at 56 deg S
+
+Across-track sampling (occupied bins only):
+  21 occupied of 29 bins, columns 36-196 px; min 4219, median 13190, max 16696
+=======================================
+
+
+=== Annual orbit-position datasets ===
+  year       matchups    occ.bins   cache file
+  2002         37,775         889   matchups_filtered_orbitpos_all_2002_c8_r64.mat
+  2003        140,178         969   matchups_filtered_orbitpos_all_2003_c8_r64.mat
+  2004        170,381         967   matchups_filtered_orbitpos_all_2004_c8_r64.mat
+  2005        274,314         970   matchups_filtered_orbitpos_all_2005_c8_r64.mat
+  2006        369,178        1031   matchups_filtered_orbitpos_all_2006_c8_r64.mat
+  2007        320,540        1058   matchups_filtered_orbitpos_all_2007_c8_r64.mat
+  2008        345,808        1088   matchups_filtered_orbitpos_all_2008_c8_r64.mat
+  2009        350,972        1070   matchups_filtered_orbitpos_all_2009_c8_r64.mat
+  2010        421,936        1082   matchups_filtered_orbitpos_all_2010_c8_r64.mat
+  2011        270,491        1074   matchups_filtered_orbitpos_all_2011_c8_r64.mat
+
+Replot any year with: matchup_orbit_position_map('Years', <y>, 'Plot', true)
+
+===== Season DJF  (months [12 1 2];  1 of 4) =====
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 666861 kept (subset "all", months [12 1 2]).
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_DJF_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: all
+matchups  : 666861 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 1061 bins (58.1%), median count 588, max 2468
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80    10485 | +0.0572 0.0048 +0.0620 | +0.0622 0.0042 +0.0506 | +0.0050 0.0041 -0.0113
+    44     -72    23977 | +0.0136 0.0030 +0.0158 | +0.0209 0.0027 +0.0194 | +0.0074 0.0025 +0.0036
+    52     -64    27444 | -0.0248 0.0027 -0.0237 | -0.0053 0.0024 -0.0061 | +0.0195 0.0023 +0.0176
+    60     -56    29952 | -0.0090 0.0025 -0.0094 | +0.0101 0.0023 +0.0074 | +0.0191 0.0021 +0.0168
+    68     -48    32503 | -0.0155 0.0023 -0.0139 | +0.0095 0.0022 +0.0086 | +0.0251 0.0019 +0.0225
+    76     -40    34022 | +0.0012 0.0022 +0.0005 | +0.0136 0.0022 +0.0121 | +0.0123 0.0018 +0.0116
+    84     -32    37580 | +0.0181 0.0021 +0.0181 | +0.0211 0.0021 +0.0205 | +0.0031 0.0017 +0.0024
+    92     -24    37640 | +0.0491 0.0021 +0.0488 | +0.0409 0.0020 +0.0393 | -0.0082 0.0017 -0.0095
+   100     -16    40711 | +0.0562 0.0020 +0.0545 | +0.0510 0.0019 +0.0489 | -0.0052 0.0016 -0.0056
+   108      -8    40621 | +0.0743 0.0020 +0.0720 | +0.0649 0.0019 +0.0616 | -0.0094 0.0016 -0.0104
+   116       0    40541 | +0.0863 0.0020 +0.0844 | +0.0750 0.0019 +0.0746 | -0.0113 0.0016 -0.0098
+   124       8    40274 | +0.0925 0.0020 +0.0931 | +0.0757 0.0019 +0.0780 | -0.0168 0.0016 -0.0150
+   132      16    37492 | +0.0980 0.0021 +0.0970 | +0.0914 0.0020 +0.0929 | -0.0066 0.0016 -0.0041
+   140      24    37950 | +0.0877 0.0020 +0.0874 | +0.0858 0.0020 +0.0885 | -0.0019 0.0017 +0.0012
+   148      32    34991 | +0.0847 0.0022 +0.0849 | +0.0834 0.0021 +0.0873 | -0.0012 0.0018 +0.0024
+   156      40    33170 | +0.0755 0.0023 +0.0762 | +0.0879 0.0021 +0.0915 | +0.0124 0.0018 +0.0153
+   164      48    30888 | +0.0805 0.0024 +0.0821 | +0.1017 0.0023 +0.1055 | +0.0211 0.0020 +0.0234
+   172      56    29352 | +0.0691 0.0025 +0.0718 | +0.1015 0.0023 +0.1048 | +0.0324 0.0021 +0.0330
+   180      64    26783 | +0.0973 0.0027 +0.0975 | +0.1261 0.0024 +0.1263 | +0.0288 0.0023 +0.0288
+   188      72    25280 | +0.1104 0.0030 +0.1099 | +0.1157 0.0026 +0.1125 | +0.0053 0.0025 +0.0026
+   196      80    15205 | +0.1322 0.0040 +0.1304 | +0.1300 0.0033 +0.1312 | -0.0021 0.0034 +0.0008
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0584  Var(b) 0.00170 degC^2  sd(b) 0.0412 degC  range 0.1541 degC
+  A-B   mean +0.0632  Var(b) 0.00153 degC^2  sd(b) 0.0391 degC  range 0.1373 degC
+  M-B   mean +0.0048  Var(b) 0.00019 degC^2  sd(b) 0.0138 degC  range 0.0480 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0844     0.0000     0.0746     0.0000    -0.0098     0.0000
+     8     0.0825     0.0105     0.0698     0.0082    -0.0127    -0.0023
+    16     0.0757     0.0212     0.0709     0.0220    -0.0048     0.0007
+    24     0.0681     0.0193     0.0639     0.0246    -0.0042     0.0053
+    32     0.0515     0.0334     0.0539     0.0334     0.0024     0.0000
+    40     0.0384     0.0379     0.0518     0.0397     0.0134     0.0019
+    48     0.0341     0.0480     0.0571     0.0484     0.0229     0.0004
+    56     0.0312     0.0406     0.0561     0.0487     0.0249     0.0081
+    64     0.0369     0.0606     0.0601     0.0662     0.0232     0.0056
+    72     0.0628     0.0470     0.0659     0.0465     0.0031    -0.0005
+    80     0.0962     0.0342     0.0909     0.0403    -0.0053     0.0061
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00042  Var(odd) 0.00125  degC^2   -> odd is 75% of the total
+  A-B   Var(even) 0.00008  Var(odd) 0.00143  degC^2   -> odd is 95% of the total
+  M-B   Var(even) 0.00018  Var(odd) 0.00001  degC^2   -> odd is 7% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +1.06 | ascending +0.84 | descending +1.22   max +7.77 at 65 deg S
+  even M-B (MODIS)    all +0.96 | ascending +1.74 | descending +0.39   max +9.63 at 73 deg N
+  odd A-M             all +1.07 | ascending +0.75 | descending +1.30   max +8.95 at 65 deg S
+
+Across-track sampling (occupied bins only):
+  21 occupied of 29 bins, columns 36-196 px; min 10485, median 33170, max 40711
+=======================================
+
+
+===== Season MAM  (months [3 4 5];  2 of 4) =====
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 677984 kept (subset "all", months [3 4 5]).
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_MAM_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: all
+matchups  : 677984 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 1087 bins (59.5%), median count 478, max 2194
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80    10591 | +0.0503 0.0048 +0.0438 | +0.0507 0.0044 +0.0343 | +0.0004 0.0041 -0.0095
+    44     -72    26526 | +0.0050 0.0029 +0.0002 | +0.0075 0.0026 +0.0011 | +0.0025 0.0026 +0.0009
+    52     -64    28897 | -0.0256 0.0027 -0.0288 | -0.0041 0.0024 -0.0098 | +0.0215 0.0023 +0.0191
+    60     -56    31804 | -0.0232 0.0025 -0.0294 | +0.0077 0.0023 -0.0005 | +0.0309 0.0021 +0.0289
+    68     -48    34686 | -0.0200 0.0023 -0.0247 | +0.0186 0.0022 +0.0107 | +0.0386 0.0020 +0.0354
+    76     -40    36721 | +0.0005 0.0022 -0.0062 | +0.0178 0.0021 +0.0104 | +0.0173 0.0018 +0.0166
+    84     -32    39696 | +0.0228 0.0021 +0.0154 | +0.0313 0.0020 +0.0232 | +0.0085 0.0018 +0.0079
+    92     -24    41319 | +0.0292 0.0020 +0.0244 | +0.0405 0.0020 +0.0338 | +0.0113 0.0016 +0.0094
+   100     -16    42412 | +0.0436 0.0020 +0.0370 | +0.0456 0.0020 +0.0382 | +0.0020 0.0016 +0.0013
+   108      -8    39753 | +0.0432 0.0020 +0.0449 | +0.0398 0.0020 +0.0417 | -0.0035 0.0017 -0.0032
+   116       0    39409 | +0.0515 0.0020 +0.0539 | +0.0391 0.0019 +0.0457 | -0.0124 0.0017 -0.0082
+   124       8    37645 | +0.0572 0.0021 +0.0621 | +0.0515 0.0020 +0.0595 | -0.0058 0.0017 -0.0025
+   132      16    36136 | +0.0614 0.0021 +0.0653 | +0.0642 0.0020 +0.0733 | +0.0027 0.0018 +0.0079
+   140      24    36229 | +0.0586 0.0022 +0.0653 | +0.0669 0.0020 +0.0764 | +0.0083 0.0018 +0.0111
+   148      32    33720 | +0.0734 0.0023 +0.0791 | +0.0806 0.0022 +0.0901 | +0.0072 0.0019 +0.0110
+   156      40    32989 | +0.0627 0.0024 +0.0704 | +0.0892 0.0022 +0.0980 | +0.0265 0.0020 +0.0276
+   164      48    30145 | +0.0658 0.0025 +0.0733 | +0.0926 0.0023 +0.1006 | +0.0268 0.0021 +0.0273
+   172      56    28425 | +0.0778 0.0027 +0.0852 | +0.1170 0.0024 +0.1243 | +0.0391 0.0023 +0.0391
+   180      64    27477 | +0.0982 0.0028 +0.1025 | +0.1227 0.0025 +0.1238 | +0.0245 0.0025 +0.0213
+   188      72    26872 | +0.1049 0.0029 +0.1051 | +0.1235 0.0026 +0.1183 | +0.0185 0.0026 +0.0132
+   196      80    16530 | +0.1292 0.0039 +0.1254 | +0.1155 0.0032 +0.1128 | -0.0137 0.0035 -0.0126
+   204      88        2 | +0.2636 0.0000     NaN | -0.1746 0.0000     NaN | -0.4381 0.0000     NaN
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0429  Var(b) 0.00173 degC^2  sd(b) 0.0416 degC  range 0.1547 degC
+  A-B   mean +0.0549  Var(b) 0.00169 degC^2  sd(b) 0.0411 degC  range 0.1341 degC
+  M-B   mean +0.0119  Var(b) 0.00019 degC^2  sd(b) 0.0137 degC  range 0.0517 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0539     0.0000     0.0457     0.0000    -0.0082     0.0000
+     8     0.0535     0.0086     0.0506     0.0089    -0.0029     0.0003
+    16     0.0512     0.0142     0.0558     0.0175     0.0046     0.0033
+    24     0.0448     0.0204     0.0551     0.0213     0.0103     0.0009
+    32     0.0472     0.0319     0.0566     0.0334     0.0094     0.0015
+    40     0.0321     0.0383     0.0542     0.0438     0.0221     0.0055
+    48     0.0243     0.0490     0.0557     0.0449     0.0313    -0.0041
+    56     0.0279     0.0573     0.0619     0.0624     0.0340     0.0051
+    64     0.0368     0.0657     0.0570     0.0668     0.0202     0.0011
+    72     0.0527     0.0525     0.0597     0.0586     0.0070     0.0061
+    80     0.0846     0.0408     0.0735     0.0392    -0.0110    -0.0016
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00017  Var(odd) 0.00150  degC^2   -> odd is 90% of the total
+  A-B   Var(even) 0.00003  Var(odd) 0.00166  degC^2   -> odd is 98% of the total
+  M-B   Var(even) 0.00017  Var(odd) 0.00001  degC^2   -> odd is 6% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +1.04 | ascending +0.54 | descending +1.35   max +29.89 at 78 deg N
+  even M-B (MODIS)    all +1.06 | ascending +2.16 | descending +0.37   max +40.10 at 78 deg N
+  odd A-M             all +1.03 | ascending +0.36 | descending +1.44   max +15.21 at 78 deg N
+
+Across-track sampling (occupied bins only):
+  22 occupied of 29 bins, columns 36-204 px; min 2, median 33354, max 42412
+=======================================
+
+
+===== Season JJA  (months [6 7 8];  3 of 4) =====
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 720664 kept (subset "all", months [6 7 8]).
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_JJA_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: all
+matchups  : 720664 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 1051 bins (57.5%), median count 497, max 3620
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80    11480 | +0.0953 0.0047 +0.0933 | +0.0531 0.0041 +0.0454 | -0.0422 0.0040 -0.0480
+    44     -72    27048 | +0.0429 0.0029 +0.0425 | +0.0170 0.0025 +0.0130 | -0.0259 0.0025 -0.0295
+    52     -64    29936 | +0.0139 0.0027 +0.0148 | +0.0101 0.0023 +0.0072 | -0.0038 0.0023 -0.0075
+    60     -56    34963 | +0.0201 0.0023 +0.0183 | +0.0171 0.0021 +0.0135 | -0.0030 0.0020 -0.0048
+    68     -48    37039 | +0.0137 0.0022 +0.0138 | +0.0231 0.0020 +0.0194 | +0.0094 0.0019 +0.0056
+    76     -40    40236 | +0.0274 0.0021 +0.0259 | +0.0308 0.0019 +0.0267 | +0.0034 0.0018 +0.0008
+    84     -32    42704 | +0.0489 0.0020 +0.0486 | +0.0447 0.0019 +0.0401 | -0.0041 0.0017 -0.0085
+    92     -24    44702 | +0.0564 0.0019 +0.0551 | +0.0420 0.0018 +0.0376 | -0.0144 0.0016 -0.0175
+   100     -16    43684 | +0.0546 0.0020 +0.0533 | +0.0428 0.0019 +0.0408 | -0.0119 0.0016 -0.0125
+   108      -8    41275 | +0.0625 0.0020 +0.0631 | +0.0261 0.0018 +0.0297 | -0.0365 0.0017 -0.0334
+   116       0    40146 | +0.0678 0.0021 +0.0690 | +0.0308 0.0019 +0.0362 | -0.0370 0.0017 -0.0327
+   124       8    39592 | +0.0732 0.0021 +0.0739 | +0.0402 0.0019 +0.0466 | -0.0330 0.0017 -0.0273
+   132      16    38323 | +0.0727 0.0021 +0.0739 | +0.0376 0.0019 +0.0439 | -0.0351 0.0018 -0.0300
+   140      24    38532 | +0.0765 0.0021 +0.0773 | +0.0554 0.0020 +0.0600 | -0.0211 0.0019 -0.0174
+   148      32    34791 | +0.0663 0.0023 +0.0640 | +0.0505 0.0021 +0.0551 | -0.0158 0.0020 -0.0089
+   156      40    34025 | +0.0754 0.0023 +0.0758 | +0.0595 0.0021 +0.0637 | -0.0158 0.0020 -0.0121
+   164      48    32428 | +0.0622 0.0024 +0.0657 | +0.0547 0.0022 +0.0580 | -0.0075 0.0021 -0.0076
+   172      56    31745 | +0.0539 0.0025 +0.0546 | +0.0427 0.0022 +0.0444 | -0.0112 0.0022 -0.0102
+   180      64    30730 | +0.0595 0.0026 +0.0572 | +0.0507 0.0022 +0.0484 | -0.0088 0.0023 -0.0087
+   188      72    29948 | +0.0569 0.0028 +0.0603 | +0.0421 0.0023 +0.0368 | -0.0148 0.0024 -0.0235
+   196      80    17337 | +0.1117 0.0037 +0.1105 | +0.0636 0.0032 +0.0589 | -0.0481 0.0034 -0.0516
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0555  Var(b) 0.00048 degC^2  sd(b) 0.0220 degC  range 0.0967 degC
+  A-B   mean +0.0389  Var(b) 0.00023 degC^2  sd(b) 0.0153 degC  range 0.0565 degC
+  M-B   mean -0.0166  Var(b) 0.00017 degC^2  sd(b) 0.0130 degC  range 0.0573 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0690     0.0000     0.0362     0.0000    -0.0327     0.0000
+     8     0.0685     0.0054     0.0382     0.0085    -0.0303     0.0031
+    16     0.0636     0.0103     0.0424     0.0015    -0.0212    -0.0088
+    24     0.0662     0.0111     0.0488     0.0112    -0.0174     0.0001
+    32     0.0563     0.0077     0.0476     0.0075    -0.0087    -0.0002
+    40     0.0509     0.0249     0.0452     0.0185    -0.0057    -0.0065
+    48     0.0397     0.0259     0.0387     0.0193    -0.0010    -0.0066
+    56     0.0365     0.0182     0.0289     0.0155    -0.0075    -0.0027
+    64     0.0360     0.0212     0.0278     0.0206    -0.0081    -0.0006
+    72     0.0514     0.0089     0.0249     0.0119    -0.0265     0.0030
+    80     0.1019     0.0086     0.0521     0.0067    -0.0498    -0.0018
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00023  Var(odd) 0.00024  degC^2   -> odd is 51% of the total
+  A-B   Var(even) 0.00007  Var(odd) 0.00017  degC^2   -> odd is 72% of the total
+  M-B   Var(even) 0.00015  Var(odd) 0.00002  degC^2   -> odd is 12% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +0.93 | ascending -1.68 | descending +2.50   max +16.77 at 77 deg N
+  even M-B (MODIS)    all +0.99 | ascending +0.66 | descending +1.19   max +6.15 at 41 deg N
+  odd A-M             all +0.95 | ascending -1.14 | descending +2.23   max +6.21 at 4 deg S
+
+Across-track sampling (occupied bins only):
+  21 occupied of 29 bins, columns 36-196 px; min 11480, median 34963, max 44702
+=======================================
+
+
+===== Season SON  (months [9 10 11];  4 of 4) =====
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 636064 kept (subset "all", months [9 10 11]).
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_SON_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: all
+matchups  : 636064 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 1059 bins (58.0%), median count 503, max 2476
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80     9399 | +0.0446 0.0051 +0.0549 | +0.0543 0.0047 +0.0511 | +0.0097 0.0044 -0.0038
+    44     -72    23193 | +0.0302 0.0032 +0.0365 | +0.0191 0.0027 +0.0205 | -0.0111 0.0027 -0.0160
+    52     -64    26270 | -0.0126 0.0028 -0.0058 | +0.0002 0.0025 +0.0003 | +0.0128 0.0024 +0.0060
+    60     -56    28505 | -0.0146 0.0026 -0.0115 | +0.0004 0.0024 -0.0008 | +0.0149 0.0022 +0.0107
+    68     -48    31446 | -0.0040 0.0024 -0.0015 | +0.0130 0.0022 +0.0113 | +0.0171 0.0020 +0.0128
+    76     -40    32780 | +0.0130 0.0023 +0.0145 | +0.0195 0.0022 +0.0188 | +0.0065 0.0019 +0.0044
+    84     -32    36517 | +0.0340 0.0022 +0.0355 | +0.0404 0.0021 +0.0399 | +0.0065 0.0018 +0.0044
+    92     -24    36627 | +0.0546 0.0022 +0.0552 | +0.0463 0.0021 +0.0454 | -0.0083 0.0017 -0.0099
+   100     -16    37790 | +0.0722 0.0021 +0.0744 | +0.0583 0.0020 +0.0582 | -0.0140 0.0017 -0.0162
+   108      -8    38754 | +0.0925 0.0020 +0.0929 | +0.0787 0.0020 +0.0765 | -0.0138 0.0016 -0.0165
+   116       0    38840 | +0.0969 0.0020 +0.0969 | +0.0811 0.0020 +0.0809 | -0.0158 0.0016 -0.0160
+   124       8    38046 | +0.1124 0.0021 +0.1122 | +0.0950 0.0020 +0.0959 | -0.0174 0.0017 -0.0163
+   132      16    36609 | +0.0997 0.0021 +0.0959 | +0.0837 0.0021 +0.0825 | -0.0160 0.0017 -0.0134
+   140      24    36331 | +0.0842 0.0021 +0.0825 | +0.0760 0.0021 +0.0769 | -0.0082 0.0017 -0.0056
+   148      32    34011 | +0.0919 0.0022 +0.0853 | +0.0819 0.0021 +0.0813 | -0.0101 0.0018 -0.0040
+   156      40    32035 | +0.0731 0.0023 +0.0711 | +0.0755 0.0022 +0.0785 | +0.0023 0.0020 +0.0074
+   164      48    28745 | +0.0674 0.0026 +0.0637 | +0.0720 0.0023 +0.0736 | +0.0047 0.0022 +0.0099
+   172      56    27417 | +0.0560 0.0026 +0.0542 | +0.0722 0.0023 +0.0743 | +0.0161 0.0023 +0.0202
+   180      64    25066 | +0.0775 0.0029 +0.0741 | +0.0883 0.0025 +0.0901 | +0.0107 0.0025 +0.0160
+   188      72    23222 | +0.0873 0.0031 +0.0873 | +0.0697 0.0026 +0.0708 | -0.0176 0.0028 -0.0165
+   196      80    14461 | +0.1014 0.0041 +0.0959 | +0.0683 0.0034 +0.0665 | -0.0331 0.0038 -0.0294
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0619  Var(b) 0.00129 degC^2  sd(b) 0.0359 degC  range 0.1236 degC
+  A-B   mean +0.0583  Var(b) 0.00087 degC^2  sd(b) 0.0296 degC  range 0.0967 degC
+  M-B   mean -0.0035  Var(b) 0.00016 degC^2  sd(b) 0.0127 degC  range 0.0496 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0969     0.0000     0.0809     0.0000    -0.0160     0.0000
+     8     0.1026     0.0096     0.0862     0.0097    -0.0164     0.0001
+    16     0.0851     0.0108     0.0703     0.0122    -0.0148     0.0014
+    24     0.0689     0.0137     0.0611     0.0158    -0.0077     0.0021
+    32     0.0604     0.0249     0.0606     0.0207     0.0002    -0.0042
+    40     0.0428     0.0283     0.0487     0.0298     0.0059     0.0015
+    48     0.0311     0.0326     0.0425     0.0312     0.0114    -0.0014
+    56     0.0213     0.0328     0.0368     0.0375     0.0154     0.0047
+    64     0.0342     0.0399     0.0452     0.0449     0.0110     0.0050
+    72     0.0619     0.0254     0.0457     0.0251    -0.0162    -0.0003
+    80     0.0754     0.0205     0.0588     0.0077    -0.0166    -0.0128
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00068  Var(odd) 0.00058  degC^2   -> odd is 46% of the total
+  A-B   Var(even) 0.00024  Var(odd) 0.00062  degC^2   -> odd is 72% of the total
+  M-B   Var(even) 0.00014  Var(odd) 0.00001  degC^2   -> odd is 8% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +1.04 | ascending +0.99 | descending +1.07   max +30.49 at 61 deg S
+  even M-B (MODIS)    all +0.95 | ascending +0.32 | descending +1.37   max +12.69 at 61 deg S
+  odd A-M             all +1.11 | ascending +0.95 | descending +1.21   max +45.93 at 61 deg S
+
+Across-track sampling (occupied bins only):
+  21 occupied of 29 bins, columns 36-196 px; min 9399, median 32035, max 38840
+=======================================
+
+
+=== Seasonal orbit-position datasets ===
+(pool: all years)
+ season       matchups    occ.bins   cache file
+    DJF        666,861        1061   matchups_filtered_orbitpos_all_DJF_c8_r64.mat
+    MAM        677,984        1087   matchups_filtered_orbitpos_all_MAM_c8_r64.mat
+    JJA        720,664        1051   matchups_filtered_orbitpos_all_JJA_c8_r64.mat
+    SON        636,064        1059   matchups_filtered_orbitpos_all_SON_c8_r64.mat
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows read; 2701573 kept (subset "all").
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/matchups_filtered_orbitpos_all_allyr_c8_r64.mat
+
+=== Matchup orbit-position summary ===
+file      : /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet
+subset    : all   years: all
+matchups  : 2701573 (of 2701573 rows read)
+grid      : 29 across-track bins (8 px) x 63 along-track bins (64 px)
+occupied  : 1133 bins (62.0%), median count 1868, max 9233
+
+Across-track profiles.  "raw" = count-weighted over along-track (every
+matchup equally weighted, so latitude sampling is folded in); "adj" = the
+across-track term of the two-way fit d ~ a(col) + s(row), i.e. with the
+along-track/latitude term projected out.  dNadir = signed distance from nadir.
+Bins with N < 500 are excluded from "adj" and from the statistics below.
+
+    px  dNadir        N |  A-M raw+-SE / adj |  A-B raw+-SE / adj |  M-B raw+-SE / adj
+    36     -80    41955 | +0.0631 0.0024 +0.0653 | +0.0550 0.0022 +0.0468 | -0.0080 0.0021 -0.0185
+    44     -72   100744 | +0.0230 0.0015 +0.0240 | +0.0159 0.0013 +0.0136 | -0.0071 0.0013 -0.0105
+    52     -64   112547 | -0.0118 0.0014 -0.0104 | +0.0004 0.0012 -0.0023 | +0.0122 0.0012 +0.0081
+    60     -56   125224 | -0.0058 0.0012 -0.0065 | +0.0092 0.0011 +0.0057 | +0.0150 0.0011 +0.0123
+    68     -48   135674 | -0.0060 0.0012 -0.0060 | +0.0164 0.0011 +0.0129 | +0.0224 0.0010 +0.0189
+    76     -40   143759 | +0.0110 0.0011 +0.0099 | +0.0208 0.0010 +0.0178 | +0.0098 0.0009 +0.0079
+    84     -32   156497 | +0.0314 0.0010 +0.0303 | +0.0347 0.0010 +0.0314 | +0.0033 0.0009 +0.0011
+    92     -24   160288 | +0.0473 0.0010 +0.0463 | +0.0423 0.0010 +0.0392 | -0.0049 0.0008 -0.0071
+   100     -16   164597 | +0.0562 0.0010 +0.0548 | +0.0491 0.0010 +0.0462 | -0.0071 0.0008 -0.0086
+   108      -8   160403 | +0.0680 0.0010 +0.0678 | +0.0520 0.0010 +0.0518 | -0.0160 0.0008 -0.0160
+   116       0   158936 | +0.0756 0.0010 +0.0754 | +0.0564 0.0010 +0.0587 | -0.0192 0.0008 -0.0166
+   124       8   155557 | +0.0840 0.0010 +0.0849 | +0.0655 0.0010 +0.0693 | -0.0184 0.0008 -0.0157
+   132      16   148560 | +0.0830 0.0011 +0.0824 | +0.0690 0.0010 +0.0722 | -0.0140 0.0009 -0.0102
+   140      24   149042 | +0.0769 0.0011 +0.0777 | +0.0710 0.0010 +0.0750 | -0.0059 0.0009 -0.0026
+   148      32   137513 | +0.0791 0.0011 +0.0784 | +0.0740 0.0011 +0.0782 | -0.0050 0.0009 -0.0002
+   156      40   132219 | +0.0717 0.0012 +0.0731 | +0.0779 0.0011 +0.0824 | +0.0062 0.0010 +0.0093
+   164      48   122206 | +0.0689 0.0012 +0.0699 | +0.0800 0.0011 +0.0836 | +0.0111 0.0010 +0.0136
+   172      56   116939 | +0.0640 0.0013 +0.0656 | +0.0824 0.0012 +0.0855 | +0.0184 0.0011 +0.0200
+   180      64   110056 | +0.0825 0.0014 +0.0818 | +0.0956 0.0012 +0.0958 | +0.0131 0.0012 +0.0140
+   188      72   105322 | +0.0887 0.0015 +0.0901 | +0.0866 0.0013 +0.0846 | -0.0021 0.0013 -0.0054
+   196      80    63533 | +0.1188 0.0020 +0.1165 | +0.0941 0.0016 +0.0932 | -0.0247 0.0018 -0.0233
+   204      88        2 | +0.2636 0.0000     NaN | -0.1746 0.0000     NaN | -0.4381 0.0000     NaN
+
+Count-weighted across-track statistics of the ADJUSTED profile
+(preview of the Task #6.3 term):
+  A-M   mean +0.0546  Var(b) 0.00111 degC^2  sd(b) 0.0333 degC  range 0.1269 degC
+  A-B   mean +0.0535  Var(b) 0.00086 degC^2  sd(b) 0.0293 degC  range 0.0982 degC
+  M-B   mean -0.0011  Var(b) 0.00015 degC^2  sd(b) 0.0123 degC  range 0.0432 degC
+  [Var(b) is the inflation a purely across-track-dependent bias adds to the
+   sigma^2 of whichever instrument carries it (Eq. tc_solution). Still an
+   upper bound: part of the spread is sampling noise (cf. the SE column).
+   Task #6.3 does the real test.]
+
+EVEN / ODD decomposition of the adjusted profile about nadir (px 115.5).
+EVEN = symmetric in |scan angle| (path length / view zenith -> cross-track IR);
+ODD  = left-right antisymmetric, zero at nadir (azimuthal / conical-scan).
+dNadir     A-M ev     A-M od     A-B ev     A-B od     M-B ev     M-B od
+     0     0.0754     0.0000     0.0587     0.0000    -0.0166     0.0000
+     8     0.0764     0.0086     0.0605     0.0087    -0.0159     0.0002
+    16     0.0686     0.0138     0.0592     0.0130    -0.0094    -0.0008
+    24     0.0620     0.0157     0.0571     0.0179    -0.0049     0.0022
+    32     0.0544     0.0241     0.0548     0.0234     0.0004    -0.0007
+    40     0.0415     0.0316     0.0501     0.0323     0.0086     0.0007
+    48     0.0320     0.0379     0.0482     0.0353     0.0163    -0.0026
+    56     0.0295     0.0360     0.0456     0.0399     0.0161     0.0038
+    64     0.0357     0.0461     0.0467     0.0491     0.0111     0.0030
+    72     0.0570     0.0330     0.0491     0.0355    -0.0079     0.0025
+    80     0.0909     0.0256     0.0700     0.0232    -0.0209    -0.0024
+
+  count-weighted variance split:
+  A-M   Var(even) 0.00031  Var(odd) 0.00076  degC^2   -> odd is 71% of the total
+  A-B   Var(even) 0.00004  Var(odd) 0.00081  degC^2   -> odd is 96% of the total
+  M-B   Var(even) 0.00015  Var(odd) 0.00000  degC^2   -> odd is 3% of the total
+
+Amplitude of the across-track shape vs along-track position
+(each along-track bin projected onto the GLOBAL shape; 1 = full strength,
+ 0 = absent, <0 = reversed.  Bridge to Task #5.)
+  odd A-B (AMSR-E)    all +1.03 | ascending +0.41 | descending +1.43   max +8.84 at 77 deg N
+  even M-B (MODIS)    all +1.06 | ascending +0.97 | descending +1.13   max +25.51 at 77 deg N
+  odd A-M             all +1.03 | ascending +0.29 | descending +1.52   max +8.47 at 65 deg S
+
+Across-track sampling (occupied bins only):
+  22 occupied of 29 bins, columns 36-204 px; min 2, median 133946, max 164597
+=======================================
+
+TIME caches 0.1 min
+
+################ Table 2 ################
+define_sigma_regions: boundary line fixed from /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/sigma_regions_fixed_line.mat (D64), five regions
+
+=== 5 sigma-homogeneous regions of the orbit-position grid ===
+grid: 29 across-track bins (8 px) x 63 along-track bins (64 rows); reference map: sigma(A-B) pooled 2002-2011, bins < 10 blanked
+
+boundary line for regions 4/5/6 (highest row in 9-15 with sigma >= 0.405):
+  across-track bin:    5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23  24  25
+  boundary row    :   10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10
+
+reg  col bins  row bins  l2eqa_col     l2eqa_row         cells         N sig(A-B)  latitude / branch
+R1    5-25     52-59       32-199       3264-3775          143    294979    0.475  -68 to -31, descending/night
+R2    5-25     42-51       32-199       2624-3263          210    974428    0.342  -28 to 25, descending/night
+R3    5-25     20-41       32-199       1216-2623          424    650823    0.462  28 to 79, both
+R4    5-25     10-19       32-199        576-1215          210    645023    0.326  -29 to 24, ascending/day
+R5    5-25      3-9        32-199        128-575           132    136320    0.509  -66 to -32, ascending/day
+
+NOTE: regions are orbit-position boxes, not lat/lon polygons -- every bin
+pools all longitudes, and the latitude range above follows from the
+along-track row range (ascending rows 3-29 = day, descending 32-59 = night).
+near-nadir latitude of the along-track rows used as region bounds:
+  row  9 ->  -33.5 deg
+  row 15 ->   +0.0 deg
+  row 19 ->  +23.4 deg
+  row 20 ->  +29.0 deg
+  row 42 ->  +24.4 deg
+  row 52 ->  -32.6 deg
+
+Saved region definition: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/sigma_regions_c8_r64.mat
+R            N  sd(A-B)  lat range
+R1      294979    0.475   -68.1  -31.2
+R2      974428    0.342   -28.2   25.3
+R3      650823    0.462    27.6   79.0
+R4      645023    0.326   -28.9   24.4
+R5      136320    0.509   -65.5  -32.2
+total N 2701573
+line identical to v2: 0 (five regions)
+
+################ Table 4 ################
+Reading /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_filtered_jaxawind.parquet ...
+  2701573 rows.
+  assigned to a region: 2701573 of 2701573 (100.00 %); unassigned bins are the
+  sparse along-track ends and the polar rows the regions leave out.
+
+=== Three-way sigma by region x season  (source: matchups, estimator std) ===
+reg  sea           N   sd(A-M)  sd(A-B)  sd(M-B)     sig_A   sig_M   sig_B    mean A-M  mean A-B  mean M-B
+R1   DJF      93,678    0.4185   0.4458   0.3462    0.3564  0.2194  0.2678     +0.0076   +0.0164   +0.0088
+                                                                             [0.3544-0.3585] [0.2168-0.2219] [0.2652-0.2703]
+R1   MAM      87,259    0.4330   0.4866   0.3771    0.3756  0.2155  0.3094     -0.0059   +0.0145   +0.0204
+                                                                             [0.3735-0.3781] [0.2124-0.2184] [0.3065-0.3123]
+R1   JJA      59,321    0.4397   0.4967   0.3672    0.3907  0.2017  0.3068     -0.0556   -0.0219   +0.0337
+                                                                             [0.3876-0.3935] [0.1979-0.2058] [0.3035-0.3100]
+R1   SON      54,721    0.4336   0.4794   0.3419    0.3879  0.1938  0.2816     -0.0523   -0.0004   +0.0519
+                                                                             [0.3849-0.3907] [0.1900-0.1975] [0.2784-0.2851]
+     all     294,979  (high-sigma southern band, descending/night; lat -68 to -31)
+
+R2   DJF     242,150    0.4122   0.3403   0.3372    0.2932  0.2896  0.1726     +0.0737   +0.0505   -0.0232
+                                                                             [0.2921-0.2944] [0.2883-0.2909] [0.1711-0.1742]
+R2   MAM     256,390    0.4216   0.3462   0.3405    0.3013  0.2948  0.1704     +0.0622   +0.0584   -0.0039
+                                                                             [0.3004-0.3025] [0.2937-0.2961] [0.1687-0.1720]
+R2   JJA     247,484    0.4103   0.3400   0.3355    0.2927  0.2875  0.1730     +0.0502   +0.0496   -0.0005
+                                                                             [0.2915-0.2937] [0.2863-0.2887] [0.1714-0.1747]
+R2   SON     228,404    0.4150   0.3418   0.3419    0.2934  0.2935  0.1753     +0.0686   +0.0546   -0.0140
+                                                                             [0.2925-0.2946] [0.2923-0.2947] [0.1736-0.1768]
+     all     974,428  (low-sigma tropical band, descending/night; lat -28 to 25)
+
+R3   DJF      98,304    0.4720   0.5089   0.3847    0.4085  0.2364  0.3035     +0.0982   +0.0646   -0.0336
+                                                                             [0.4060-0.4109] [0.2337-0.2394] [0.3005-0.3068]
+R3   MAM     142,461    0.4571   0.4822   0.4118    0.3687  0.2702  0.3108     +0.0457   +0.0376   -0.0082
+                                                                             [0.3668-0.3704] [0.2679-0.2723] [0.3079-0.3136]
+R3   JJA     241,331    0.4477   0.4218   0.3975    0.3319  0.3004  0.2603     +0.0856   +0.0273   -0.0584
+                                                                             [0.3304-0.3333] [0.2987-0.3019] [0.2586-0.2620]
+R3   SON     168,727    0.4506   0.4689   0.3961    0.3647  0.2646  0.2947     +0.0990   +0.0505   -0.0484
+                                                                             [0.3628-0.3666] [0.2624-0.2668] [0.2922-0.2971]
+     all     650,823  (high-sigma northern band, both branches; lat 28 to 79)
+
+R4   DJF     180,065    0.3905   0.3278   0.3237    0.2785  0.2737  0.1729     +0.0329   +0.0736   +0.0407
+                                                                             [0.2773-0.2797] [0.2722-0.2750] [0.1710-0.1746]
+R4   MAM     161,126    0.4090   0.3216   0.3505    0.2720  0.3055  0.1717     +0.0205   +0.0617   +0.0412
+                                                                             [0.2705-0.2733] [0.3038-0.3070] [0.1697-0.1736]
+R4   JJA     150,026    0.4300   0.3252   0.3666    0.2795  0.3268  0.1662     +0.0594   +0.0553   -0.0041
+                                                                             [0.2779-0.2809] [0.3251-0.3283] [0.1642-0.1681]
+R4   SON     153,806    0.4003   0.3298   0.3287    0.2837  0.2824  0.1682     +0.0585   +0.0822   +0.0237
+                                                                             [0.2824-0.2851] [0.2810-0.2839] [0.1663-0.1700]
+     all     645,023  (low-sigma tropical band, ascending/day; lat -29 to 24)
+
+R5   DJF      52,664    0.4532   0.4864   0.3419    0.4031  0.2070  0.2721     +0.0918   +0.1663   +0.0745
+                                                                             [0.4001-0.4063] [0.2034-0.2109] [0.2688-0.2754]
+R5   MAM      30,748    0.4702   0.5217   0.3608    0.4261  0.1988  0.3011     +0.1252   +0.1841   +0.0589
+                                                                             [0.4221-0.4297] [0.1936-0.2045] [0.2965-0.3057]
+R5   JJA      22,502    0.4761   0.5413   0.3640    0.4400  0.1818  0.3153     +0.0573   +0.0967   +0.0394
+                                                                             [0.4357-0.4447] [0.1748-0.1877] [0.3101-0.3209]
+R5   SON      30,406    0.4721   0.5048   0.3352    0.4274  0.2005  0.2686     +0.0280   +0.1147   +0.0867
+                                                                             [0.4237-0.4312] [0.1953-0.2047] [0.2639-0.2729]
+     all     136,320  (high-sigma southern band, ascending/day, full swath; lat -66 to -32)
+
+Saved /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/region_season_three_way.mat
+Saved /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/region_season_three_way.csv
+(5 regions x 4 seasons = 20 subsets)
+    region    season        N          sdAM       sdAB       sdMB       sigA       sigM       sigB        meanAM        meanAB        meanMB       sigA_lo    sigA_hi     sigA_sd      sigM_lo    sigM_hi     sigM_sd      sigB_lo    sigB_hi     sigB_sd  
+    ______    ______    __________    _______    _______    _______    _______    _______    _______    __________    __________    ___________    _______    _______    __________    _______    _______    __________    _______    _______    __________
+
+     "R1"     "DJF"          93678    0.41852    0.44582    0.34617    0.35643    0.21936     0.2678     0.0076008      0.016434      0.0088334    0.35445    0.35851     0.0010408     0.2168    0.22192     0.0013101    0.26524    0.27027     0.0013202
+     "R1"     "MAM"          87259    0.43303    0.48663    0.37707     0.3756    0.21551    0.30942    -0.0058709      0.014499        0.02037    0.37349    0.37807     0.0011994    0.21238    0.21844     0.0015762    0.30651    0.31228      0.001437
+     "R1"     "JJA"          59321    0.43968    0.49673    0.36716    0.39067    0.20173    0.30678     -0.055568     -0.021854       0.033713    0.38756     0.3935     0.0015202    0.19789     0.2058     0.0019628     0.3035    0.31001     0.0016538
+     "R1"     "SON"          54721    0.43365    0.47936    0.34187    0.38792    0.19383    0.28161     -0.052294    -0.0004215       0.051872    0.38491    0.39073     0.0014001    0.19004    0.19748     0.0018924    0.27843    0.28511     0.0016609
+     "R2"     "DJF"     2.4215e+05    0.41216    0.34026    0.33719    0.29322    0.28965    0.17263      0.073684      0.050527      -0.023157    0.29209    0.29435    0.00057374    0.28831    0.29094    0.00063924    0.17106    0.17417    0.00080838
+     "R2"     "MAM"     2.5639e+05    0.42157    0.34618    0.34052    0.30134    0.29482     0.1704      0.062228       0.05837     -0.0038584    0.30038    0.30246     0.0005398    0.29366    0.29609    0.00063899    0.16871    0.17198    0.00082089
+     "R2"     "JJA"     2.4748e+05    0.41029       0.34    0.33555    0.29269    0.28751      0.173      0.050168      0.049637    -0.00053099    0.29152    0.29375    0.00054039    0.28629    0.28874    0.00062013    0.17144    0.17467    0.00080175
+     "R2"     "SON"      2.284e+05    0.41502    0.34183    0.34188    0.29344    0.29349    0.17535      0.068557      0.054569      -0.013989    0.29253    0.29458    0.00054666    0.29226    0.29469    0.00060586    0.17356    0.17685    0.00080187
+     "R3"     "DJF"          98304    0.47197    0.50887    0.38471    0.40847    0.23644    0.30348      0.098166      0.064583      -0.033583    0.40604    0.41091      0.001185    0.23369    0.23941      0.001406    0.30055    0.30679     0.0015609
+     "R3"     "MAM"     1.4246e+05    0.45711    0.48221    0.41179    0.36872    0.27018    0.31076      0.045747      0.037564     -0.0081826    0.36681    0.37044    0.00095158    0.26787    0.27226     0.0010857    0.30794    0.31364     0.0013957
+     "R3"     "JJA"     2.4133e+05    0.44771    0.42184    0.39752    0.33194    0.30043    0.26031      0.085645      0.027253      -0.058392    0.33044    0.33335    0.00072701    0.29873    0.30188    0.00078706     0.2586    0.26203    0.00086785
+     "R3"     "SON"     1.6873e+05    0.45056    0.46888    0.39609    0.36466    0.26461    0.29473      0.098973      0.050524       -0.04845    0.36281    0.36657    0.00087333    0.26242    0.26676      0.001039    0.29224    0.29708     0.0012476
+     "R4"     "DJF"     1.8006e+05    0.39049    0.32781     0.3237    0.27853    0.27368    0.17286       0.03288      0.073619        0.04074    0.27735    0.27973    0.00063781    0.27224      0.275    0.00070679    0.17098    0.17456    0.00086208
+     "R4"     "MAM"     1.6113e+05    0.40905    0.32164    0.35047    0.27197    0.30553     0.1717      0.020524      0.061733       0.041209    0.27046    0.27326    0.00071076    0.30381    0.30701     0.0008236    0.16973    0.17356    0.00097484
+     "R4"     "JJA"     1.5003e+05    0.43002    0.32516    0.36664    0.27949    0.32681    0.16618      0.059386      0.055329     -0.0040569     0.2779    0.28086    0.00074495    0.32512    0.32833     0.0008378    0.16421    0.16806     0.0010161
+     "R4"     "SON"     1.5381e+05    0.40031    0.32978    0.32873    0.28368    0.28245    0.16818      0.058537      0.082234       0.023697    0.28242    0.28511    0.00069796    0.28097    0.28387    0.00078833    0.16626    0.16995    0.00091381
+     "R5"     "DJF"          52664    0.45316    0.48638    0.34192    0.40312      0.207    0.27215      0.091784       0.16627       0.074486    0.40013    0.40631      0.001505    0.20341    0.21094      0.001812    0.26883    0.27536     0.0017052
+     "R5"     "MAM"          30748    0.47016    0.52171     0.3608    0.42606     0.1988    0.30108       0.12518       0.18412       0.058944    0.42212    0.42974      0.001955    0.19357    0.20455     0.0027248    0.29654    0.30565     0.0023882
+     "R5"     "JJA"          22502    0.47605    0.54126    0.36397    0.43995    0.18185    0.31529      0.057268      0.096701       0.039433    0.43572    0.44474     0.0023135     0.1748    0.18774     0.0033023    0.31013    0.32088     0.0028782
+     "R5"     "SON"          30406    0.47209     0.5048    0.33518     0.4274    0.20049    0.26861       0.02803       0.11468       0.086653    0.42366    0.43116     0.0019441    0.19527    0.20474      0.002473    0.26387    0.27293     0.0022451
+
+TIME table4 2.1 min
+
+################ Delta T_3x3 ################
+build_preclip_matchups: loaded cache (2740316 rows) from /Users/petercornillon/Data/three-way/jaxawind_derived/matchups_preclip_jaxawind.parquet
+
+modis_3x3_range_hist: N = 2701573 (post-clip table)
+  mean 0.4429   median 0.3500   sd 0.3469   min 0.015   max 10.285 degC
+  dT3x3 is quantized at 0.005 degC (all values are exact multiples)
+
+  percentiles of max-min over the 3x3 (degC)
+          1       5      10      25      50      75      90      95      99    99.9
+      0.080   0.125   0.155   0.230   0.350   0.545   0.820   1.055   1.730   3.255
+
+  fraction of the table below a homogeneity cut
+    dT3x3 <    0.10    0.15    0.20    0.25    0.30    0.40    0.50    0.75    1.00
+    frac      0.024   0.090   0.189   0.290   0.399   0.580   0.704   0.874   0.941
+    N         64554  243998  511106  783800 1077184 1565854 1901426 2360464 2542292
+
+  equal-count decile edges for the binned three-way analysis:
+    0.0000 0.1550 0.2050 0.2500 0.3000 0.3500 0.4150 0.4950 0.6100 0.8200 Inf
+
+  wrote ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/modis_3x3_range_hist.pdf
+  saved to /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/modis_3x3_range.mat
+TIME Tables 2-4, Fig. 4 (modis_3x3_range) 2.9 min
+
+################ 6. Fig. 1 residual_distribution ################
+residual A-M (jaxawind): N 2740316  mean 0.0652  sd 0.4749  skew 0.140  excess kurtosis 12.99
+  beyond 3 sd: 25165 vs Gaussian 7398 (x3.40)  Q-Q R^2 0.9147
+  clip: 7 iterations, 2701573 kept, 1.41% removed, kept mean 0.0546 sd 0.4285, bounds -1.231 1.340
+wrote ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/residual_distribution.pdf
+TIME Fig. 1 residual_distribution 0.2 min
+
+################ 7. Fig. 2 iter_sigma_sweep ################
+clip 1.5: 82 iter  N         0  sigA 0.0000  sigM 0.0000  sigB 0.0000  boot SD 0.0000 0.0000 0.0000
+clip 1.6: 117 iter  N       211  sigA NaN  sigM 0.0006  sigB 0.2511  boot SD 0.0006 0.0006 0.0230
+clip 1.7: 313 iter  N      9346  sigA 0.0017  sigM NaN  sigB 0.2768  boot SD 0.0022 0.0023 0.0063
+clip 1.8: 87 iter  N   1445748  sigA 0.1317  sigM 0.1064  sigB 0.2755  boot SD 0.0004 0.0005 0.0006
+clip 1.9: 48 iter  N   1972641  sigA 0.1907  sigM 0.1544  sigB 0.2656  boot SD 0.0004 0.0005 0.0006
+clip 2.0: 34 iter  N   2235290  sigA 0.2264  sigM 0.1843  sigB 0.2573  boot SD 0.0004 0.0005 0.0006
+clip 2.1: 21 iter  N   2393976  sigA 0.2522  sigM 0.2060  sigB 0.2508  boot SD 0.0004 0.0005 0.0006
+clip 2.2: 19 iter  N   2491483  sigA 0.2702  sigM 0.2224  sigB 0.2456  boot SD 0.0004 0.0005 0.0006
+clip 2.3: 15 iter  N   2555979  sigA 0.2839  sigM 0.2351  sigB 0.2413  boot SD 0.0004 0.0006 0.0007
+clip 2.4: 19 iter  N   2600948  sigA 0.2948  sigM 0.2451  sigB 0.2377  boot SD 0.0005 0.0005 0.0007
+clip 2.5: 12 iter  N   2631339  sigA 0.3031  sigM 0.2527  sigB 0.2350  boot SD 0.0005 0.0005 0.0007
+clip 2.6: 11 iter  N   2654835  sigA 0.3098  sigM 0.2599  sigB 0.2325  boot SD 0.0005 0.0006 0.0006
+clip 2.7:  9 iter  N   2671485  sigA 0.3151  sigM 0.2655  sigB 0.2307  boot SD 0.0005 0.0006 0.0007
+clip 2.8:  8 iter  N   2684291  sigA 0.3193  sigM 0.2705  sigB 0.2291  boot SD 0.0005 0.0006 0.0008
+clip 2.9:  9 iter  N   2693888  sigA 0.3227  sigM 0.2748  sigB 0.2279  boot SD 0.0005 0.0006 0.0008
+clip 3.0:  7 iter  N   2701573  sigA 0.3258  sigM 0.2784  sigB 0.2267  boot SD 0.0005 0.0006 0.0008
+clip 3.1:  8 iter  N   2707721  sigA 0.3285  sigM 0.2815  sigB 0.2259  boot SD 0.0006 0.0007 0.0008
+clip 3.2:  7 iter  N   2712892  sigA 0.3306  sigM 0.2847  sigB 0.2249  boot SD 0.0006 0.0006 0.0008
+clip 3.3:  7 iter  N   2716727  sigA 0.3324  sigM 0.2872  sigB 0.2243  boot SD 0.0006 0.0006 0.0007
+clip 3.4:  6 iter  N   2720068  sigA 0.3340  sigM 0.2895  sigB 0.2236  boot SD 0.0005 0.0007 0.0007
+clip 3.5:  6 iter  N   2722785  sigA 0.3352  sigM 0.2918  sigB 0.2232  boot SD 0.0005 0.0007 0.0007
+clip 3.6:  7 iter  N   2725048  sigA 0.3362  sigM 0.2939  sigB 0.2228  boot SD 0.0006 0.0007 0.0007
+clip 3.7:  6 iter  N   2726983  sigA 0.3371  sigM 0.2959  sigB 0.2224  boot SD 0.0006 0.0007 0.0008
+clip 3.8:  7 iter  N   2728615  sigA 0.3379  sigM 0.2976  sigB 0.2220  boot SD 0.0006 0.0007 0.0008
+clip 3.9:  7 iter  N   2730091  sigA 0.3387  sigM 0.2993  sigB 0.2217  boot SD 0.0006 0.0008 0.0008
+clip 4.0:  5 iter  N   2731383  sigA 0.3394  sigM 0.3008  sigB 0.2214  boot SD 0.0006 0.0008 0.0008
+wrote ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/iter_sigma_sweep.pdf
+TIME Fig. 2 iter_sigma_sweep 0.6 min
+
+################ 8. Fig. 5 wind_speed ################
+2002: 51509 rows after stages 1-3
+2003: 192697 rows after stages 1-3
+2004: 227771 rows after stages 1-3
+2005: 364226 rows after stages 1-3
+2006: 484426 rows after stages 1-3
+2007: 421958 rows after stages 1-3
+2008: 453838 rows after stages 1-3
+2009: 469509 rows after stages 1-3
+2010: 557176 rows after stages 1-3
+2011: 349567 rows after stages 1-3
+stages13: 3572677 rows (1919127 day, 1653550 night)
+     ws      A_day_n      A_day_mean    A_day_sd    A_night_n     A_night_mean    A_night_sd     M_day_n      M_day_mean    M_day_sd    M_night_n     M_night_mean    M_night_sd
+    ____    __________    __________    ________    __________    ____________    __________    __________    __________    ________    __________    ____________    __________
+
+     0.5           174      0.86767       0.784            348       0.12219       0.40496             174       0.85588    0.67309            348       0.054448      0.39519  
+     1.5         14648      0.68727     0.64148          37477       0.12202       0.42823           14648       0.52554    0.57436          37477    -3.0475e-06      0.40429  
+     2.5         65591       0.4526     0.55373      1.166e+05      0.092611       0.42011           65591       0.32401    0.49817      1.166e+05      0.0024497      0.40092  
+     3.5    1.6158e+05      0.22726     0.46707     1.8418e+05      0.011006       0.39733      1.6158e+05        0.1723     0.4456     1.8418e+05      0.0038678       0.3835  
+     4.5    2.4927e+05     0.092651     0.42128     2.0691e+05     -0.035293       0.39115      2.4927e+05       0.10212    0.41932     2.0691e+05     -0.0077217      0.38251  
+     5.5    3.4322e+05     0.044415     0.40213     2.6489e+05      -0.01035       0.39124      3.4322e+05      0.058838    0.40577     2.6489e+05      -0.019864      0.37444  
+     6.5    3.1828e+05     0.042566     0.39834     2.4848e+05       0.04238       0.39281      3.1828e+05       0.02641    0.40441     2.4848e+05      -0.033318      0.37929  
+     7.5    2.6867e+05     0.062104     0.39595     2.0847e+05      0.074937       0.39048      2.6867e+05      0.011218    0.41326     2.0847e+05      -0.039546       0.3788  
+     8.5    1.9705e+05      0.08667     0.39455     1.4897e+05      0.089958       0.39423      1.9705e+05    -0.0019428    0.40628     1.4897e+05      -0.042247      0.37787  
+     9.5    1.4104e+05      0.10145     0.39598     1.0401e+05      0.095981       0.39608      1.4104e+05     -0.011727    0.41094     1.0401e+05       -0.04537      0.37232  
+    10.5         78012      0.10894     0.41675          59074      0.090753       0.42872           78012     -0.017743    0.40763          59074      -0.042069      0.38817  
+    11.5         39745      0.10076     0.46103          32276      0.097469       0.46979           39745     -0.014595    0.43828          32276      -0.024253      0.38464  
+    12.5         20530     0.074234     0.51796          17797      0.071773       0.52034           20530     -0.021709     0.4315          17797      -0.030015      0.38479  
+    13.5         10436     0.062586     0.56675          10902       0.11041       0.55378           10436     -0.025683    0.39725          10902      -0.022636      0.36843  
+    14.5          5750      0.11778     0.65391           6191        0.1002       0.59267            5750     -0.028054    0.36244           6191      -0.033058      0.37459  
+    15.5          2837      0.13438     0.67414           3592       0.11563        0.6362            2837     -0.056925    0.35697           3592      -0.017667      0.38246  
+    16.5          1392      0.23158     0.61965           1888       0.14045       0.63288            1392     -0.043068    0.40372           1888      -0.047612      0.32379  
+    17.5           625      0.27398     0.75608           1040       0.18879       0.71711             625     0.0073653    0.35364           1040      -0.059741      0.35754  
+    18.5           260      0.36696     0.80539            410       0.32736       0.68761             260      -0.11564     0.4561            410      -0.074795      0.39656  
+    19.5            23      0.16101      0.8888             47       0.35236       0.47227              23       0.10865    0.27987             47       -0.06248      0.30928  
+
+A_day    standard error of the bin mean: min 0.0007  median 0.0030  max 0.1853 degC
+A_night  standard error of the bin mean: min 0.0008  median 0.0024  max 0.0689 degC
+M_day    standard error of the bin mean: min 0.0007  median 0.0026  max 0.0584 degC
+M_night  standard error of the bin mean: min 0.0007  median 0.0021  max 0.0451 degC
+wrote ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/wind_speed_stages13.pdf
+TIME Fig. 5 wind_speed 9.3 min
+
+################ 9. Fig. 6 wind_matched_day_night ################
+
+=== sigma_AMSR-E vs wind, -90 to 90, day >= 6 m/s, night >= 0 m/s ===
+     0-2    night sd(A-M) 0.440  sd(A-B) 0.419  sd(M-B) 0.376
+     0-2     day NaN (n=0)  night 0.337 (n=37253)  dayNoR6 NaN (n=0)   gap NaN -> NaN   | MODIS day NaN night 0.282
+     2-4    night sd(A-M) 0.434  sd(A-B) 0.398  sd(M-B) 0.370
+     2-4     day NaN (n=0)  night 0.324 (n=297009)  dayNoR6 NaN (n=0)   gap NaN -> NaN   | MODIS day NaN night 0.288
+     4-6    night sd(A-M) 0.425  sd(A-B) 0.383  sd(M-B) 0.359
+     4-6     day NaN (n=0)  night 0.316 (n=466701)  dayNoR6 NaN (n=0)   gap NaN -> NaN   | MODIS day NaN night 0.285
+     6-8    day   sd(A-M) 0.427  sd(A-B) 0.387  sd(M-B) 0.361
+     6-8    night sd(A-M) 0.418  sd(A-B) 0.382  sd(M-B) 0.349
+     6-8     day 0.318 (n=577939)  night 0.315 (n=451614)  dayNoR6 0.318 (n=577939)   gap +0.003 -> +0.003   | MODIS day 0.286 night 0.275
+     8-10   day   sd(A-M) 0.419  sd(A-B) 0.385  sd(M-B) 0.356
+     8-10   night sd(A-M) 0.412  sd(A-B) 0.386  sd(M-B) 0.347
+     8-10    day 0.314 (n=332077)  night 0.314 (n=250202)  dayNoR6 0.314 (n=332077)   gap -0.001 -> -0.001   | MODIS day 0.277 night 0.266
+    10-12   day   sd(A-M) 0.430  sd(A-B) 0.419  sd(M-B) 0.361
+    10-12   night sd(A-M) 0.432  sd(A-B) 0.435  sd(M-B) 0.364
+    10-12    day 0.339 (n=115336)  night 0.349 (n=90209)  dayNoR6 0.339 (n=115336)   gap -0.010 -> -0.010   | MODIS day 0.264 night 0.254
+    12-14   day   sd(A-M) 0.471  sd(A-B) 0.504  sd(M-B) 0.373
+    12-14   night sd(A-M) 0.466  sd(A-B) 0.505  sd(M-B) 0.359
+    12-14    day 0.410 (n=30182)  night 0.414 (n=28046)  dayNoR6 0.410 (n=30182)   gap -0.004 -> -0.004   | MODIS day 0.232 night 0.214
+    14-20   day   sd(A-M) 0.527  sd(A-B) 0.577  sd(M-B) 0.347
+    14-20   night sd(A-M) 0.539  sd(A-B) 0.580  sd(M-B) 0.357
+    14-20    day 0.495 (n=10308)  night 0.500 (n=12643)  dayNoR6 0.495 (n=10308)   gap -0.005 -> -0.005   | MODIS day 0.180 night 0.202
+  wrote ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/wind_matched_day_night.pdf
+
+TIME Fig. 6 wind_matched_day_night 0.1 min
+
+################ 10. Fig. 7 cloud_proximity ################
+    n3x3_nan    N_preclip      N_perbin             sigma_perbin                           sd_perbin                    N_pooled             sigma_pooled              sd_pooled 
+    ________    __________    __________    _____________________________    ______________________________________    __________    _____________________________    ___________
+
+       0        2.7403e+06    2.7016e+06    0.32575    0.27844    0.22668     0.0005424    0.00063526    0.00079287    2.7117e+06    0.32949    0.28489    0.22522    0    0    0
+       1         7.886e+05    7.7711e+05    0.32791     0.2882    0.21904    0.00085883    0.00092543     0.0011841    7.7902e+05    0.33054    0.29204    0.21813    0    0    0
+       2        5.8197e+05    5.7319e+05    0.33531    0.29598    0.22557      0.001046     0.0011665     0.0014304    5.7382e+05    0.33658    0.29762    0.22513    0    0    0
+       3         5.179e+05    5.0994e+05    0.34518    0.30768    0.23038     0.0011945     0.0012928     0.0014725    5.0929e+05     0.3442     0.3053    0.23099    0    0    0
+       4        4.3418e+05    4.2725e+05    0.34942    0.31506    0.23628     0.0013974     0.0014437     0.0015578    4.2611e+05     0.3476    0.30991    0.23725    0    0    0
+       5        3.8951e+05    3.8312e+05    0.35322     0.3238    0.24194     0.0014634      0.001438     0.0018788    3.8171e+05     0.3497    0.31798    0.24335    0    0    0
+       6        3.6249e+05    3.5677e+05    0.35428    0.33691    0.24625     0.0016261     0.0016345     0.0018446    3.5484e+05    0.34933    0.32828    0.24772    0    0    0
+       7         3.548e+05    3.4857e+05    0.35066    0.35328    0.25198     0.0015978     0.0017458     0.0019347    3.4597e+05    0.34412    0.34118    0.25459    0    0    0
+       8        2.7819e+05    2.7347e+05    0.35055    0.37074    0.25897     0.0018337      0.002072     0.0020569     2.705e+05    0.34115    0.35283    0.26224    0    0    0
+       9        5.6156e+05     5.508e+05     0.3443      0.419    0.27551     0.0014862     0.0016249     0.0021238    5.4128e+05    0.33185    0.38885    0.27992    0    0    0
+
+wrote ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/cloud_proximity.pdf
+TIME Fig. 7 cloud_proximity 0.2 min
+
+################ 11. Fig. 8 spatial_sigma ################
+cells with N >= 200: 2670 (of 3752 occupied); matchups in them 2612560 of 2701573
+cells with a NaN (negative-variance) sigma: A 0  M 32  B 26
+median cell sigma: A 0.311  M 0.242  B 0.212
+cells flagged (95% half-width > 0.050 or undefined): A 1451  M 1629  B 1742
+[Warning: Vectorized content might take a long time to create, or it might
+contain unexpected results. Set 'ContentType' to 'image' for better
+performance. <a href="matlab:warning('off',
+'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see this
+message again.] 
+wrote ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/spatial_sigma.pdf
+TIME Fig. 8 spatial_sigma 1.2 min
+
+################ 12. Fig. 9 hovmoller ################
+month x lat bins: 2454 occupied, 2042 with N >= 200 (2661534 matchups of 2701573)
+bins flagged (95% half-width > 0.050 or undefined): A 789  M 957  B 1170
+wrote ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/hovmoller.pdf
+TIME Fig. 9 hovmoller 0.4 min
+
+################ 13. Figs. 10, 11 zonal_sigma ################
+Saved /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/jaxawind/zonal_sigma_var.mat
+
+=== all, DJF: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0     1777 |  0.516  0.137  0.183 |  0.534  0.548  0.228 |  0.93
+ -60.0 to -50.0    18807 |  0.456  0.148  0.261 |  0.479  0.525  0.300 |  0.90
+ -50.0 to -40.0    43839 |  0.425  0.192  0.301 |  0.466  0.521  0.357 |  0.83
+ -40.0 to -35.0    32556 |  0.357  0.217  0.277 |  0.418  0.452  0.352 |  0.73
+ -35.0 to -30.0    50828 |  0.301  0.238  0.244 |  0.384  0.387  0.341 |  0.62
+ -30.0 to -25.0    52820 |  0.279  0.238  0.212 |  0.367  0.350  0.319 |  0.58
+ -25.0 to -20.0    38464 |  0.266  0.235  0.166 |  0.355  0.314  0.288 |  0.56
+ -20.0 to -15.0    27638 |  0.269  0.292  0.160 |  0.397  0.313  0.333 |  0.46
+ -15.0 to -10.0    23955 |  0.280  0.289  0.133 |  0.402  0.310  0.318 |  0.48
+ -10.0 to  -5.0    39240 |  0.273  0.297  0.133 |  0.404  0.304  0.326 |  0.46
+  -5.0 to   0.0    37242 |  0.278  0.310  0.137 |  0.416  0.310  0.339 |  0.45
+   0.0 to   5.0    27730 |  0.297  0.348  0.149 |  0.458  0.332  0.379 |  0.42
+   5.0 to  10.0    33784 |  0.304  0.303  0.127 |  0.429  0.330  0.328 |  0.50
+  10.0 to  15.0    45467 |  0.291  0.274  0.127 |  0.399  0.317  0.302 |  0.53
+  15.0 to  20.0    41394 |  0.292  0.262  0.194 |  0.392  0.351  0.326 |  0.55
+  20.0 to  25.0    40806 |  0.302  0.258  0.239 |  0.397  0.385  0.351 |  0.58
+  25.0 to  30.0    37109 |  0.331  0.257  0.293 |  0.419  0.442  0.390 |  0.62
+  30.0 to  35.0    29519 |  0.373  0.250  0.294 |  0.449  0.475  0.385 |  0.69
+  35.0 to  40.0    13979 |  0.416  0.239  0.311 |  0.480  0.519  0.392 |  0.75
+  40.0 to  50.0    16833 |  0.453  0.213  0.291 |  0.500  0.538  0.360 |  0.82
+  50.0 to  60.0     5620 |  0.497  0.231  0.251 |  0.548  0.557  0.341 |  0.82
+  60.0 to  70.0     4195 |  0.478  0.213  0.315 |  0.524  0.573  0.380 |  0.83
+  70.0 to  80.0     3259 |  0.523  0.168  0.281 |  0.549  0.593  0.327 |  0.91
+
+=== all, MAM: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0     2180 |  0.557  0.164  0.212 |  0.581  0.597  0.269 |  0.92
+ -60.0 to -50.0    19611 |  0.466  0.212  0.270 |  0.512  0.538  0.343 |  0.83
+ -50.0 to -40.0    33235 |  0.435  0.185  0.369 |  0.473  0.571  0.413 |  0.85
+ -40.0 to -35.0    24229 |  0.367  0.205  0.324 |  0.420  0.489  0.383 |  0.76
+ -35.0 to -30.0    38495 |  0.318  0.221  0.263 |  0.388  0.413  0.344 |  0.67
+ -30.0 to -25.0    38416 |  0.293  0.230  0.213 |  0.373  0.363  0.314 |  0.62
+ -25.0 to -20.0    31747 |  0.280  0.239  0.167 |  0.368  0.326  0.291 |  0.58
+ -20.0 to -15.0    30437 |  0.292  0.280  0.136 |  0.405  0.322  0.312 |  0.52
+ -15.0 to -10.0    28818 |  0.284  0.268  0.136 |  0.390  0.315  0.300 |  0.53
+ -10.0 to  -5.0    41570 |  0.287  0.287  0.116 |  0.406  0.309  0.310 |  0.50
+  -5.0 to   0.0    40774 |  0.286  0.308  0.131 |  0.420  0.315  0.335 |  0.46
+   0.0 to   5.0    28396 |  0.298  0.343  0.148 |  0.454  0.333  0.373 |  0.43
+   5.0 to  10.0    29060 |  0.294  0.336  0.144 |  0.446  0.327  0.365 |  0.43
+  10.0 to  15.0    34236 |  0.277  0.334  0.161 |  0.434  0.320  0.371 |  0.41
+  15.0 to  20.0    48237 |  0.292  0.329  0.176 |  0.440  0.341  0.373 |  0.44
+  20.0 to  25.0    49926 |  0.289  0.287  0.223 |  0.407  0.365  0.364 |  0.50
+  25.0 to  30.0    49789 |  0.311  0.264  0.294 |  0.408  0.428  0.395 |  0.58
+  30.0 to  35.0    37309 |  0.336  0.283  0.279 |  0.440  0.436  0.397 |  0.58
+  35.0 to  40.0    24054 |  0.364  0.282  0.346 |  0.460  0.502  0.446 |  0.62
+  40.0 to  50.0    23141 |  0.406  0.247  0.335 |  0.475  0.526  0.416 |  0.73
+  50.0 to  60.0     9700 |  0.421  0.228  0.283 |  0.479  0.507  0.363 |  0.77
+  60.0 to  70.0     7644 |  0.443  0.209  0.283 |  0.490  0.526  0.352 |  0.82
+  70.0 to  80.0     6980 |  0.479  0.320  0.258 |  0.577  0.544  0.411 |  0.69
+
+=== all, JJA: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0      NaN |    NaN    NaN    NaN |    NaN    NaN    NaN |   NaN
+ -60.0 to -50.0     9272 |  0.498  0.239  0.290 |  0.552  0.576  0.376 |  0.81
+ -50.0 to -40.0    24574 |  0.442  0.196  0.342 |  0.483  0.559  0.394 |  0.83
+ -40.0 to -35.0    20434 |  0.395  0.181  0.305 |  0.434  0.499  0.355 |  0.83
+ -35.0 to -30.0    27118 |  0.341  0.189  0.289 |  0.390  0.447  0.345 |  0.77
+ -30.0 to -25.0    31269 |  0.303  0.220  0.269 |  0.375  0.405  0.347 |  0.66
+ -25.0 to -20.0    25087 |  0.286  0.229  0.223 |  0.367  0.363  0.320 |  0.61
+ -20.0 to -15.0    21621 |  0.285  0.274  0.159 |  0.395  0.326  0.317 |  0.52
+ -15.0 to -10.0    28283 |  0.291  0.273  0.144 |  0.399  0.324  0.308 |  0.53
+ -10.0 to  -5.0    46018 |  0.290  0.249  0.084 |  0.382  0.302  0.263 |  0.58
+  -5.0 to   0.0    56302 |  0.283  0.271  0.112 |  0.391  0.304  0.293 |  0.52
+   0.0 to   5.0    36829 |  0.283  0.300  0.152 |  0.412  0.322  0.336 |  0.47
+   5.0 to  10.0    23442 |  0.293  0.325  0.167 |  0.438  0.337  0.366 |  0.45
+  10.0 to  15.0    21696 |  0.269  0.374  0.176 |  0.461  0.322  0.414 |  0.34
+  15.0 to  20.0    30533 |  0.284  0.369  0.173 |  0.466  0.333  0.407 |  0.37
+  20.0 to  25.0    54267 |  0.279  0.344  0.189 |  0.443  0.337  0.393 |  0.40
+  25.0 to  30.0    75868 |  0.296  0.307  0.206 |  0.426  0.361  0.369 |  0.48
+  30.0 to  35.0    74391 |  0.312  0.298  0.229 |  0.432  0.387  0.376 |  0.52
+  35.0 to  40.0    50842 |  0.337  0.305  0.253 |  0.454  0.421  0.396 |  0.55
+  40.0 to  50.0    34972 |  0.378  0.292  0.345 |  0.477  0.511  0.452 |  0.63
+  50.0 to  60.0     8756 |  0.351  0.296  0.276 |  0.459  0.446  0.404 |  0.59
+  60.0 to  70.0     8639 |  0.377  0.240  0.300 |  0.447  0.482  0.384 |  0.71
+  70.0 to  80.0    10292 |  0.391  0.273  0.296 |  0.476  0.490  0.402 |  0.67
+
+=== all, SON: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0      NaN |    NaN    NaN    NaN |    NaN    NaN    NaN |   NaN
+ -60.0 to -50.0    10394 |  0.488  0.177  0.259 |  0.519  0.553  0.314 |  0.88
+ -50.0 to -40.0    27993 |  0.424  0.170  0.290 |  0.457  0.514  0.336 |  0.86
+ -40.0 to -35.0    19467 |  0.386  0.185  0.286 |  0.428  0.481  0.341 |  0.81
+ -35.0 to -30.0    27956 |  0.357  0.225  0.270 |  0.422  0.447  0.351 |  0.72
+ -30.0 to -25.0    34534 |  0.307  0.245  0.247 |  0.393  0.394  0.348 |  0.61
+ -25.0 to -20.0    29800 |  0.272  0.238  0.215 |  0.362  0.347  0.321 |  0.57
+ -20.0 to -15.0    23171 |  0.269  0.283  0.188 |  0.391  0.328  0.340 |  0.47
+ -15.0 to -10.0    28978 |  0.275  0.281  0.151 |  0.393  0.314  0.319 |  0.49
+ -10.0 to  -5.0    47247 |  0.276  0.267  0.112 |  0.384  0.298  0.289 |  0.52
+  -5.0 to   0.0    47945 |  0.280  0.284  0.117 |  0.399  0.304  0.308 |  0.49
+   0.0 to   5.0    35098 |  0.294  0.313  0.153 |  0.430  0.331  0.348 |  0.47
+   5.0 to  10.0    19208 |  0.309  0.327  0.170 |  0.450  0.352  0.368 |  0.47
+  10.0 to  15.0    25049 |  0.290  0.319  0.137 |  0.431  0.321  0.347 |  0.45
+  15.0 to  20.0    28064 |  0.284  0.311  0.168 |  0.421  0.330  0.354 |  0.45
+  20.0 to  25.0    43658 |  0.296  0.291  0.192 |  0.415  0.353  0.349 |  0.51
+  25.0 to  30.0    55821 |  0.309  0.287  0.231 |  0.422  0.386  0.368 |  0.54
+  30.0 to  35.0    50870 |  0.326  0.279  0.252 |  0.429  0.412  0.376 |  0.58
+  35.0 to  40.0    31456 |  0.366  0.274  0.305 |  0.458  0.477  0.410 |  0.64
+  40.0 to  50.0    28577 |  0.411  0.222  0.390 |  0.467  0.567  0.449 |  0.77
+  50.0 to  60.0     9678 |  0.397  0.223  0.275 |  0.456  0.483  0.354 |  0.76
+  60.0 to  70.0     6820 |  0.426  0.225  0.302 |  0.482  0.522  0.376 |  0.78
+  70.0 to  80.0     4077 |  0.505  0.079  0.350 |  0.512  0.615  0.359 |  0.98
+
+=== all, all: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0     4319 |  0.544  0.155  0.202 |  0.565  0.580  0.254 |  0.93
+ -60.0 to -50.0    58084 |  0.472  0.193  0.269 |  0.510  0.543  0.331 |  0.86
+ -50.0 to -40.0   129641 |  0.431  0.186  0.326 |  0.469  0.541  0.376 |  0.84
+ -40.0 to -35.0    96686 |  0.376  0.201  0.297 |  0.426  0.479  0.359 |  0.78
+ -35.0 to -30.0   144397 |  0.325  0.226  0.262 |  0.396  0.418  0.346 |  0.67
+ -30.0 to -25.0   157039 |  0.294  0.235  0.233 |  0.377  0.375  0.331 |  0.61
+ -25.0 to -20.0   125098 |  0.276  0.236  0.192 |  0.363  0.336  0.304 |  0.58
+ -20.0 to -15.0   102867 |  0.280  0.283  0.160 |  0.398  0.322  0.325 |  0.49
+ -15.0 to -10.0   110034 |  0.284  0.278  0.141 |  0.397  0.317  0.312 |  0.51
+ -10.0 to  -5.0   174075 |  0.284  0.276  0.110 |  0.396  0.305  0.297 |  0.52
+  -5.0 to   0.0   182263 |  0.283  0.292  0.122 |  0.407  0.308  0.317 |  0.48
+   0.0 to   5.0   128053 |  0.292  0.326  0.152 |  0.438  0.330  0.359 |  0.45
+   5.0 to  10.0   105494 |  0.302  0.328  0.146 |  0.446  0.335  0.359 |  0.46
+  10.0 to  15.0   126448 |  0.285  0.319  0.146 |  0.428  0.321  0.351 |  0.44
+  15.0 to  20.0   148228 |  0.288  0.321  0.181 |  0.431  0.340  0.368 |  0.45
+  20.0 to  25.0   188657 |  0.291  0.305  0.211 |  0.421  0.359  0.371 |  0.48
+  25.0 to  30.0   218587 |  0.310  0.284  0.252 |  0.420  0.400  0.380 |  0.54
+  30.0 to  35.0   192089 |  0.331  0.283  0.256 |  0.436  0.418  0.382 |  0.58
+  35.0 to  40.0   120331 |  0.361  0.285  0.294 |  0.460  0.465  0.410 |  0.61
+  40.0 to  50.0   103523 |  0.408  0.255  0.347 |  0.481  0.535  0.431 |  0.72
+  50.0 to  60.0    33754 |  0.412  0.247  0.274 |  0.481  0.495  0.369 |  0.74
+  60.0 to  70.0    27298 |  0.434  0.225  0.300 |  0.488  0.527  0.374 |  0.79
+  70.0 to  80.0    24608 |  0.475  0.273  0.284 |  0.548  0.554  0.394 |  0.75
+
+=== day, DJF: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0      595 |  0.477  0.193  0.198 |  0.515  0.517  0.276 |  0.86
+ -60.0 to -50.0     7671 |  0.445  0.162  0.261 |  0.473  0.516  0.307 |  0.88
+ -50.0 to -40.0    19323 |  0.436  0.186  0.307 |  0.474  0.533  0.359 |  0.85
+ -40.0 to -35.0    12256 |  0.379  0.217  0.261 |  0.437  0.460  0.340 |  0.75
+ -35.0 to -30.0    15448 |  0.329  0.245  0.228 |  0.410  0.400  0.335 |  0.64
+ -30.0 to -25.0    17074 |  0.282  0.244  0.203 |  0.373  0.348  0.318 |  0.57
+ -25.0 to -20.0    16540 |  0.260  0.235  0.160 |  0.351  0.306  0.285 |  0.55
+ -20.0 to -15.0    12428 |  0.270  0.289  0.147 |  0.395  0.307  0.324 |  0.47
+ -15.0 to -10.0     9826 |  0.267  0.263  0.127 |  0.375  0.295  0.292 |  0.51
+ -10.0 to  -5.0    16731 |  0.260  0.287  0.134 |  0.387  0.292  0.317 |  0.45
+  -5.0 to   0.0    14873 |  0.248  0.284  0.163 |  0.377  0.297  0.327 |  0.43
+   0.0 to   5.0    10787 |  0.274  0.327  0.160 |  0.426  0.317  0.363 |  0.41
+   5.0 to  10.0    16071 |  0.290  0.288  0.137 |  0.409  0.321  0.319 |  0.50
+  10.0 to  15.0    23440 |  0.282  0.265  0.128 |  0.387  0.310  0.294 |  0.53
+  15.0 to  20.0    18851 |  0.292  0.252  0.202 |  0.386  0.355  0.323 |  0.57
+  20.0 to  25.0    17540 |  0.290  0.250  0.244 |  0.383  0.379  0.350 |  0.57
+  25.0 to  30.0    15527 |  0.320  0.242  0.304 |  0.401  0.442  0.389 |  0.64
+  30.0 to  35.0    13335 |  0.373  0.235  0.291 |  0.441  0.473  0.374 |  0.72
+  35.0 to  40.0     6468 |  0.429  0.237  0.286 |  0.490  0.515  0.371 |  0.77
+  40.0 to  50.0     8026 |  0.473  0.208  0.277 |  0.516  0.548  0.346 |  0.84
+  50.0 to  60.0     2689 |  0.496  0.211  0.274 |  0.539  0.567  0.346 |  0.85
+  60.0 to  70.0     1660 |  0.456  0.213  0.295 |  0.503  0.543  0.364 |  0.82
+  70.0 to  80.0     1779 |  0.481  0.128  0.297 |  0.497  0.565  0.323 |  0.93
+
+=== day, MAM: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0      711 |  0.565  0.177  0.209 |  0.592  0.603  0.274 |  0.91
+ -60.0 to -50.0     6891 |  0.460  0.195  0.274 |  0.499  0.535  0.336 |  0.85
+ -50.0 to -40.0     9780 |  0.443  0.164  0.352 |  0.472  0.566  0.388 |  0.88
+ -40.0 to -35.0     5664 |  0.398  0.208  0.305 |  0.450  0.501  0.369 |  0.79
+ -35.0 to -30.0     8316 |  0.361  0.226  0.256 |  0.426  0.443  0.341 |  0.72
+ -30.0 to -25.0     9046 |  0.300  0.242  0.190 |  0.386  0.355  0.308 |  0.61
+ -25.0 to -20.0     9057 |  0.274  0.232  0.171 |  0.359  0.323  0.288 |  0.58
+ -20.0 to -15.0    10520 |  0.280  0.284  0.118 |  0.399  0.303  0.307 |  0.49
+ -15.0 to -10.0     9909 |  0.280  0.263  0.114 |  0.384  0.302  0.287 |  0.53
+ -10.0 to  -5.0    15839 |  0.253  0.285  0.123 |  0.381  0.281  0.310 |  0.44
+  -5.0 to   0.0    13264 |  0.249  0.293  0.146 |  0.384  0.289  0.327 |  0.42
+   0.0 to   5.0     9503 |  0.278  0.329  0.139 |  0.431  0.311  0.358 |  0.42
+   5.0 to  10.0    14802 |  0.277  0.346  0.132 |  0.444  0.307  0.371 |  0.39
+  10.0 to  15.0    17773 |  0.252  0.331  0.162 |  0.416  0.300  0.368 |  0.37
+  15.0 to  20.0    23072 |  0.264  0.333  0.191 |  0.425  0.326  0.384 |  0.39
+  20.0 to  25.0    23076 |  0.274  0.282  0.229 |  0.393  0.358  0.364 |  0.49
+  25.0 to  30.0    21982 |  0.299  0.247  0.306 |  0.388  0.428  0.393 |  0.59
+  30.0 to  35.0    16990 |  0.338  0.273  0.283 |  0.434  0.441  0.393 |  0.61
+  35.0 to  40.0    11626 |  0.364  0.274  0.342 |  0.455  0.499  0.438 |  0.64
+  40.0 to  50.0    11590 |  0.415  0.221  0.336 |  0.470  0.534  0.402 |  0.78
+  50.0 to  60.0     4646 |  0.438  0.198  0.297 |  0.480  0.529  0.357 |  0.83
+  60.0 to  70.0     3712 |  0.442  0.215  0.233 |  0.492  0.499  0.317 |  0.81
+  70.0 to  80.0     3724 |  0.482  0.331  0.205 |  0.585  0.524  0.389 |  0.68
+
+=== day, JJA: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0      NaN |    NaN    NaN    NaN |    NaN    NaN    NaN |   NaN
+ -60.0 to -50.0     3543 |  0.483  0.199  0.307 |  0.522  0.572  0.366 |  0.85
+ -50.0 to -40.0     7634 |  0.460  0.166  0.349 |  0.489  0.577  0.387 |  0.88
+ -40.0 to -35.0     5464 |  0.440  0.170  0.302 |  0.472  0.534  0.347 |  0.87
+ -35.0 to -30.0     6088 |  0.376  0.201  0.277 |  0.426  0.467  0.342 |  0.78
+ -30.0 to -25.0     6739 |  0.353  0.261  0.264 |  0.439  0.441  0.371 |  0.65
+ -25.0 to -20.0     5960 |  0.319  0.265  0.194 |  0.415  0.373  0.329 |  0.59
+ -20.0 to -15.0     6651 |  0.286  0.296  0.132 |  0.412  0.315  0.324 |  0.48
+ -15.0 to -10.0    10095 |  0.290  0.280  0.137 |  0.403  0.321  0.312 |  0.52
+ -10.0 to  -5.0    19750 |  0.279  0.248  0.074 |  0.373  0.288  0.259 |  0.56
+  -5.0 to   0.0    22814 |  0.279  0.254  0.111 |  0.377  0.300  0.277 |  0.55
+   0.0 to   5.0    15774 |  0.269  0.285  0.162 |  0.392  0.314  0.328 |  0.47
+   5.0 to  10.0     9949 |  0.282  0.342  0.157 |  0.444  0.323  0.376 |  0.40
+  10.0 to  15.0     9640 |  0.258  0.394  0.191 |  0.470  0.320  0.437 |  0.30
+  15.0 to  20.0    14391 |  0.271  0.410  0.181 |  0.492  0.326  0.449 |  0.30
+  20.0 to  25.0    22450 |  0.266  0.390  0.190 |  0.472  0.327  0.434 |  0.32
+  25.0 to  30.0    27875 |  0.282  0.333  0.206 |  0.436  0.349  0.392 |  0.42
+  30.0 to  35.0    27095 |  0.304  0.320  0.236 |  0.441  0.385  0.398 |  0.47
+  35.0 to  40.0    20352 |  0.332  0.313  0.256 |  0.456  0.419  0.405 |  0.53
+  40.0 to  50.0    16810 |  0.377  0.298  0.337 |  0.480  0.505  0.449 |  0.62
+  50.0 to  60.0     4556 |  0.358  0.300  0.283 |  0.467  0.456  0.413 |  0.59
+  60.0 to  70.0     4017 |  0.386  0.202  0.306 |  0.436  0.493  0.367 |  0.78
+  70.0 to  80.0     5116 |  0.411  0.286  0.305 |  0.500  0.511  0.418 |  0.67
+
+=== day, SON: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0      NaN |    NaN    NaN    NaN |    NaN    NaN    NaN |   NaN
+ -60.0 to -50.0     4093 |  0.484  0.174  0.266 |  0.514  0.552  0.318 |  0.88
+ -50.0 to -40.0    10635 |  0.438  0.176  0.281 |  0.472  0.521  0.331 |  0.86
+ -40.0 to -35.0     7248 |  0.412  0.197  0.277 |  0.456  0.496  0.340 |  0.81
+ -35.0 to -30.0     9595 |  0.383  0.239  0.246 |  0.451  0.455  0.343 |  0.72
+ -30.0 to -25.0    13096 |  0.340  0.249  0.233 |  0.421  0.412  0.341 |  0.65
+ -25.0 to -20.0    13371 |  0.275  0.249  0.199 |  0.371  0.339  0.319 |  0.55
+ -20.0 to -15.0    11210 |  0.274  0.275  0.177 |  0.388  0.326  0.327 |  0.50
+ -15.0 to -10.0    13586 |  0.274  0.270  0.137 |  0.385  0.306  0.303 |  0.51
+ -10.0 to  -5.0    22475 |  0.269  0.250  0.105 |  0.368  0.289  0.271 |  0.54
+  -5.0 to   0.0    19932 |  0.268  0.252  0.124 |  0.367  0.295  0.281 |  0.53
+   0.0 to   5.0    13313 |  0.271  0.296  0.172 |  0.401  0.321  0.342 |  0.46
+   5.0 to  10.0     6080 |  0.287  0.308  0.176 |  0.421  0.337  0.355 |  0.46
+  10.0 to  15.0     9135 |  0.275  0.325  0.145 |  0.426  0.311  0.356 |  0.42
+  15.0 to  20.0    10989 |  0.274  0.335  0.169 |  0.433  0.322  0.375 |  0.40
+  20.0 to  25.0    15349 |  0.294  0.301  0.200 |  0.420  0.355  0.361 |  0.49
+  25.0 to  30.0    18453 |  0.302  0.285  0.248 |  0.415  0.391  0.378 |  0.53
+  30.0 to  35.0    18666 |  0.327  0.265  0.267 |  0.421  0.422  0.376 |  0.60
+  35.0 to  40.0    13052 |  0.369  0.246  0.314 |  0.444  0.485  0.399 |  0.69
+  40.0 to  50.0    14003 |  0.416  0.210  0.387 |  0.466  0.568  0.440 |  0.80
+  50.0 to  60.0     4738 |  0.418  0.197  0.281 |  0.462  0.504  0.343 |  0.82
+  60.0 to  70.0     3564 |  0.431  0.211  0.300 |  0.480  0.525  0.367 |  0.81
+  70.0 to  80.0     1982 |  0.512    NaN  0.360 |  0.502  0.626  0.346 |   NaN
+
+=== day, all: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0     1443 |  0.529  0.180  0.213 |  0.559  0.570  0.279 |  0.90
+ -60.0 to -50.0    22198 |  0.464  0.184  0.273 |  0.499  0.539  0.329 |  0.86
+ -50.0 to -40.0    47372 |  0.445  0.176  0.320 |  0.478  0.548  0.365 |  0.87
+ -40.0 to -35.0    30632 |  0.404  0.203  0.281 |  0.452  0.492  0.347 |  0.80
+ -35.0 to -30.0    39447 |  0.358  0.234  0.247 |  0.427  0.435  0.340 |  0.70
+ -30.0 to -25.0    45955 |  0.316  0.248  0.220 |  0.402  0.385  0.331 |  0.62
+ -25.0 to -20.0    44928 |  0.277  0.243  0.180 |  0.369  0.330  0.302 |  0.57
+ -20.0 to -15.0    40809 |  0.278  0.285  0.147 |  0.398  0.314  0.321 |  0.49
+ -15.0 to -10.0    43416 |  0.279  0.271  0.128 |  0.389  0.307  0.300 |  0.51
+ -10.0 to  -5.0    74795 |  0.267  0.266  0.110 |  0.377  0.289  0.288 |  0.50
+  -5.0 to   0.0    70883 |  0.267  0.269  0.132 |  0.379  0.298  0.300 |  0.50
+   0.0 to   5.0    49377 |  0.272  0.307  0.163 |  0.410  0.317  0.347 |  0.44
+   5.0 to  10.0    46902 |  0.286  0.327  0.143 |  0.434  0.320  0.356 |  0.43
+  10.0 to  15.0    59988 |  0.270  0.317  0.155 |  0.416  0.311  0.353 |  0.42
+  15.0 to  20.0    67303 |  0.274  0.339  0.192 |  0.436  0.335  0.390 |  0.39
+  20.0 to  25.0    78415 |  0.279  0.326  0.217 |  0.429  0.354  0.392 |  0.42
+  25.0 to  30.0    83837 |  0.297  0.288  0.267 |  0.414  0.400  0.393 |  0.52
+  30.0 to  35.0    76086 |  0.331  0.283  0.265 |  0.435  0.424  0.388 |  0.58
+  35.0 to  40.0    51498 |  0.362  0.280  0.296 |  0.458  0.468  0.408 |  0.63
+  40.0 to  50.0    50429 |  0.415  0.246  0.342 |  0.482  0.538  0.422 |  0.74
+  50.0 to  60.0    16629 |  0.423  0.233  0.285 |  0.483  0.510  0.368 |  0.77
+  60.0 to  70.0    12953 |  0.434  0.213  0.284 |  0.484  0.519  0.355 |  0.81
+  70.0 to  80.0    12601 |  0.493  0.269  0.282 |  0.562  0.568  0.390 |  0.77
+
+=== night, DJF: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0     1182 |  0.516  0.091  0.178 |  0.523  0.545  0.200 |  0.97
+ -60.0 to -50.0    11136 |  0.453  0.145  0.255 |  0.476  0.520  0.294 |  0.91
+ -50.0 to -40.0    24516 |  0.399  0.198  0.295 |  0.445  0.496  0.355 |  0.80
+ -40.0 to -35.0    20300 |  0.337  0.221  0.280 |  0.403  0.438  0.356 |  0.70
+ -35.0 to -30.0    35380 |  0.289  0.234  0.247 |  0.371  0.380  0.340 |  0.60
+ -30.0 to -25.0    35746 |  0.278  0.229  0.215 |  0.360  0.352  0.314 |  0.60
+ -25.0 to -20.0    21924 |  0.270  0.227  0.171 |  0.353  0.320  0.284 |  0.59
+ -20.0 to -15.0    15210 |  0.269  0.292  0.165 |  0.397  0.316  0.335 |  0.46
+ -15.0 to -10.0    14129 |  0.290  0.303  0.132 |  0.419  0.318  0.330 |  0.48
+ -10.0 to  -5.0    22509 |  0.284  0.304  0.128 |  0.416  0.311  0.329 |  0.47
+  -5.0 to   0.0    22369 |  0.296  0.325  0.113 |  0.440  0.317  0.344 |  0.45
+   0.0 to   5.0    16943 |  0.309  0.360  0.143 |  0.474  0.341  0.387 |  0.43
+   5.0 to  10.0    17713 |  0.317  0.314  0.116 |  0.446  0.337  0.334 |  0.51
+  10.0 to  15.0    22027 |  0.299  0.283  0.120 |  0.412  0.323  0.307 |  0.53
+  15.0 to  20.0    22543 |  0.292  0.268  0.187 |  0.396  0.346  0.327 |  0.54
+  20.0 to  25.0    23266 |  0.311  0.262  0.234 |  0.406  0.389  0.352 |  0.58
+  25.0 to  30.0    21582 |  0.339  0.265  0.284 |  0.430  0.442  0.389 |  0.62
+  30.0 to  35.0    16184 |  0.373  0.260  0.296 |  0.455  0.476  0.394 |  0.67
+  35.0 to  40.0     7511 |  0.404  0.241  0.331 |  0.471  0.522  0.410 |  0.74
+  40.0 to  50.0     8807 |  0.434  0.217  0.302 |  0.485  0.529  0.372 |  0.80
+  50.0 to  60.0     2931 |  0.498  0.247  0.228 |  0.556  0.547  0.336 |  0.80
+  60.0 to  70.0     2535 |  0.492  0.213  0.328 |  0.536  0.591  0.391 |  0.84
+  70.0 to  80.0     1480 |  0.531  0.206  0.261 |  0.569  0.591  0.332 |  0.87
+
+=== night, MAM: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0     1469 |  0.534  0.166  0.207 |  0.559  0.573  0.265 |  0.91
+ -60.0 to -50.0    12720 |  0.463  0.220  0.268 |  0.513  0.535  0.347 |  0.82
+ -50.0 to -40.0    23455 |  0.409  0.193  0.376 |  0.452  0.556  0.423 |  0.82
+ -40.0 to -35.0    18565 |  0.354  0.207  0.326 |  0.410  0.481  0.386 |  0.75
+ -35.0 to -30.0    30179 |  0.303  0.222  0.262 |  0.375  0.400  0.343 |  0.65
+ -30.0 to -25.0    29370 |  0.291  0.226  0.218 |  0.368  0.364  0.314 |  0.62
+ -25.0 to -20.0    22690 |  0.283  0.241  0.162 |  0.371  0.326  0.291 |  0.58
+ -20.0 to -15.0    19917 |  0.295  0.275  0.148 |  0.403  0.330  0.312 |  0.54
+ -15.0 to -10.0    18909 |  0.286  0.268  0.146 |  0.392  0.321  0.305 |  0.53
+ -10.0 to  -5.0    25731 |  0.306  0.289  0.111 |  0.421  0.325  0.309 |  0.53
+  -5.0 to   0.0    27510 |  0.303  0.314  0.122 |  0.436  0.326  0.337 |  0.48
+   0.0 to   5.0    18893 |  0.308  0.350  0.152 |  0.466  0.343  0.381 |  0.44
+   5.0 to  10.0    14258 |  0.310  0.324  0.152 |  0.449  0.346  0.358 |  0.48
+  10.0 to  15.0    16463 |  0.301  0.337  0.159 |  0.452  0.341  0.373 |  0.44
+  15.0 to  20.0    25165 |  0.313  0.323  0.163 |  0.450  0.353  0.362 |  0.48
+  20.0 to  25.0    26850 |  0.302  0.285  0.218 |  0.415  0.372  0.359 |  0.53
+  25.0 to  30.0    27807 |  0.322  0.270  0.281 |  0.420  0.427  0.390 |  0.59
+  30.0 to  35.0    20319 |  0.335  0.290  0.273 |  0.443  0.432  0.398 |  0.57
+  35.0 to  40.0    12428 |  0.365  0.288  0.348 |  0.465  0.504  0.452 |  0.62
+  40.0 to  50.0    11551 |  0.396  0.271  0.334 |  0.479  0.517  0.430 |  0.68
+  50.0 to  60.0     5054 |  0.403  0.253  0.268 |  0.476  0.484  0.369 |  0.72
+  60.0 to  70.0     3932 |  0.442  0.204  0.323 |  0.487  0.547  0.382 |  0.82
+  70.0 to  80.0     3256 |  0.475  0.307  0.308 |  0.566  0.566  0.435 |  0.71
+
+=== night, JJA: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0      NaN |    NaN    NaN    NaN |    NaN    NaN    NaN |   NaN
+ -60.0 to -50.0     5729 |  0.498  0.263  0.277 |  0.563  0.570  0.382 |  0.78
+ -50.0 to -40.0    16940 |  0.430  0.208  0.339 |  0.478  0.548  0.398 |  0.81
+ -40.0 to -35.0    14970 |  0.369  0.185  0.306 |  0.413  0.480  0.358 |  0.80
+ -35.0 to -30.0    21030 |  0.327  0.187  0.291 |  0.376  0.438  0.346 |  0.75
+ -30.0 to -25.0    24530 |  0.288  0.208  0.268 |  0.355  0.394  0.339 |  0.66
+ -25.0 to -20.0    19127 |  0.276  0.214  0.231 |  0.349  0.360  0.315 |  0.62
+ -20.0 to -15.0    14970 |  0.283  0.265  0.165 |  0.388  0.327  0.312 |  0.53
+ -15.0 to -10.0    18188 |  0.289  0.270  0.143 |  0.395  0.322  0.305 |  0.53
+ -10.0 to  -5.0    26268 |  0.287  0.243  0.103 |  0.377  0.305  0.264 |  0.58
+  -5.0 to   0.0    33488 |  0.285  0.281  0.114 |  0.400  0.307  0.303 |  0.51
+   0.0 to   5.0    21055 |  0.293  0.310  0.144 |  0.427  0.327  0.342 |  0.47
+   5.0 to  10.0    13493 |  0.300  0.312  0.173 |  0.433  0.346  0.357 |  0.48
+  10.0 to  15.0    12056 |  0.280  0.348  0.159 |  0.447  0.322  0.383 |  0.39
+  15.0 to  20.0    16142 |  0.298  0.323  0.159 |  0.439  0.337  0.360 |  0.46
+  20.0 to  25.0    31817 |  0.288  0.305  0.189 |  0.420  0.345  0.359 |  0.47
+  25.0 to  30.0    47993 |  0.305  0.290  0.206 |  0.421  0.368  0.355 |  0.52
+  30.0 to  35.0    47296 |  0.315  0.281  0.227 |  0.422  0.388  0.361 |  0.56
+  35.0 to  40.0    30490 |  0.335  0.289  0.255 |  0.442  0.421  0.386 |  0.57
+  40.0 to  50.0    18162 |  0.379  0.284  0.351 |  0.474  0.517  0.452 |  0.64
+  50.0 to  60.0     4200 |  0.342  0.288  0.269 |  0.447  0.435  0.394 |  0.58
+  60.0 to  70.0     4622 |  0.364  0.268  0.295 |  0.452  0.468  0.398 |  0.65
+  70.0 to  80.0     5176 |  0.368  0.261  0.279 |  0.452  0.462  0.382 |  0.67
+
+=== night, SON: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0      NaN |    NaN    NaN    NaN |    NaN    NaN    NaN |   NaN
+ -60.0 to -50.0     6301 |  0.490  0.180  0.253 |  0.522  0.551  0.310 |  0.88
+ -50.0 to -40.0    17358 |  0.412  0.167  0.296 |  0.445  0.507  0.339 |  0.86
+ -40.0 to -35.0    12219 |  0.365  0.181  0.289 |  0.408  0.466  0.341 |  0.80
+ -35.0 to -30.0    18361 |  0.332  0.222  0.276 |  0.399  0.432  0.354 |  0.69
+ -30.0 to -25.0    21438 |  0.286  0.235  0.255 |  0.370  0.383  0.347 |  0.60
+ -25.0 to -20.0    16429 |  0.271  0.227  0.225 |  0.354  0.352  0.320 |  0.59
+ -20.0 to -15.0    11961 |  0.266  0.284  0.195 |  0.389  0.330  0.344 |  0.47
+ -15.0 to -10.0    15392 |  0.278  0.286  0.160 |  0.399  0.320  0.328 |  0.48
+ -10.0 to  -5.0    24772 |  0.282  0.277  0.120 |  0.395  0.306  0.302 |  0.51
+  -5.0 to   0.0    28013 |  0.287  0.306  0.109 |  0.420  0.307  0.325 |  0.47
+   0.0 to   5.0    21785 |  0.307  0.323  0.139 |  0.446  0.337  0.352 |  0.48
+   5.0 to  10.0    13128 |  0.318  0.334  0.167 |  0.461  0.359  0.373 |  0.48
+  10.0 to  15.0    15914 |  0.296  0.316  0.132 |  0.433  0.324  0.342 |  0.47
+  15.0 to  20.0    17075 |  0.290  0.294  0.169 |  0.413  0.335  0.339 |  0.49
+  20.0 to  25.0    28309 |  0.297  0.285  0.188 |  0.412  0.351  0.342 |  0.52
+  25.0 to  30.0    37368 |  0.313  0.288  0.221 |  0.425  0.384  0.363 |  0.54
+  30.0 to  35.0    32204 |  0.324  0.284  0.245 |  0.431  0.406  0.375 |  0.57
+  35.0 to  40.0    18404 |  0.361  0.284  0.302 |  0.459  0.471  0.414 |  0.62
+  40.0 to  50.0    14574 |  0.407  0.230  0.392 |  0.467  0.565  0.454 |  0.76
+  50.0 to  60.0     4940 |  0.373  0.246  0.269 |  0.447  0.460  0.365 |  0.70
+  60.0 to  70.0     3256 |  0.421  0.239  0.304 |  0.484  0.519  0.386 |  0.76
+  70.0 to  80.0     2095 |  0.498  0.149  0.338 |  0.520  0.602  0.370 |  0.92
+
+=== night, all: var bands (N >= 500) ===
+          band        N |     sA     sM     sB |   sdAM   sdAB   sdMB |    fA
+ -70.0 to -60.0     2876 |  0.530  0.139  0.196 |  0.548  0.565  0.240 |  0.94
+ -60.0 to -50.0    35886 |  0.471  0.201  0.264 |  0.512  0.540  0.332 |  0.85
+ -50.0 to -40.0    82269 |  0.411  0.193  0.329 |  0.454  0.527  0.382 |  0.82
+ -40.0 to -35.0    66054 |  0.357  0.203  0.301 |  0.411  0.467  0.363 |  0.76
+ -35.0 to -30.0   104950 |  0.310  0.225  0.264 |  0.383  0.407  0.347 |  0.66
+ -30.0 to -25.0   111084 |  0.285  0.227  0.237 |  0.365  0.371  0.328 |  0.61
+ -25.0 to -20.0    80170 |  0.276  0.229  0.197 |  0.359  0.339  0.302 |  0.59
+ -20.0 to -15.0    62058 |  0.282  0.279  0.166 |  0.397  0.327  0.325 |  0.51
+ -15.0 to -10.0    66618 |  0.288  0.281  0.145 |  0.403  0.323  0.317 |  0.51
+ -10.0 to  -5.0    99280 |  0.296  0.280  0.112 |  0.407  0.316  0.301 |  0.53
+  -5.0 to   0.0   111380 |  0.293  0.306  0.114 |  0.423  0.314  0.326 |  0.48
+   0.0 to   5.0    78676 |  0.304  0.337  0.145 |  0.454  0.337  0.367 |  0.45
+   5.0 to  10.0    58592 |  0.314  0.329  0.148 |  0.455  0.347  0.361 |  0.48
+  10.0 to  15.0    66460 |  0.298  0.322  0.138 |  0.439  0.329  0.350 |  0.46
+  15.0 to  20.0    80925 |  0.299  0.305  0.171 |  0.427  0.345  0.349 |  0.49
+  20.0 to  25.0   110242 |  0.299  0.289  0.207 |  0.415  0.363  0.355 |  0.52
+  25.0 to  30.0   134750 |  0.317  0.281  0.242 |  0.424  0.399  0.371 |  0.56
+  30.0 to  35.0   116003 |  0.330  0.280  0.251 |  0.433  0.415  0.376 |  0.58
+  35.0 to  40.0    68833 |  0.357  0.283  0.295 |  0.456  0.463  0.409 |  0.61
+  40.0 to  50.0    53094 |  0.402  0.263  0.350 |  0.480  0.533  0.438 |  0.70
+  50.0 to  60.0    17125 |  0.402  0.261  0.262 |  0.479  0.479  0.369 |  0.70
+  60.0 to  70.0    14345 |  0.433  0.235  0.313 |  0.493  0.535  0.391 |  0.77
+  70.0 to  80.0    12007 |  0.455  0.276  0.287 |  0.532  0.538  0.399 |  0.73
+Saved ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/zonal_sigma_var_season.pdf
+Saved ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/zonal_sigma_var_season_all.pdf
+Saved ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/zonal_sigma_var.pdf
+TIME Figs. 10, 11 zonal_sigma 0.8 min
+
+################ 14. Fig. 12 sigma_scatter_pair ################
+90 band x season strata with >= 200 matchups
+max |sA^2 + sM^2 - sd(A-M)^2| = 1.1e-16 degC^2
+sigma_A 0.266-0.557  sigma_M 0.079-0.374  sd(A-M) 0.355-0.581  f_A 0.34-0.98
+r(sA, sM) -0.69   r(sd(A-M), sA) +0.87   r(sd(A-M), sM) -0.27   r(fA, |lat|) +0.85
+Saved ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/sigma_scatter_pair.pdf
+TIME Fig. 12 sigma_scatter_pair 0.1 min
+
+################ 15. Fig. A1 latband_sigma_across_track ################
+swath side: 21468 day orbits usable; d(lon)/d(col) > 0 in 2.3 %, median -0.1035 deg/px
+matchups with all of A, B, Mc, Me finite: 2701573; of those, 1 km M1 not finite: 26
+
+-- all filtered matchups: pooled sigma A / M / B, convolved | L2eqa | 1 km; sigma_M min-max over column bins
+70°S–40°S N  192044 | conv 0.4467 0.1875 0.3078 | L2eqa 0.5002 0.2136 0.2098 | 1km 0.5127 0.2370 0.1770 | sigM conv 0.1401-0.2498 L2eqa 0.1741-0.2869 1km 0.2070-0.3045
+40°S–15°S N  626082 | conv 0.3102 0.2383 0.2336 | L2eqa 0.3465 0.2703 0.1755 | 1km 0.3558 0.3110 0.1557 | sigM conv 0.1934-0.3373 L2eqa 0.2259-0.3731 1km 0.2674-0.4038
+15°S–15°N N  826353 | conv 0.2879 0.3045 0.1348 | L2eqa 0.2936 0.3372 0.1220 | 1km 0.2953 0.3815 0.1177 | sigM conv 0.2660-0.4028 L2eqa 0.2889-0.4493 1km 0.3387-0.4848
+15°N–40°N N  867885 | conv 0.3141 0.2990 0.2414 | L2eqa 0.3460 0.3305 0.1928 | 1km 0.3545 0.3691 0.1768 | sigM conv 0.2596-0.3839 L2eqa 0.2827-0.4222 1km 0.3250-0.4585
+40°N–80°N N  189183 | conv 0.4219 0.2522 0.3304 | L2eqa 0.4792 0.2813 0.2399 | 1km 0.4931 0.3072 0.2099 | sigM conv 0.2197-0.3106 L2eqa 0.2452-0.3286 1km 0.2735-0.3656
+largest per-bin sigma A / M / B over all regions and fields: 0.5794 0.4848 0.3592 (axis top 0.6)
+[Warning: Vectorized content might take a long time to create, or it might
+contain unexpected results. Set 'ContentType' to 'image' for better
+performance. <a href="matlab:warning('off',
+'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see this
+message again.] 
+wrote ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/appendix_region_sigma_profiles.pdf
+[Warning: Vectorized content might take a long time to create, or it might
+contain unexpected results. Set 'ContentType' to 'image' for better
+performance. <a href="matlab:warning('off',
+'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see this
+message again.] 
+wrote ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/latband_sigma_across_track.pdf
+TIME Fig. A1 latband_sigma_across_track 1.4 min
+
+################ 16. figures to manuscript names ################
+  ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/residual_distribution.pdf -> ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/residual_distribution.pdf
+  ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/iter_sigma_sweep.pdf -> ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/iter_sigma_sweep.pdf
+  ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/modis_3x3_range_hist.pdf -> ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/modis_3x3_range.pdf
+  ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/wind_speed_stages13.pdf -> ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/wind_speed.pdf
+  ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/wind_matched_day_night.pdf -> ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/wind_matched_day_night.pdf
+  ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/cloud_proximity.pdf -> ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/cloud_proximity.pdf
+  ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/spatial_sigma.pdf -> ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/spatial_sigma.pdf
+  ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/hovmoller.pdf -> ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/hovmoller.pdf
+  ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/zonal_sigma_var.pdf -> ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/zonal_sigma.pdf
+  ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/zonal_sigma_var_season_all.pdf -> ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/zonal_sigma_season.pdf
+  ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/sigma_scatter_pair.pdf -> ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/sigma_scatter_pair.pdf
+  ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/_raw/latband_sigma_across_track.pdf -> ISSUE_ANALYSES/jaxa_amsre/figures_jaxawind/latband_sigma_across_track.pdf
+TIME figures to manuscript names 0.0 min

@@ -1,0 +1,11 @@
+rows 2484326 -> 706398 (one per satellite cell, nearest in time); median |dt| kept 0.48 h
+all   false   N 2484326  sigma 0.321 0.269 0.232  orbitSD 0.0006 0.0006 0.0008  matchupSD 0.0002 0.0002 0.0003
+all   true    N  706398  sigma 0.320 0.268 0.239  orbitSD 0.0006 0.0006 0.0008  matchupSD 0.0004 0.0004 0.0005
+day   false   N  953289  sigma 0.334 0.265 0.235  orbitSD 0.0009 0.0011 0.0012  matchupSD 0.0003 0.0003 0.0005
+day   true    N  284837  sigma 0.331 0.264 0.238  orbitSD 0.0009 0.0010 0.0013  matchupSD 0.0006 0.0006 0.0008
+night false   N 1531037  sigma 0.313 0.270 0.230  orbitSD 0.0008 0.0009 0.0009  matchupSD 0.0003 0.0003 0.0003
+night true    N  421561  sigma 0.312 0.270 0.240  orbitSD 0.0007 0.0008 0.0010  matchupSD 0.0005 0.0006 0.0007
+3-deg cells with N>=200: all 2596, deduped 1178; N>=500: all 1572, deduped 301
+5-deg cells with N>=200: all 1195, deduped 911; N>=500: all 1017, deduped 493
+latitude bands: smallest N all 3823, deduped 904
+Fig 9 bins with N>=200: all 130, deduped 114

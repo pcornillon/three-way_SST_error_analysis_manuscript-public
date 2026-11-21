@@ -1,0 +1,56 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+2002: kept 37190 after diurnal filter
+2003: kept 133027 after diurnal filter
+2004: kept 162001 after diurnal filter
+2005: kept 260356 after diurnal filter
+2006: kept 346330 after diurnal filter
+2007: kept 301668 after diurnal filter
+2008: kept 320349 after diurnal filter
+2009: kept 326968 after diurnal filter
+2010: kept 387001 after diurnal filter
+2011: kept 246482 after diurnal filter
+one row per satellite cell: 2521372 -> 716948 rows
+
+--- Filter cascade, source pcmask1 (N ; manuscript v2 target) ---
+raw         75050376   77980509
+platform    44014350   45472832
+missingSST   7534587
+missingWS    7534587
+3x3valid     3279605
+diurnal      2521372    2959813
+onePerCell    716948
+iter3sig      706326    2892670   (8 iterations)
+
+Writing 706326 rows x 51 columns to:
+  /Users/petercornillon/Data/three-way/pcmask1_derived/matchups_filtered_pcmask1.parquet
+Done.
+build_preclip_matchups: 2002 -> 37190 rows
+build_preclip_matchups: 2003 -> 133027 rows
+build_preclip_matchups: 2004 -> 162001 rows
+build_preclip_matchups: 2005 -> 260356 rows
+build_preclip_matchups: 2006 -> 346330 rows
+build_preclip_matchups: 2007 -> 301668 rows
+build_preclip_matchups: 2008 -> 320349 rows
+build_preclip_matchups: 2009 -> 326968 rows
+build_preclip_matchups: 2010 -> 387001 rows
+build_preclip_matchups: 2011 -> 246482 rows
+one row per satellite cell: 2521372 -> 716948 rows
+build_preclip_matchups: built 716948 rows, cached to /Users/petercornillon/Data/three-way/pcmask1_derived/matchups_preclip_pcmask1.parquet
+
+=== filtered: old 706326 rows, new 706326 rows ===
+  51 of 51 common columns identical, in the same row order
+  old all   N= 706326  sigma A/M/B = 0.3197 / 0.2680 / 0.2391
+  old day   N= 284810  sigma A/M/B = 0.3310 / 0.2640 / 0.2376
+  old night N= 421516  sigma A/M/B = 0.3120 / 0.2702 / 0.2396
+  new all   N= 706326  sigma A/M/B = 0.3197 / 0.2680 / 0.2391
+  new day   N= 284810  sigma A/M/B = 0.3310 / 0.2640 / 0.2376
+  new night N= 421516  sigma A/M/B = 0.3120 / 0.2702 / 0.2396
+
+=== preclip: old 716948 rows, new 716948 rows ===
+  51 of 51 common columns identical, in the same row order
+  old all   N= 716948  sigma A/M/B = 0.3403 / 0.3181 / 0.2319
+  old day   N= 290194  sigma A/M/B = 0.3540 / 0.3333 / 0.2272
+  old night N= 426754  sigma A/M/B = 0.3307 / 0.3072 / 0.2348
+  new all   N= 716948  sigma A/M/B = 0.3403 / 0.3181 / 0.2319
+  new day   N= 290194  sigma A/M/B = 0.3540 / 0.3333 / 0.2272
+  new night N= 426754  sigma A/M/B = 0.3307 / 0.3072 / 0.2348

@@ -1,0 +1,12 @@
+EXTRA v2rerun dT_below_0155 275078 0.0951
+EXTRA v2rerun dT_above_3 0.00156
+v2rerun, bins >= 200: mean within-region sd 0.0520  whole grid 0.1085  R3 0.371-0.783 | excluded 113 bins, 10219 matchups (0.35 %)
+EXTRA v2rerun spread200 0.0520 0.1085 0.371 0.783 113 10219 0.00353
+EXTRA lonfixrerun dT_below_0155 283648 0.0962
+EXTRA lonfixrerun dT_above_3 0.00155
+lonfixrerun, bins >= 200: mean within-region sd 0.0518  whole grid 0.1079  R3 0.375-0.823 | excluded 104 bins, 8899 matchups (0.30 %)
+EXTRA lonfixrerun spread200 0.0518 0.1079 0.375 0.823 104 8899 0.00302
+EXTRA pcmask dT_below_0155 241212 0.0971
+EXTRA pcmask dT_above_3 0.00139
+pcmask, bins >= 200: mean within-region sd 0.0506  whole grid 0.0953  R3 0.341-0.674 | excluded 115 bins, 9672 matchups (0.39 %)
+EXTRA pcmask spread200 0.0506 0.0953 0.341 0.674 115 9672 0.00389

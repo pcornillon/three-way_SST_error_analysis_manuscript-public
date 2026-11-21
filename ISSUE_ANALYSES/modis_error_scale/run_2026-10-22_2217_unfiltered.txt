@@ -1,0 +1,7 @@
+UNFILTERED (platform 2,3, D66 period, finite 1 km and L2eqa MODIS): N 11071986
+  1 km pixels per L2eqa cell: median 21, 10th pct 1, 90th pct 81
+  1 km  : mean -0.3075  SD 0.5326  robust SD 0.4077
+  L2eqa : mean -0.2965  SD 0.5176  robust SD 0.3855
+
+Generation pcmask: 2484326 filtered rows, 2484311 with all three MODIS values
+1 km pixels per L2eqa cell: median 55, 10th pct 10, 90th pct 99

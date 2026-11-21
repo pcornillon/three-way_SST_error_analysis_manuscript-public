@@ -1,0 +1,5 @@
+300 random cells, 220 finite
+median HW A: matchup 0.0193  helper-per-row 0.0194  orbit 0.0463
+median ratio orbit/matchup A 2.37 M 2.40 B 2.31
+flag share A: matchup 0.00 orbit 0.43
+matchups per orbit within a cell: median 5.52, range 3.45-11.25

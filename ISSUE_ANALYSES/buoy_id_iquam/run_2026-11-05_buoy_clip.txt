@@ -1,0 +1,51 @@
+build_preclip_matchups: loaded cache (502719 rows) from /Users/petercornillon/Data/three-way/pcmask1c_derived/matchups_preclip_pcmask1c.parquet
+
+buoy_clip_gaussianity: N = 502719 pre-clip triples
+
+clip on none   N = 502719  (0.00% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM   -0.0157   0.4650     0.4121   0.8861    0.24     12.18
+  AB   -0.0320   0.4056     0.3558   0.8773    0.10      2.13
+  MB   -0.0164   0.3911     0.3148   0.8049   -0.25     25.76
+  sigma  SD  0.337 0.320 0.225    MAD 0.314 0.267 0.167    MAD/SD 0.931 0.834 0.743
+
+clip on A-M    N = 495187  (1.50% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM   -0.0267   0.4164     0.4047   0.9717    0.06      0.03
+  AB   -0.0319   0.3933     0.3558   0.9046    0.16      1.51
+  MB   -0.0052   0.3564     0.3106   0.8714   -0.04      1.85
+  sigma  SD  0.317 0.270 0.233    MAD 0.311 0.258 0.172    MAD/SD 0.982 0.958 0.740
+
+clip on M-B    N = 491495  (2.23% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM   -0.0305   0.4275     0.4038   0.9445    0.02      0.77
+  AB   -0.0349   0.3950     0.3558   0.9007    0.03      1.48
+  MB   -0.0045   0.3280     0.3062   0.9336   -0.03      0.18
+  sigma  SD  0.340 0.259 0.201    MAD 0.313 0.255 0.169    MAD/SD 0.920 0.985 0.842
+
+clip on A-B    N = 494918  (1.55% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM   -0.0146   0.4504     0.4061   0.9017    0.29     13.48
+  AB   -0.0334   0.3680     0.3484   0.9467    0.07      0.11
+  MB   -0.0188   0.3820     0.3117   0.8159   -0.32     27.90
+  sigma  SD  0.310 0.327 0.198    MAD 0.308 0.265 0.164    MAD/SD 0.992 0.812 0.826
+
+clip on all    N = 483225  (3.88% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM   -0.0302   0.4027     0.3959   0.9832    0.04     -0.02
+  AB   -0.0349   0.3630     0.3484   0.9599    0.06      0.11
+  MB   -0.0047   0.3230     0.3028   0.9372   -0.03      0.18
+  sigma  SD  0.308 0.260 0.192    MAD 0.305 0.252 0.168    MAD/SD 0.992 0.971 0.873
+
+Gaussianity of the retained core, buoy-containing pairs
+  clip on its own pair, then compare the core with a Gaussian of the same SD:
+  benchmark: a Gaussian of the same N through the SAME iterative clip
+             keeps 0.9967, MAD/SD 1.0119, skew -0.00, ex.kurt -0.182
+  pair   frac kept    SD      1.4826MAD   MAD/SD   (bench 1.0119)   skew   ex.kurt   q99span/N   q99.9span/N
+  M-B     0.9777   0.3280     0.3062   0.9336                   -0.03      0.18       1.039         0.900
+  A-B     0.9845   0.3680     0.3484   0.9467                    0.07      0.11       1.034         0.900
+  A-M     0.9850   0.4164     0.4047   0.9717                    0.06      0.03       1.021         0.897
+  wrote ISSUE_ANALYSES/Reproduce_manuscript_tables/buoy_clip_qq.pdf
+
+saved to /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/pcmask1c/buoy_clip_gaussianity.mat
+Elapsed time is 24.585209 seconds.

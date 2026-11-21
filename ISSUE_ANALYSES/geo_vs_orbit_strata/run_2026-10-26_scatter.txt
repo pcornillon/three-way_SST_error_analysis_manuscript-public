@@ -1,0 +1,5 @@
+88 band x season strata with >= 2000 matchups
+max |sA^2 + sM^2 - sd(A-M)^2| = 1.1e-16 degC^2
+sigma_A 0.238-0.533  sigma_M 0.118-0.372  sd(A-M) 0.350-0.561  f_A 0.29-0.95
+r(sA, sM) -0.76   r(sd(A-M), sA) +0.84   r(sd(A-M), sM) -0.29   r(fA, |lat|) +0.81
+Saved LATEX/figures/sigma_scatter_pair.pdf

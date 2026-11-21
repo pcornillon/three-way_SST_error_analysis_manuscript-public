@@ -1,0 +1,71 @@
+
+=== GLOBAL (filtered, post-clip) ===
+N 495187 | sigA 0.3171 sigM 0.2699 sigB 0.2327 | sdAM 0.4164 sdAB 0.3933 sdMB 0.3564
+sigB^2 = c_max 0.0542 | upper sigA = sdAB 0.3933, upper sigM = sdMB 0.3564 | r_max 0.386
+boot SD by orbit 0.00053 0.00059 0.00072 (95% width 0.0020 0.0023 0.0028) | by matchup 0.00046 0.00050 0.00064 (width 0.0018 0.0021 0.0025) | ratio 1.15 1.17 1.12
+orbit-boot SD of sd(A-B) 0.00060, sd(M-B) 0.00058
+day   N  197569 | sigA 0.3285 sigM 0.2664 sigB 0.2318 | sdAM 0.4230 sdAB 0.4020 sdMB 0.3532
+night N  297618 | sigA 0.3094 sigM 0.2718 sigB 0.2330 | sdAM 0.4119 sdAB 0.3874 sdMB 0.3580
+night mean latitude 0.30
+night, all       N  297618 sigA 0.309 sdAB 0.387
+night, N of 35S  N  265337 sigA 0.295 sdAB 0.368
+night, S of 35S  N   32281 sigA 0.410 sdAB 0.520
+corr(buoy SST, AMSR-E wind) -0.261
+
+=== ORBIT vs MATCHUP BOOTSTRAP IN 5-DEG MAP CELLS (300 random cells, 500 resamples) ===
+290 cells: median half-width matchup 0.0269 0.0296 0.0322, orbit 0.0283 0.0315 0.0324, median ratio 1.04 1.05 1.02
+
+=== PRE-CLIP RESIDUAL, CLIP, 4-SIGMA, COOL SKIN ===
+preclip N 502719; 3-sigma keeps 495187, removes 1.50%; 4-sigma removes 0.39%
+A-M all: mu -0.016 sd 0.465 | after 3-sigma clip: mu -0.027 sd 0.416
+excess kurtosis 12.18, skewness 0.238, beyond +-3sd 0.9634% vs Gaussian 0.2700% -> factor 3.57
+3-sigma: sig 0.3171 0.2699 0.2327 | 4-sigma: sig 0.3313 0.2915 0.2279, A +4.5% M +8.0%
+cool skin: correction mean +0.198 sd 0.045 | mean(M-B) uncorrected -0.203 corrected -0.005 (post-clip rows) | sig without 0.3175 0.2738 0.2321 vs with 0.3171 0.2699 0.2327
+(check) clipped preclip sigmas boot SD 0.0005 0.0006 0.0007
+
+=== LATITUDE BANDS (5 deg within 40, 10 deg poleward) ===
+bands within 40: min N 18101 | poleward: 2233 to 24155 excluding 70S-60S | 70S-60S 598
+smallest band, all months: all 598, day 232, night 366
+DJF: strata < 500 (south edge, N): [-70 228;60 463;70 296] | < 200: zeros(1,0)
+MAM: strata < 500 (south edge, N): [-70 300] | < 200: zeros(1,0)
+JJA: strata < 500 (south edge, N): [-70 31] | < 200: -70
+SON: strata < 500 (south edge, N): [-70 39;70 471] | < 200: -70
+
+=== CELLS / BINS BELOW 500 (of those with N >= 200) ===
+5-deg map: 746 cells shown, 421 below 500
+Hovmoller 5 deg x 3 months: 680 bins shown, 227 below 500
+Fig. 9: 106 bins shown, 22 below 500
+
+=== FIG. 9 CELLS QUOTED IN THE TEXT (orbit-boot SD, 1000) ===
+SST 27-29 wind  2- 4 N  10176 sig 0.247 0.327 0.183 SD 0.0031 0.0033 0.0041
+SST 27-29 wind  6- 8 N  56361 sig 0.263 0.298 0.157 SD 0.0013 0.0015 0.0017
+SST 27-29 wind 10-12 N   3053 sig 0.305 0.282 0.211 SD 0.0064 0.0066 0.0079
+SST  3- 5 wind  2- 4 N    360 sig 0.424 0.281 0.365 SD 0.0203 0.0235 0.0342
+SST  3- 5 wind  6- 8 N   1210 sig 0.419 0.196 0.362 SD 0.0111 0.0166 0.0219
+cold row 3-5 C, wind  2- 4 N    360 sigA 0.424 SD 0.0203
+cold row 3-5 C, wind  4- 6 N    472 sigA 0.433 SD 0.0158
+cold row 3-5 C, wind  6- 8 N   1210 sigA 0.419 SD 0.0111
+cold row 3-5 C, wind  8-10 N   1377 sigA 0.445 SD 0.0097
+cold row 3-5 C, wind 10-12 N   1205 sigA 0.428 SD 0.0100
+cold row 3-5 C, wind 12-14 N    601 sigA 0.430 SD 0.0133
+cold row 3-5 C, wind 14-16 N    303 sigA 0.441 SD 0.0216
+warm row 27-29 C, wind  0- 2 N   3904 sigA 0.277 SD 0.0050
+warm row 27-29 C, wind  2- 4 N  10176 sigA 0.247 SD 0.0031
+warm row 27-29 C, wind  4- 6 N  20823 sigA 0.241 SD 0.0021
+warm row 27-29 C, wind  6- 8 N  56361 sigA 0.263 SD 0.0013
+warm row 27-29 C, wind  8-10 N  28094 sigA 0.280 SD 0.0017
+warm row 27-29 C, wind 10-12 N   3053 sigA 0.305 SD 0.0064
+
+=== POOLED SST CLASSES ===
+wind 5-7, SST >25    N   83903 sig 0.260 0.296 0.167
+wind 5-7, SST 5-15   N    8701 sig 0.404 0.206 0.343
+wind 5-7, SST 5-10   N    3332 sig 0.418 0.202 0.334
+wind 5-7, SST 10-15  N    5369 sig 0.394 0.205 0.349
+ratio sigA(<5)/sigA(>25) at fixed wind:
+  wind  2- 4: cold 0.399 (N 697) warm 0.249 (N 24190) ratio 1.60
+  wind  4- 6: cold 0.416 (N 916) warm 0.244 (N 44049) ratio 1.71
+  wind  6- 8: cold 0.435 (N 2148) warm 0.272 (N 114507) ratio 1.60
+  wind  8-10: cold 0.451 (N 2399) warm 0.289 (N 59162) ratio 1.56
+  wind 10-12: cold 0.434 (N 2275) warm 0.309 (N 7183) ratio 1.40
+  wind 12-14: cold 0.442 (N 1185) warm 0.347 (N 314) ratio 1.28
+Elapsed time is 23.050091 seconds.

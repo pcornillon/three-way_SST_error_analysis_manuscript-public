@@ -1,0 +1,17 @@
+SST     | wind 4-6: N sA sM sB      | wind 10-12: N sA sM sB    | (drifters only)
+ -1-3   |    444 0.399 0.275 0.324 |   1070 0.440 0.215 0.215
+  3-7   |   1143 0.421 0.219 0.338 |   2831 0.438 0.203 0.259
+  7-11  |   1613 0.414 0.197 0.358 |   3454 0.430 0.203 0.272
+ 11-15  |   2302 0.379 0.210 0.358 |   3476 0.419 0.188 0.330
+ 15-19  |   5265 0.327 0.243 0.316 |   4075 0.403 0.214 0.307
+ 19-23  |  12191 0.290 0.265 0.259 |   4418 0.373 0.225 0.306
+ 23-27  |  23238 0.263 0.260 0.215 |   6411 0.318 0.248 0.257
+ 27-31  |  23754 0.236 0.318 0.165 |   2881 0.303 0.285 0.223
+wind  0-2  drifters N  18164 median buoy SST 25.0
+wind  2-4  drifters N  41867 median buoy SST 25.0
+wind  4-6  drifters N  69962 median buoy SST 25.4
+wind  6-8  drifters N 172509 median buoy SST 25.5
+wind  8-10 drifters N 103216 median buoy SST 24.9
+wind 10-12 drifters N  28616 median buoy SST 18.5
+wind 12-14 drifters N   6938 median buoy SST 11.2
+wind 14-20 drifters N   3467 median buoy SST 8.7

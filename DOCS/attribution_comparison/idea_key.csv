@@ -1,0 +1,40 @@
+id,claude_marker,idea
+A01,R,"Three-way analysis at L2, not L3"
+A02,E,Abstract and text: σ_MODIS is convolved MODIS
+A03,i1,Natural-neighbour AMSR-E regridding
+A04,E,MODIS convolved to the AMSR-E footprint
+A05,E,Naming 1 km / L2eqa / convolved MODIS
+A06,p1,Ships and coastal moorings excluded
+A07,R,One matchup per buoy per orbit
+A08,R,3×3 all-valid L2eqa cloud screen
+A09,R,Cool-skin correction
+A10,R,Diurnal-warming exclusion
+A11,p2,Covariance and δ terms kept in equations
+A12,R,Iterative 3σ clip for heavy tails
+A13,R,"Bootstrap CIs, sampling vs systematic"
+A14,p3,Correlated-error Monte Carlo → bounds
+A15,i (removed),R6 is the west (left-of-track) half-swath
+A16,p4,Two-panel orbit-position σ figure
+A17,p5,Six regions × four seasons
+A18,p6,"Whole-season study period, Sep 2002–Aug 2011"
+A19,i2,ΔT_3x3 homogeneity stratification
+A20,i3,Tsamalis's test confounds wind with latitude
+A21,i4,"Across-track test: A−B odd, M−B even"
+A22,i5,Odd-one-out outlier attribution; satellite tails
+A23,i6,"Estimator audit corrected: cross-table error, σ_buoy amplification"
+A24,R,L2–L3 inversion of satellite ordering explained
+A25,i7,Upper bound from non-negative buoy variance
+A26,p7,Representativeness in σ_buoy
+A27,i8,Bias vs wind shown before the cut
+A28,i9,"σ_AMSR-E vs wind, matched day/night"
+A29,i10,Cloud-edge index predicts σ_MODIS
+A30,R,Strict-vs-lenient 3×3 sensitivity
+A31,i (removed),Daytime west/east AMSR-E half-swath asymmetry (R6)
+A32,i11,Across-track σ for three MODIS fields
+A33,i12,σ_A²+σ_M²=Var(A−M) explains strata anti-correlation
+A34,R,2°×2° σ maps and Hovmöller
+A35,i13,"Bootstrap honest; correlation is bias, not variance"
+A36,i14,Correlated error moves both satellite σ together
+A37,p8,Reference-SST (NLSST) mechanism for MODIS tropics
+A38,p9,"σ_AMSR-E rises with latitude, winter maximum"
+A39,R,"All numbers regenerated in MATLAB, natural-neighbour"

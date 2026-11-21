@@ -1,0 +1,8 @@
+pcmask: 2484326 post-clip matchups; max |X/0.005 - round(X/0.005)| = 4.55e-13
+dT3x3 = 0.000 degC: 0
+dT3x3 = 0.005 degC: 0
+dT3x3 = 0.010 degC: 0
+dT3x3 = 0.015 degC: 6
+dT3x3 = 0.020 degC: 26
+dT3x3 = 0.025 degC: 27
+dT3x3 = 0.030 degC: 161

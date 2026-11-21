@@ -1,0 +1,14 @@
+build_preclip_matchups: 2002 -> 37190 rows
+build_preclip_matchups: 2003 -> 133027 rows
+build_preclip_matchups: 2004 -> 162001 rows
+build_preclip_matchups: 2005 -> 260356 rows
+build_preclip_matchups: 2006 -> 346330 rows
+build_preclip_matchups: 2007 -> 301668 rows
+build_preclip_matchups: 2008 -> 320349 rows
+build_preclip_matchups: 2009 -> 326968 rows
+build_preclip_matchups: 2010 -> 387001 rows
+build_preclip_matchups: 2011 -> 246482 rows
+one row per satellite cell: 2521372 -> 716948 rows
+one row per buoy per orbit: 716948 -> 502719 rows
+build_preclip_matchups: built 502719 rows, cached to /Users/petercornillon/Data/three-way/pcmask1c_derived/matchups_preclip_pcmask1c.parquet
+Elapsed time is 719.701827 seconds.

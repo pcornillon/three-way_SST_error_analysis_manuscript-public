@@ -1,0 +1,35 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+2002: common rows 37144
+2003: common rows 132848
+2004: common rows 161776
+2005: common rows 260044
+2006: common rows 345935
+2007: common rows 300990
+2008: common rows 317204
+2009: common rows 323843
+2010: common rows 383696
+2011: common rows 244923
+
+=== POOLED, all common rows ===
+  all                                N  2508403 | clip3 sigA nat 0.3198 near 0.3233 (+1.09%)  sigM 0.2684/0.2689  sigB 0.2320/0.2316 | unclipped sigA 0.3400/0.3434 (+1.00%) | sd(near-nat) 0.0395
+
+=== POOLED by |grad T| bin (degC/km) ===
+  0.0000-0.0055 med 0.0036           N   501466 | clip3 sigA nat 0.3118 near 0.3155 (+1.18%)  sigM 0.2399/0.2404  sigB 0.1734/0.1730 | unclipped sigA 0.3318/0.3351 (+0.98%) | sd(near-nat) 0.0346
+  0.0055-0.0090 med 0.0072           N   501661 | clip3 sigA nat 0.3123 near 0.3153 (+0.95%)  sigM 0.2455/0.2458  sigB 0.1848/0.1845 | unclipped sigA 0.3309/0.3339 (+0.92%) | sd(near-nat) 0.0353
+  0.0090-0.0137 med 0.0111           N   501707 | clip3 sigA nat 0.3142 near 0.3173 (+0.98%)  sigM 0.2576/0.2582  sigB 0.1997/0.1994 | unclipped sigA 0.3353/0.3384 (+0.92%) | sd(near-nat) 0.0371
+  0.0137-0.0218 med 0.0170           N   501873 | clip3 sigA nat 0.3190 near 0.3220 (+0.96%)  sigM 0.2703/0.2710  sigB 0.2292/0.2286 | unclipped sigA 0.3379/0.3408 (+0.87%) | sd(near-nat) 0.0382
+  0.0218-Inf med 0.0310              N   501696 | clip3 sigA nat 0.3382 near 0.3428 (+1.37%)  sigM 0.3195/0.3209  sigB 0.3393/0.3386 | unclipped sigA 0.3583/0.3630 (+1.31%) | sd(near-nat) 0.0500
+
+=== per year: dsigA (nearest - natural, clip 3), % by bin ===
+  2002   +1.21  +0.80  +0.87  +0.58  +0.69
+  2003   +0.75  +1.27  +0.42  +0.96  +2.00
+  2004   +1.11  +1.14  +1.19  +1.22  +1.34
+  2005   +1.18  +0.55  +0.77  +0.79  +1.07
+  2006   +1.20  +1.06  +0.76  +1.23  +1.76
+  2007   +1.19  +1.39  +1.12  +0.91  +0.83
+  2008   +1.29  +1.06  +1.36  +0.77  +1.16
+  2009   +1.15  +0.80  +0.99  +1.12  +1.51
+  2010   +1.06  +1.00  +1.09  +0.90  +1.47
+  2011   +1.43  +1.07  +0.99  +1.17  +1.33
+
+Saved /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/pcmask/gradient_binned_natural_vs_nearest.mat

@@ -1,0 +1,13 @@
+2011-01 rows   585047 unmatched        0
+2011-02 rows   525259 unmatched        0
+2011-03 rows   568253 unmatched        0
+2011-04 rows   420270 unmatched        0
+2011-05 rows   578884 unmatched        0
+2011-06 rows   504752 unmatched        0
+2011-07 rows   490336 unmatched        0
+2011-08 rows   497998 unmatched        0
+2011-09 rows   520530 unmatched        0
+2011-10 rows   288417 unmatched        0
+2011-11 rows   275380 unmatched   275380
+2011-12 rows   121447 unmatched   121447
+last report 31-Dec-2011 23:58:12

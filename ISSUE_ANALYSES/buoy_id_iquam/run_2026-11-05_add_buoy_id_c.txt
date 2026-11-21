@@ -1,0 +1,9 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+2005: 6712793 rows; without ID 0 (0.000%); distinct IDs 8056
+    verified (52 original columns identical) and replaced; original in /Users/petercornillon/Data/three-way/PCC-matchups_natural_pcmask/pre_buoy_id (2.8 min)
+2008: 10469430 rows; without ID 0 (0.000%); distinct IDs 9353
+    verified (52 original columns identical) and replaced; original in /Users/petercornillon/Data/three-way/PCC-matchups_natural_pcmask/pre_buoy_id (5.5 min)
+2011: 10153989 rows; without ID 808552 (7.963%); distinct IDs 8943
+    without ID by platform type: [1 2 3 4 5 7 8;118233 375443 21384 142319 4898 132959 13316]
+    without ID by month: [11 12;559074 249478]
+    verified (52 original columns identical) and replaced; original in /Users/petercornillon/Data/three-way/PCC-matchups_natural_pcmask/pre_buoy_id (5.0 min)

@@ -1,0 +1,15 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+generation pcmask1c: 495187 matchups
+SST > 5, ws < 10               N = 449097
+10 < SST < 15, ws < 3          N = 1544
+15 < SST < 20, 5 < ws < 15     N = 41328
+[Warning: Exported image displays axes toolbar. To remove axes toolbar from
+image, export again.] 
+wrote ISSUE_ANALYSES/amsre_sigma_sst_vs_wind/sst_wind_class_map.png
+generation pcmask1c: 495187 matchups
+SST < 5, ws < 10               N = 6425
+10 < SST < 15, ws < 3          N = 1544
+15 < SST < 20, 5 < ws < 15     N = 41328
+[Warning: Exported image displays axes toolbar. To remove axes toolbar from
+image, export again.] 
+wrote ISSUE_ANALYSES/amsre_sigma_sst_vs_wind/sst_wind_class_map_sstlt5.png

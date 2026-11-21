@@ -1,0 +1,5 @@
+all                    N  2484326  sA 0.3206  sM 0.2685  sB 0.2323  sd(A-B) 0.3959  sd(M-B) 0.3551  mean lat    1.0
+day                    N   953289  sA 0.3335  sM 0.2651  sB 0.2350  sd(A-B) 0.4080  sd(M-B) 0.3543  mean lat    3.0
+night                  N  1531037  sA 0.3125  sM 0.2702  sB 0.2297  sd(A-B) 0.3879  sd(M-B) 0.3547  mean lat   -0.3
+night, north of 35S    N  1349152  sA 0.2974  sM 0.2791  sB 0.2161  sd(A-B) 0.3677  sd(M-B) 0.3530  mean lat    5.6
+night, south of 35S    N   181885  sA 0.4086  sM 0.1846  sB 0.3101  sd(A-B) 0.5129  sd(M-B) 0.3608  mean lat  -44.2

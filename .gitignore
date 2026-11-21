@@ -1,0 +1,91 @@
+## Core LaTeX build artifacts
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+
+## Intermediate documents
+*.dvi
+*.xdv
+*-converted-to.*
+
+## Bibliography
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+*.brf
+
+## Build tools (latexmk, etc.)
+*.fdb_latexmk
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+
+## Index / glossary / nomenclature
+*.idx
+*.ilg
+*.ind
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.nlo
+*.nls
+
+## Beamer / misc
+*.snm
+*.nav
+*.vrb
+
+## Editor / OS clutter
+*.swp
+*~
+.DS_Store
+
+## Optional: ignore the compiled PDF (uncomment if you don't want it tracked)
+# *.pdf
+
+# Personal Claude Code permission overrides (machine-specific, not for the repo)
+.claude/settings.local.json
+
+# MATLAB editor autosave backups
+*.asv
+
+# Diagnostic .mat outputs live in ~/Dropbox/Data/MODIS_L2/three-way-analysis/, not the repo
+ISSUE_ANALYSES/**/*.mat
+
+# Python bytecode caches
+__pycache__/
+*.pyc
+
+# Stray unrelated data file (EMSO ocean-observatory extract), not part of this manuscript
+/emso.nc
+# pre-renumbering copy of LOG.md (D60 in claude-config)
+*-backup.md
+
+# Copyrighted reference PDFs kept locally for reading, not redistributed (Peter, 2026-10-27)
+/DOCS/remotesensing-10-00497.pdf
+/DOCS/O'Carroll-*.pdf
+/DOCS/Accuracy of Satellite Sea Surface Temperatures at 7 and 11 GHz*.pdf
+/DOCS/Wentz_Meissner_2000_*.pdf
+/DOCS/Geophysical Research Letters - 2003 - L*on - Mineral dust sources*.pdf
+/DOCS/Improving satellite retrieved night-time infrared sea surface temperatures*.pdf
+/DOCS/Reviews of Geophysics - 2002 - Prospero*.pdf
+/DOCS/Reviews of Geophysics - 2013 - Kennedy*.pdf
+
+# Copyrighted reference PDF, Donlon et al. 2002 (Peter, 2026-11-11)
+/DOCS/Donlon_et_al/
+/DOCS/merchant_saharan_dust_2006.pdf

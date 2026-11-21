@@ -1,0 +1,7 @@
+cells with N >= 200: 2596 (of 3680 occupied); matchups in them 2393041 of 2484326
+cells with a NaN (negative-variance) sigma: A 0  M 42  B 24
+cells flagged (N < 500): 1024
+wrote /private/tmp/claude-502/-Users-petercornillon-Git-Repos-three-way-SST-error-analysis-manuscript/213efd0e-21a7-432b-ac8c-c21b4e2a032f/scratchpad/p6c/spatial_sigma.pdf
+month x lat bins: 4841 occupied, 3370 with N >= 200 (2352429 matchups of 2484326)
+bins flagged (200 <= N < 500): 1379
+wrote /private/tmp/claude-502/-Users-petercornillon-Git-Repos-three-way-SST-error-analysis-manuscript/213efd0e-21a7-432b-ac8c-c21b4e2a032f/scratchpad/p6/hovmoller.pdf

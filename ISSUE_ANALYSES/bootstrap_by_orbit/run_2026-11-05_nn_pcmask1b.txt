@@ -1,0 +1,4 @@
+524662 matchups, 45641 orbits; per orbit median 10 mean 11.5
+nearest other matchup, same orbit (km): p10 15 median 336 p90 1955
+share with another within 25 / 50 / 100 / 200 km: 12.2 / 14.5 / 20.2 / 33.0 %
+pairs within 25 / 100 / 200 km: 34471 / 66918 / 131809

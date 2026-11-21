@@ -1,0 +1,93 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+
+--- 2002 ---
+  in period 1106302; post-cascade natural 12018, nearest 12008, common 12006
+  2002 natural                     sigA 0.3091  sigM 0.2664  sigB 0.2376  N     11883  iters 4
+  2002 nearest                     sigA 0.3110  sigM 0.2658  sigB 0.2380  N     11866  iters 5
+  2002 natural, common             sigA 0.3089  sigM 0.2665  sigB 0.2376  N     11872  iters 4
+  2002 nearest, common             sigA 0.3110  sigM 0.2658  sigB 0.2380  N     11864  iters 5
+
+--- 2003 ---
+  in period 4037739; post-cascade natural 36943, nearest 36909, common 36903
+  2003 natural                     sigA 0.3100  sigM 0.2783  sigB 0.2426  N     36384  iters 6
+  2003 nearest                     sigA 0.3135  sigM 0.2787  sigB 0.2422  N     36351  iters 5
+  2003 natural, common             sigA 0.3098  sigM 0.2784  sigB 0.2427  N     36344  iters 6
+  2003 nearest, common             sigA 0.3135  sigM 0.2787  sigB 0.2422  N     36345  iters 5
+
+--- 2004 ---
+  in period 4707858; post-cascade natural 45867, nearest 45827, common 45822
+  2004 natural                     sigA 0.3032  sigM 0.2739  sigB 0.2347  N     45082  iters 7
+  2004 nearest                     sigA 0.3066  sigM 0.2747  sigB 0.2346  N     45051  iters 7
+  2004 natural, common             sigA 0.3031  sigM 0.2739  sigB 0.2347  N     45037  iters 7
+  2004 nearest, common             sigA 0.3066  sigM 0.2747  sigB 0.2346  N     45046  iters 7
+
+--- 2005 ---
+  in period 6712793; post-cascade natural 57125, nearest 57074, common 57067
+  2005 natural                     sigA 0.3125  sigM 0.2620  sigB 0.2345  N     56336  iters 6
+  2005 nearest                     sigA 0.3153  sigM 0.2626  sigB 0.2339  N     56289  iters 6
+  2005 natural, common             sigA 0.3123  sigM 0.2621  sigB 0.2344  N     56279  iters 7
+  2005 nearest, common             sigA 0.3153  sigM 0.2626  sigB 0.2339  N     56283  iters 6
+
+--- 2006 ---
+  in period 8200749; post-cascade natural 69157, nearest 69091, common 69083
+  2006 natural                     sigA 0.3154  sigM 0.2678  sigB 0.2342  N     68178  iters 7
+  2006 nearest                     sigA 0.3191  sigM 0.2680  sigB 0.2338  N     68120  iters 6
+  2006 natural, common             sigA 0.3151  sigM 0.2679  sigB 0.2341  N     68103  iters 7
+  2006 nearest, common             sigA 0.3190  sigM 0.2681  sigB 0.2338  N     68112  iters 6
+
+--- 2007 ---
+  in period 8659236; post-cascade natural 62326, nearest 62244, common 62221
+  2007 natural                     sigA 0.3356  sigM 0.2679  sigB 0.2484  N     61457  iters 6
+  2007 nearest                     sigA 0.3381  sigM 0.2681  sigB 0.2481  N     61364  iters 8
+  2007 natural, common             sigA 0.3353  sigM 0.2678  sigB 0.2485  N     61352  iters 6
+  2007 nearest, common             sigA 0.3380  sigM 0.2681  sigB 0.2482  N     61343  iters 7
+
+--- 2008 ---
+  in period 10469430; post-cascade natural 65807, nearest 65517, common 65451
+  2008 natural                     sigA 0.3221  sigM 0.2656  sigB 0.2241  N     64790  iters 7
+  2008 nearest                     sigA 0.3246  sigM 0.2662  sigB 0.2228  N     64527  iters 9
+  2008 natural, common             sigA 0.3211  sigM 0.2656  sigB 0.2234  N     64453  iters 9
+  2008 nearest, common             sigA 0.3246  sigM 0.2662  sigB 0.2228  N     64464  iters 8
+
+--- 2009 ---
+  in period 11159314; post-cascade natural 67019, nearest 66716, common 66639
+  2009 natural                     sigA 0.3101  sigM 0.2700  sigB 0.2258  N     65915  iters 6
+  2009 nearest                     sigA 0.3132  sigM 0.2708  sigB 0.2250  N     65642  iters 7
+  2009 natural, common             sigA 0.3095  sigM 0.2700  sigB 0.2251  N     65553  iters 5
+  2009 nearest, common             sigA 0.3130  sigM 0.2707  sigB 0.2247  N     65566  iters 6
+
+--- 2010 ---
+  in period 12272871; post-cascade natural 71749, nearest 71484, common 71429
+  2010 natural                     sigA 0.3226  sigM 0.2788  sigB 0.2340  N     70677  iters 6
+  2010 nearest                     sigA 0.3258  sigM 0.2799  sigB 0.2334  N     70443  iters 7
+  2010 natural, common             sigA 0.3221  sigM 0.2789  sigB 0.2338  N     70361  iters 8
+  2010 nearest, common             sigA 0.3258  sigM 0.2799  sigB 0.2334  N     70388  iters 7
+
+--- 2011 ---
+  in period 7724084; post-cascade natural 44630, nearest 44509, common 44483
+  2011 natural                     sigA 0.3143  sigM 0.2676  sigB 0.2430  N     43908  iters 6
+  2011 nearest                     sigA 0.3179  sigM 0.2682  sigB 0.2421  N     43807  iters 8
+  2011 natural, common             sigA 0.3136  sigM 0.2673  sigB 0.2427  N     43767  iters 5
+  2011 nearest, common             sigA 0.3177  sigM 0.2682  sigB 0.2421  N     43784  iters 8
+
+=== POOLED 2002-2011, single iterative-3sigma clip ===
+  pooled natural (own rows)        sigA 0.3177  sigM 0.2706  sigB 0.2353  N    524662  iters 8
+  pooled nearest (own rows)        sigA 0.3208  sigM 0.2712  sigB 0.2347  N    523512  iters 9
+  pooled natural, common           sigA 0.3173  sigM 0.2706  sigB 0.2350  N    523174  iters 8
+  pooled nearest, common           sigA 0.3207  sigM 0.2712  sigB 0.2346  N    523249  iters 8
+
+Saved /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/pcmask1b/natural_vs_nearest_sigma_pcmask1b.mat
+
+ans = 
+
+  struct with fields:
+
+          years: [2002 2003 2004 2005 2006 2007 2008 2009 2010 2011]
+        perYear: [1×10 struct]
+         source: '/Users/petercornillon/Data/three-way/PCC-matchups_natural_pcmask'
+         period: [2002 9 2011 8]
+            nat: [1×1 struct]
+           near: [1×1 struct]
+     common_nat: [1×1 struct]
+    common_near: [1×1 struct]
+

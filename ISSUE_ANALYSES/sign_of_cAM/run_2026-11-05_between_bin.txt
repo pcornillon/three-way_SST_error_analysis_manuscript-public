@@ -1,0 +1,31 @@
+filtered pcmask1c: N = 495187; pooled Cov(A-B, M-B) = 0.0542 degC^2 (= c_AM + sigma_buoy^2 + sigma_delta^2)
+pooled mean(A-B) = -0.032, mean(M-B) = -0.005 degC
+sd(A-B) 0.3933, sd(M-B) 0.3564, sd(A-M) 0.4164 degC
+bounds for any sign of c_AM: sigma_A in [0.060, 0.393], sigma_M in [0.023, 0.356] degC
+   (upper: c_AB = c_MB = 0; lower: sd(A-M) <= sigma_A + sigma_M, with the other upper bound)
+
+binning X                            bins        N  Cov(bA,bM)     corr   sd bA   sd bM
+buoy SST, 1 degC                       31   494951     0.00040     0.44   0.023   0.039
+AMSR-E wind, 1 m/s                     18   494795     0.00008     0.22   0.041   0.008
+latitude, 5 deg                        29   495140     0.00025     0.11   0.051   0.046
+lat x lon, 10 deg                     309   489283     0.00075     0.12   0.075   0.086
+lat x lon, 3 deg                      790   298153     0.00075     0.10   0.085   0.088
+buoy SST 2 degC x wind 1 m/s          185   487864     0.00102     0.41   0.056   0.044
+across-track, 8 L2eqa columns          21   495186    -0.00010    -0.52   0.015   0.013
+month of year                          12   495187     0.00008     0.32   0.018   0.014
+day / night                             2   495187     0.00008     1.00   0.005   0.015
+local hour                             11   494514    -0.00007    -0.16   0.019   0.024
+latitude 5 deg x day/night             56   494764     0.00053     0.19   0.056   0.050
+distance, 2.5 km                        3   495187     0.00000     0.43   0.001   0.001
+platform type                           2   495187    -0.00012    -1.00   0.030   0.004
+3x3 invalid count (cloudbin table)     10  1413471    -0.00005    -0.26   0.004   0.057
+   count 0: mean(A-B) -0.032, mean(M-B) -0.016, N 502719
+   count 1: mean(A-B) -0.040, mean(M-B) -0.084, N 171816
+   count 2: mean(A-B) -0.038, mean(M-B) -0.099, N 130273
+   count 3: mean(A-B) -0.033, mean(M-B) -0.109, N 115334
+   count 4: mean(A-B) -0.032, mean(M-B) -0.123, N 96800
+   count 5: mean(A-B) -0.028, mean(M-B) -0.133, N 86181
+   count 6: mean(A-B) -0.030, mean(M-B) -0.141, N 79010
+   count 7: mean(A-B) -0.027, mean(M-B) -0.161, N 75551
+   count 8: mean(A-B) -0.027, mean(M-B) -0.160, N 58870
+   count 9: mean(A-B) -0.030, mean(M-B) -0.172, N 96917

@@ -1,0 +1,57 @@
+column,type,units,description
+buoy_lat,double,degrees north,Latitude of the in-situ report.
+buoy_lon,double,degrees east,"Longitude of the in-situ report, -180 to 180."
+buoy_sst,double,°C,"In-situ SST from iQuam v2.10 (quality level 5 only). The B of the three-way analysis."
+buoy_time_unix,double,s since 1970-01-01 UTC,Time of the in-situ report.
+buoy_datetime,datetime,UTC,The same instant as buoy_time_unix.
+buoy_platform_type,int64,—,"iQuam platform type, 1-5. 2 = drifting buoy and 3 = tropical moored buoy, the two used in the paper. [[WHY: confirm the meaning of codes 1, 4 and 5 from the iQuam v2.10 documentation]]"
+buoy_wind_speed,double,m/s,"In-situ wind speed where reported; -1 and 101 are sentinels, not measurements. Not used in the paper."
+buoy_id,string,—,"iQuam platform_id of the in-situ platform; empty where none was found."
+l2eqa_lat,double,degrees north,Latitude of the centre of the matched 10 km L2eqa cell.
+l2eqa_lon,double,degrees east,"Longitude of the centre of that cell. NOT wrapped into [-180, 180): values below -180 occur, so wrap before computing distances."
+l2eqa_time_unix,double,s since 1970-01-01 UTC,Satellite observation time of the matched cell.
+l2eqa_datetime,datetime,UTC,The same instant as l2eqa_time_unix.
+l2eqa_row,int64,—,"0-based along-track index of the matched cell in the L2eqa grid of its orbit (232 x 4027)."
+l2eqa_col,int64,—,"0-based across-track index of the matched cell, 0-231; nadir is near the middle."
+l2eqa_local_hour,double,h,Local solar hour at the cell.
+is_day,logical,—,"True where l2eqa_local_hour is in [6, 18)."
+year,int64,—,"Calendar year of the matchup. A file can hold a few rows dated 1 January of the next year, from orbits that began on 31 December."
+month,int64,—,Calendar month of the matchup.
+orbit_number,int64,—,URI orbit number of the Aqua orbit.
+orbit_name,string,—,Base name of the URI MR2019 orbit file.
+distance_km,double,km,"Distance from the in-situ report to the centre of the matched cell; at most 25 km."
+time_diff_hours,double,h,"|in-situ time - satellite time|; at most 3 h."
+L2eqa_AMSR_E_SST,double,°C,"RSS v7 AMSR-E SST interpolated to the cell centre by natural-neighbour interpolation; NaN unless every RSS sample used has proximity confidence 4 (see l2eqa_amsre_proximity_mask). The A of the three-way analysis."
+L2eqa_AMSR_E_SST_nearest,double,°C,"RSS v7 AMSR-E SST of the sample nearest the cell centre (nearest-neighbour instead of natural-neighbour interpolation), masked like L2eqa_AMSR_E_SST. Gives the Nearest column of the paper's Table 2."
+l2eqa_amsre_wind_speed,double,m/s,"RSS AMSR-E wind speed at the cell centre; NaN where L2eqa_AMSR_E_SST is masked. Used for the cool-skin correction and the diurnal-warming filter."
+l2eqa_amsre_proximity_mask,int8,—,"1 if every RSS AMSR-E sample in the natural-neighbour interpolation has proximity confidence 4 (good), else 0."
+native_amsre_sst,double,°C,"RSS AMSR-E SST of the AMSR-E sample at (native_row, native_col) on its own swath grid; NaN where its proximity confidence is below 4. Not used in the paper. [[WHY: which sample native_row/native_col select (nearest the in-situ report?) is not documented; it is not the sample nearest the cell centre, see L2eqa_AMSR_E_SST_nearest]]"
+native_amsre_proximity_confidence,int8,—,"RSS proximity confidence of that sample: 1 rejected, 2 suspected bad, 3 unprocessed, 4 good; -1 where there is no sample."
+native_row,int64,—,"0-based along-track index of that sample in the AMSR-E swath grid (243 x 3956); -1 where there is none."
+native_col,int64,—,"0-based across-track index of that sample in the AMSR-E swath grid; -1 where there is none."
+l2eqa_modis_sst,double,°C,"MR2019 MODIS skin SST averaged over the good 1 km pixels in the matched 10 km cell (element 5 of l2eqa_modis_3x3)."
+l2eqa_modis_num,double,—,Number of good 1 km MODIS pixels averaged into the matched cell.
+l2eqa_conv_modis_sst,double,°C,"The 10 km MODIS field convolved with the AMSR-E footprint, at the cell centre: a skin SST. The M of the three-way analysis after the cool-skin correction (see README)."
+l2eqa_modis_3x3,list of 9 doubles,°C,"The 10 km MODIS SSTs of the 3 x 3 cells centred on the matched cell. Column-major with the across-track index varying fastest; element 5 (1-based) is the centre. NaN where a cell has no good 1 km pixel."
+l2eqa_modis_std_3x3,list of 9 singles,°C,"Standard deviation of the good 1 km pixels within each of the nine cells, same order."
+l2eqa_modis_num_3x3,list of 9 singles,—,"Number of good 1 km pixels in each of the nine cells, same order; 0 means the cell is fully flagged."
+l2eqa_lat_c1,double,degrees north,"Latitude of element 1 of the 3 x 3, the cell at (l2eqa_col-1, l2eqa_row-1)."
+l2eqa_lon_c1,double,degrees east,"Longitude of element 1; not wrapped, as l2eqa_lon."
+l2eqa_lat_c3,double,degrees north,"Latitude of element 3, the cell at (l2eqa_col+1, l2eqa_row-1). With element 1 and the centre it gives both axes of the cell grid."
+l2eqa_lon_c3,double,degrees east,"Longitude of element 3; not wrapped, as l2eqa_lon."
+regridded_sst_9x9,list of 81 singles,°C,"9 x 9 block of the 1 km MR2019 regridded_sst field, centred on the good pixel nearest the in-situ report (searched to 50 km). Column-major; element 41 (1-based) is the centre. NaN where there is no good value or the block runs off the swath; all NaN where no good pixel lay within 50 km."
+regridded_sst_center,double,°C,The SST of that centre pixel (element 41).
+regridded_lat_center,double,degrees north,Latitude of that centre pixel.
+regridded_lon_center,double,degrees east,Longitude of that centre pixel.
+regridded_row_center,int32,—,0-based along-track index of that pixel in the 1354 x 40271 MODIS swath; -1 where none was found.
+regridded_col_center,int32,—,0-based across-track index of that pixel; -1 where none was found.
+regridded_dist_km,double,km,Distance from the in-situ report to that pixel; NaN where none was found.
+SST_In_9x9,list of 81 singles,°C,"The same for the 1 km MR2019 SST_In field on its own geolocation, where good also requires qual_sst <= 1. The two fields' geolocations differ by up to 0.15 degrees, so the two blocks are generally centred on different pixels."
+SST_In_center,double,°C,The SST of the SST_In centre pixel.
+SST_In_lat_center,double,degrees north,Latitude of the SST_In centre pixel.
+SST_In_lon_center,double,degrees east,Longitude of the SST_In centre pixel.
+SST_In_row_center,int32,—,0-based along-track index of the SST_In centre pixel; -1 where none was found.
+SST_In_col_center,int32,—,0-based across-track index of the SST_In centre pixel; -1 where none was found.
+SST_In_dist_km,double,km,Distance from the in-situ report to the SST_In centre pixel; NaN where none was found.
+cascade_stage,uint8,—,"The last stage of the paper's filter cascade (its Table 1) that the matchup survived: 1-8, with 8 = the 495,187 matchups of the paper; 11-18 the same for matchups outside September 2002 - August 2011. See README."
+cascade_stage_nearest,uint8,—,"As cascade_stage, but with L2eqa_AMSR_E_SST_nearest in place of L2eqa_AMSR_E_SST; code 8 = the 494,099 matchups of the paper's Nearest column."

@@ -1,0 +1,11 @@
+matchups_2002.parquet: 330922692 bytes, copy 70 s (4 MB/s), sha1 identical (42d1736f22a483c99e401da762f0e80170578256)
+matchups_2003.parquet: 819112234 bytes, copy 172 s (4 MB/s), sha1 identical (1fe65a0e5374c28aac52afa28ddab6f7f3fafcf2)
+matchups_2004.parquet: 970443735 bytes, copy 204 s (4 MB/s), sha1 identical (3e9892b3b5792ccff78ed893ba9b620ea5cc51d1)
+matchups_2005.parquet: 1415044857 bytes, copy 297 s (4 MB/s), sha1 identical (dffd0440ae0a2da19511a914e02f94d43b0d2970)
+matchups_2006.parquet: 1734657953 bytes, copy 368 s (4 MB/s), sha1 identical (9b0144cf73985e7440ac57ec1d76b22291adb22a)
+matchups_2007.parquet: 1748096526 bytes, copy 368 s (4 MB/s), sha1 identical (0847b8268bc137a81a08e7fb346f71de05a35cc0)
+matchups_2008.parquet: 2029994379 bytes, copy 427 s (4 MB/s), sha1 identical (cdeaf84be300f228e10efceaf4279a21a5ad073c)
+matchups_2009.parquet: 2124100584 bytes, copy 446 s (4 MB/s), sha1 identical (0ce68eb69f37eae196b4b8609aebda6c20e61a6e)
+matchups_2010.parquet: 2362965440 bytes, copy 497 s (4 MB/s), sha1 identical (5d5ebc09a3eb3cb6514abdb7e496c74b642ecc8a)
+matchups_2011.parquet: 1794090039 bytes, copy 374 s (4 MB/s), sha1 identical (ced1d56cf61a47cd0a14d63c6de5dc23d568d48f)
+done: 2026-11-06 04:07 UTC

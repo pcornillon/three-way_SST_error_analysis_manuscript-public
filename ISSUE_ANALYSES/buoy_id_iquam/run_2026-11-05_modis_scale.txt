@@ -1,0 +1,11 @@
+UNFILTERED (platform 2,3, D66 period, finite 1 km and L2eqa MODIS): N 11071986
+  1 km pixels per L2eqa cell: median 21, 10th pct 1, 90th pct 81
+  1 km  : mean -0.3075  SD 0.5326  robust SD 0.4077
+  L2eqa : mean -0.2965  SD 0.5176  robust SD 0.3855
+
+Generation pcmask1c: 495187 filtered rows, 495184 with all three MODIS values
+1 km pixels per L2eqa cell: median 54, 10th pct 9, 90th pct 99
+  km1     SD(M-B) 0.3808  robust SD(M-B) 0.3165 | three-way sigA 0.3564  sigM 0.3424  sigB 0.1664
+  l2eqa   SD(M-B) 0.3536  robust SD(M-B) 0.2968 | three-way sigA 0.3474  sigM 0.3017  sigB 0.1845
+  conv    SD(M-B) 0.3564  robust SD(M-B) 0.3106 | three-way sigA 0.3171  sigM 0.2699  sigB 0.2327
+Elapsed time is 20.058603 seconds.

@@ -1,0 +1,3 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+pcmask5: 2483346 matchups binned, 239 bins with N >= 200 (2478283 matchups)
+wrote /Users/petercornillon/Git_Repos/three-way_SST_error_analysis_manuscript/ISSUE_ANALYSES/amsre_sigma_sst_vs_wind/sigma_amsre_sst_wind_map.pdf

@@ -1,0 +1,20 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+platform types:
+  2              2196211
+  3               288115
+all: sigma_buoy 0.232
+  2            A 0.325  M 0.263  B 0.244
+  3            A 0.269  M 0.306  B 0.116
+3x3 spread quantile edges (degC): 0.005 0.051 0.068 0.083 0.098 0.116 0.136 0.163 0.203 0.277 4.331 
+sigma by 3x3-spread decile (all SST):
+  0.005-0.051  N   248427  A 0.318  M 0.235  B 0.148
+  0.051-0.068  N   248428  A 0.313  M 0.239  B 0.164
+  0.068-0.083  N   248437  A 0.313  M 0.240  B 0.171
+  0.083-0.098  N   248437  A 0.314  M 0.248  B 0.181
+  0.098-0.116  N   248429  A 0.313  M 0.253  B 0.191
+  0.116-0.136  N   248437  A 0.319  M 0.256  B 0.201
+  0.136-0.163  N   248430  A 0.317  M 0.266  B 0.221
+  0.163-0.203  N   248436  A 0.321  M 0.276  B 0.239
+  0.203-0.277  N   248431  A 0.324  M 0.292  B 0.277
+  0.277-4.331  N   248434  A 0.339  M 0.328  B 0.419
+wrote /Users/petercornillon/Git_Repos/three-way_SST_error_analysis_manuscript/ISSUE_ANALYSES/amsre_sigma_sst_vs_wind/sigma_buoy_sources.pdf

@@ -1,0 +1,7 @@
+type 1: 63531 keys (Sep 2-29); matched with type 100.00%, ignoring type 100.00%
+type 2: 301994 keys (Sep 2-29); matched with type 100.00%, ignoring type 100.00%
+type 3: 23397 keys (Sep 2-29); matched with type 100.00%, ignoring type 100.00%
+type 4: 111196 keys (Sep 2-29); matched with type 100.00%, ignoring type 100.00%
+type 5: 2716 keys (Sep 2-29); matched with type 100.00%, ignoring type 100.00%
+type 8: 18 keys (Sep 2-29); matched with type 100.00%, ignoring type 100.00%
+--------------------------------------------------------------------------------

@@ -1,0 +1,27 @@
+N 2484326
+all   N 2484326 orbits 45642  sig 0.3206 0.2685 0.2323  orbitSD 0.00059 0.00065 0.00075  95% width 0.0024 0.0025 0.0029
+      matchup SD 0.00020 0.00023 0.00027  95% width 0.0008 0.0009 0.0010
+day   N  953289 orbits 38525  sig 0.3335 0.2651 0.2350  orbitSD 0.00093 0.00109 0.00118  95% width 0.0035 0.0042 0.0048
+      matchup SD 0.00032 0.00036 0.00045  95% width 0.0012 0.0014 0.0018
+night N 1531037 orbits 42507  sig 0.3125 0.2702 0.2297  orbitSD 0.00075 0.00084 0.00093  95% width 0.0030 0.0033 0.0036
+      matchup SD 0.00027 0.00028 0.00035  95% width 0.0011 0.0011 0.0014
+
+=== sigma_AMSR-E vs wind, -90 to 90, both branches >= 6 m/s ===
+     6-8    day   sd(A-M) 0.417  sd(A-B) 0.384  sd(M-B) 0.355
+     6-8    night sd(A-M) 0.406  sd(A-B) 0.377  sd(M-B) 0.345
+     6-8     day 0.312 (n=550239)  night 0.307 (n=423509)  dayNoR6 0.312 (n=550239)   gap +0.006 -> +0.006   | MODIS day 0.276 night 0.266
+     8-10   day   sd(A-M) 0.424  sd(A-B) 0.413  sd(M-B) 0.348
+     8-10   night sd(A-M) 0.418  sd(A-B) 0.412  sd(M-B) 0.341
+     8-10    day 0.338 (n=302193)  night 0.337 (n=249484)  dayNoR6 0.338 (n=302193)   gap +0.001 -> +0.001   | MODIS day 0.256 night 0.247
+    10-12   day   sd(A-M) 0.455  sd(A-B) 0.475  sd(M-B) 0.366
+    10-12   night sd(A-M) 0.445  sd(A-B) 0.475  sd(M-B) 0.350
+    10-12    day 0.387 (n=74281)  night 0.388 (n=70616)  dayNoR6 0.387 (n=74281)   gap -0.001 -> -0.001   | MODIS day 0.240 night 0.218
+    12-14   day   sd(A-M) 0.487  sd(A-B) 0.537  sd(M-B) 0.360
+    12-14   night sd(A-M) 0.476  sd(A-B) 0.527  sd(M-B) 0.349
+    12-14    day 0.445 (n=17241)  night 0.437 (n=17570)  dayNoR6 0.445 (n=17241)   gap +0.008 -> +0.008   | MODIS day 0.198 night 0.188
+    14-20   day   sd(A-M) 0.508  sd(A-B) 0.584  sd(M-B) 0.378
+    14-20   night sd(A-M) 0.515  sd(A-B) 0.551  sd(M-B) 0.316
+    14-20    day 0.478 (n=7257)  night 0.484 (n=9026)  dayNoR6 0.478 (n=7257)   gap -0.006 -> -0.006   | MODIS day 0.172 night 0.176
+  wrote ISSUE_ANALYSES/bootstrap_by_orbit/wind_matched_day_night.pdf
+
+wind fig 5 s

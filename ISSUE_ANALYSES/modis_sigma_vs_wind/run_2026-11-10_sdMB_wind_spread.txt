@@ -1,0 +1,25 @@
+generation pcmask1c: 495187 matchups, 495187 with finite M-B, wind and 3x3 spread
+outside the grid: wind 184, spread 5365
+overall sd(M-B) = 0.356 degC
+206 of 480 bins have N >= 200; they hold 475434 matchups
+
+wind            N median spread   sd(M-B)
+ 0-1         7368         0.116     0.375
+ 1-2        12429         0.124     0.367
+ 2-3        18780         0.127     0.370
+ 3-4        26234         0.127     0.361
+ 4-5        35532         0.126     0.356
+ 5-6        41880         0.126     0.352
+ 6-7       102845         0.110     0.349
+ 7-8        93393         0.108     0.342
+ 8-9        70625         0.108     0.337
+ 9-10       41628         0.112     0.343
+10-11       19754         0.118     0.351
+11-12        8982         0.125     0.348
+12-13        4226         0.125     0.351
+13-14        2571         0.130     0.333
+14-15        1594         0.128     0.328
+15-16         914         0.125     0.317
+16-17         409         0.127     0.326
+17-18         275         0.134     0.306
+wrote ISSUE_ANALYSES/modis_sigma_vs_wind/sdMB_wind_spread.pdf

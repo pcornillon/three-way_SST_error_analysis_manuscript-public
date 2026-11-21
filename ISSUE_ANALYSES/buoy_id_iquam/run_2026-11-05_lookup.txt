@@ -1,0 +1,13 @@
+25.2.0.2998904 (R2025b)
+2002: 730111 distinct buoy reports; matched 730111 (100.000%), unmatched 0; ambiguous keys 971; iQuam records 2171526 (keys with >1 record 5492)
+2003: 1951104 distinct buoy reports; matched 1951104 (100.000%), unmatched 0; ambiguous keys 2025; iQuam records 5064441 (keys with >1 record 14887)
+2004: 2363930 distinct buoy reports; matched 2363930 (100.000%), unmatched 0; ambiguous keys 1697; iQuam records 5437562 (keys with >1 record 15075)
+2005: 3670195 distinct buoy reports; matched 3670195 (100.000%), unmatched 0; ambiguous keys 1706; iQuam records 9895578 (keys with >1 record 11160)
+2006: 4974191 distinct buoy reports; matched 4974191 (100.000%), unmatched 0; ambiguous keys 1567; iQuam records 12655795 (keys with >1 record 10186)
+2007: 4793535 distinct buoy reports; matched 4793535 (100.000%), unmatched 0; ambiguous keys 1390; iQuam records 12048595 (keys with >1 record 6717)
+2008: 4928536 distinct buoy reports; matched 4928536 (100.000%), unmatched 0; ambiguous keys 1656; iQuam records 12508752 (keys with >1 record 7647)
+2009: 5009856 distinct buoy reports; matched 5009856 (100.000%), unmatched 0; ambiguous keys 1948; iQuam records 13566754 (keys with >1 record 8539)
+2010: 5895266 distinct buoy reports; matched 5895266 (100.000%), unmatched 0; ambiguous keys 1293; iQuam records 15614421 (keys with >1 record 8254)
+2011: 4574229 distinct buoy reports; matched 4232530 (92.530%), unmatched 341699; ambiguous keys 1433; iQuam records 11551807 (keys with >1 record 10771)
+5007 distinct platform IDs
+Elapsed time is 308.890577 seconds.

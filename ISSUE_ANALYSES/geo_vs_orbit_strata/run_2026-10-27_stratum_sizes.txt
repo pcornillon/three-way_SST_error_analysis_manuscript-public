@@ -1,0 +1,5 @@
+2484326 post-clip matchups (global solution, excluded)
+band x branch (Fig. 10)         69 solutions  N min    1269  median    61258  max   187331  (< 1000: 0, < 5000: 3)
+band x season (Fig. 11)         88 solutions  N min    2882  median    27178  max    61325  (< 1000: 0, < 5000: 3)
+across-track bins (App. A)     103 solutions  N min    1787  median    24812  max    48460  (< 1000: 0, < 5000: 5)
+2 x 2 deg cells (Fig. 8)      5452 solutions  N min     100  median      290  max     8869  (< 1000: 5049, < 5000: 5440)

@@ -1,0 +1,59 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+2002: kept 37190 after diurnal filter
+2003: kept 133027 after diurnal filter
+2004: kept 162001 after diurnal filter
+2005: kept 260356 after diurnal filter
+2006: kept 346330 after diurnal filter
+2007: kept 301668 after diurnal filter
+2008: kept 320349 after diurnal filter
+2009: kept 326968 after diurnal filter
+2010: kept 387001 after diurnal filter
+2011: kept 246482 after diurnal filter
+one row per satellite cell: 2521372 -> 716948 rows
+one row per buoy per orbit: 716948 -> 532641 rows
+
+--- Filter cascade, source pcmask1b (N ; manuscript v2 target) ---
+raw         75050376   77980509
+platform    44014350   45472832
+missingSST   7534587
+missingWS    7534587
+3x3valid     3279605
+diurnal      2521372    2959813
+onePerCell    532641
+iter3sig      524662    2892670   (8 iterations)
+
+Writing 524662 rows x 51 columns to:
+  /Users/petercornillon/Data/three-way/pcmask1b_derived/matchups_filtered_pcmask1b.parquet
+Done.
+build_preclip_matchups: 2002 -> 37190 rows
+build_preclip_matchups: 2003 -> 133027 rows
+build_preclip_matchups: 2004 -> 162001 rows
+build_preclip_matchups: 2005 -> 260356 rows
+build_preclip_matchups: 2006 -> 346330 rows
+build_preclip_matchups: 2007 -> 301668 rows
+build_preclip_matchups: 2008 -> 320349 rows
+build_preclip_matchups: 2009 -> 326968 rows
+build_preclip_matchups: 2010 -> 387001 rows
+build_preclip_matchups: 2011 -> 246482 rows
+one row per satellite cell: 2521372 -> 716948 rows
+one row per buoy per orbit: 716948 -> 532641 rows
+build_preclip_matchups: built 532641 rows, cached to /Users/petercornillon/Data/three-way/pcmask1b_derived/matchups_preclip_pcmask1b.parquet
+build_cloudbin_matchups: 2002 -> 89070 rows
+build_cloudbin_matchups: 2003 -> 315474 rows
+build_cloudbin_matchups: 2004 -> 393464 rows
+build_cloudbin_matchups: 2005 -> 624202 rows
+build_cloudbin_matchups: 2006 -> 839624 rows
+build_cloudbin_matchups: 2007 -> 763421 rows
+build_cloudbin_matchups: 2008 -> 784250 rows
+build_cloudbin_matchups: 2009 -> 793775 rows
+build_cloudbin_matchups: 2010 -> 944096 rows
+build_cloudbin_matchups: 2011 -> 574978 rows
+one row per satellite cell: 6122354 -> 1736476 rows
+{Error using one_per_buoy_per_orbit (line 32)
+one_per_buoy_per_orbit: table lacks column(s) buoy_lat, buoy_lon,
+buoy_platform_type, buoy_time_unix
+
+Error in build_cloudbin_matchups (line 104)
+        [C, nAll] = one_per_buoy_per_orbit(C);
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

@@ -1,0 +1,4 @@
+cells with N >= 200: 3833 (of 7818 occupied); matchups in them 2142460 of 2484326
+cells with a NaN (negative-variance) sigma: A 1  M 75  B 51
+median cell sigma: A 0.288  M 0.234  B 0.206
+wrote /private/tmp/claude-502/-Users-petercornillon-Git-Repos-three-way-SST-error-analysis-manuscript/213efd0e-21a7-432b-ac8c-c21b4e2a032f/scratchpad/min200/spatial_sigma.pdf

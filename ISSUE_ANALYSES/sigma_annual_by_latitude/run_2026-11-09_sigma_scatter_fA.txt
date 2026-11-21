@@ -1,0 +1,7 @@
+90 band x season strata with >= 200 matchups
+bootstrap SD (1000 whole-orbit resamples), median / max: sigma_A 0.0043 / 0.0233  sigma_M 0.0049 / 0.0596  sd(A-M) 0.0043 / 0.0235  f_A 0.012 / 0.042
+max |sA^2 + sM^2 - sd(A-M)^2| = 1.1e-16 degC^2
+sigma_A 0.234-0.523  sigma_M 0.131-0.371  sd(A-M) 0.353-0.553  f_A 0.28-0.94
+r(sA, sM) -0.77   r(sd(A-M), sA) +0.84   r(sd(A-M), sM) -0.31   r(fA, |lat|) +0.82
+Saved ISSUE_ANALYSES/sigma_annual_by_latitude/figures/sigma_scatter_fA.pdf
+n=90 var(sA2)=0.00282 cov(sA2,sM2)=-0.00104 share offset by MODIS=0.37 share following V_AM=0.63

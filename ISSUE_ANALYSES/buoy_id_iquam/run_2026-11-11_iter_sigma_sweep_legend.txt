@@ -1,0 +1,27 @@
+clip 1.5: 71 iter  N        42  sigA 0.0004  sigM NaN  sigB 0.2423  boot SD 0.0008 0.0008 0.0178
+clip 1.6: 109 iter  N        84  sigA NaN  sigM 0.0007  sigB 0.2346  boot SD 0.0008 0.0008 0.0209
+clip 1.7: 284 iter  N      1491  sigA 0.0029  sigM NaN  sigB 0.2779  boot SD 0.0015 0.0016 0.0077
+clip 1.8: 78 iter  N    262697  sigA 0.1268  sigM 0.1021  sigB 0.2759  boot SD 0.0004 0.0004 0.0006
+clip 1.9: 47 iter  N    361697  sigA 0.1860  sigM 0.1493  sigB 0.2669  boot SD 0.0004 0.0005 0.0006
+clip 2.0: 29 iter  N    410885  sigA 0.2217  sigM 0.1788  sigB 0.2599  boot SD 0.0004 0.0005 0.0006
+clip 2.1: 22 iter  N    438903  sigA 0.2458  sigM 0.1992  sigB 0.2540  boot SD 0.0004 0.0005 0.0006
+clip 2.2: 19 iter  N    456462  sigA 0.2630  sigM 0.2148  sigB 0.2494  boot SD 0.0004 0.0005 0.0006
+clip 2.3: 17 iter  N    468438  sigA 0.2765  sigM 0.2272  sigB 0.2455  boot SD 0.0004 0.0005 0.0006
+clip 2.4: 15 iter  N    476498  sigA 0.2865  sigM 0.2371  sigB 0.2425  boot SD 0.0004 0.0005 0.0008
+clip 2.5: 11 iter  N    482321  sigA 0.2946  sigM 0.2453  sigB 0.2400  boot SD 0.0005 0.0005 0.0007
+clip 2.6: 14 iter  N    486366  sigA 0.3007  sigM 0.2518  sigB 0.2379  boot SD 0.0005 0.0005 0.0007
+clip 2.7:  9 iter  N    489456  sigA 0.3060  sigM 0.2572  sigB 0.2363  boot SD 0.0005 0.0006 0.0007
+clip 2.8:  9 iter  N    491899  sigA 0.3106  sigM 0.2620  sigB 0.2349  boot SD 0.0005 0.0006 0.0007
+clip 2.9:  9 iter  N    493732  sigA 0.3142  sigM 0.2661  sigB 0.2337  boot SD 0.0005 0.0006 0.0007
+clip 3.0:  9 iter  N    495187  sigA 0.3171  sigM 0.2699  sigB 0.2327  boot SD 0.0005 0.0006 0.0007
+clip 3.1:  8 iter  N    496370  sigA 0.3196  sigM 0.2733  sigB 0.2319  boot SD 0.0005 0.0006 0.0007
+clip 3.2:  9 iter  N    497305  sigA 0.3218  sigM 0.2763  sigB 0.2311  boot SD 0.0006 0.0007 0.0007
+clip 3.3:  8 iter  N    498020  sigA 0.3235  sigM 0.2787  sigB 0.2306  boot SD 0.0006 0.0006 0.0008
+clip 3.4:  7 iter  N    498626  sigA 0.3252  sigM 0.2809  sigB 0.2301  boot SD 0.0006 0.0007 0.0008
+clip 3.5:  6 iter  N    499098  sigA 0.3265  sigM 0.2828  sigB 0.2297  boot SD 0.0006 0.0007 0.0008
+clip 3.6:  6 iter  N    499534  sigA 0.3277  sigM 0.2848  sigB 0.2293  boot SD 0.0006 0.0007 0.0008
+clip 3.7:  6 iter  N    499912  sigA 0.3287  sigM 0.2867  sigB 0.2289  boot SD 0.0006 0.0007 0.0008
+clip 3.8:  5 iter  N    500252  sigA 0.3298  sigM 0.2884  sigB 0.2285  boot SD 0.0006 0.0007 0.0007
+clip 3.9:  6 iter  N    500531  sigA 0.3306  sigM 0.2900  sigB 0.2282  boot SD 0.0006 0.0007 0.0008
+clip 4.0:  6 iter  N    500775  sigA 0.3313  sigM 0.2915  sigB 0.2279  boot SD 0.0006 0.0007 0.0007
+wrote ISSUE_ANALYSES/buoy_id_iquam/figures/_raw/iter_sigma_sweep.pdf

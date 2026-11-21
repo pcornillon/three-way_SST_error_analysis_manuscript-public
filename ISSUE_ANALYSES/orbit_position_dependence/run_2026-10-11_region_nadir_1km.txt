@@ -1,0 +1,52 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+define_sigma_regions: boundary line fixed from /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/lonfix/sigma_regions_fixed_line.mat (D64)
+
+=== Six sigma-homogeneous regions of the orbit-position grid ===
+grid: 29 across-track bins (8 px) x 63 along-track bins (64 rows); reference map: sigma(A-B) pooled 2003-2010, bins < 10 blanked
+
+boundary line for regions 4/5/6 (highest row in 9-15 with sigma >= 0.405):
+  across-track bin:    5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23  24  25
+  boundary row    :   10  10  10  10  11  10  10  10  10  11  11  12  13  14  14  13  12  11  11  10  10
+
+reg  col bins  row bins  l2eqa_col     l2eqa_row         cells         N sig(A-B)  latitude / branch
+R1    5-25     52-59       32-199       3264-3775          145    283152    0.503  -68 to -31, descending/night
+R2    5-25     42-51       32-199       2624-3263          210    913960    0.348  -28 to 25, descending/night
+R3    5-25     20-41       32-199       1216-2623          426    584630    0.506  28 to 79, both
+R4    5-25     10-19       32-199        576-1215          187    543749    0.372  -29 to 24, ascending/day
+R5    5-14      3-10       32-111        128-639            72    111837    0.520  -66 to -27, ascending/day
+R6   15-25      3-13      112-199        128-831            94    178084    0.586  -67 to -11, ascending/day
+
+NOTE: regions are orbit-position boxes, not lat/lon polygons -- every bin
+pools all longitudes, and the latitude range above follows from the
+along-track row range (ascending rows 3-29 = day, descending 32-59 = night).
+near-nadir latitude of the along-track rows used as region bounds:
+  row  9 ->  -33.6 deg
+  row 15 ->   -0.0 deg
+  row 19 ->  +23.4 deg
+  row 20 ->  +29.0 deg
+  row 42 ->  +24.4 deg
+  row 52 ->  -32.6 deg
+
+near nadir (|col - 115.5| <= 20, cols 96-135): 867533 matchups
+2002: 1606530 raw rows, 12372 joined
+2003: 4037739 raw rows, 46097 joined
+2004: 4707858 raw rows, 56050 joined
+2005: 6712793 raw rows, 89810 joined
+2006: 8200749 raw rows, 118372 joined
+2007: 8659236 raw rows, 104264 joined
+2008: 10469430 raw rows, 109479 joined
+2009: 11159314 raw rows, 112139 joined
+2010: 12272871 raw rows, 131899 joined
+2011: 10153989 raw rows, 87061 joined
+blocks: joined 867085 of 867533; >= 41 valid 565284; complete 270272
+    region        N         meanSST     sdMB          N9         sig9      N9full    sig9full    medSig9
+    ______    __________    _______    _______    __________    _______    ______    ________    _______
+
+     "R1"          94642    14.663     0.29949         69009    0.15807    37207     0.15216     0.11331
+     "R2"     3.0584e+05    26.417     0.36936    1.7969e+05    0.15948    73176     0.14668     0.13373
+     "R3"      1.942e+05    19.224     0.36678    1.3856e+05    0.16222    73086     0.15405     0.12498
+     "R4"     1.7223e+05    26.463     0.34457    1.0519e+05    0.13343    46599     0.12471     0.12046
+     "R5"          33558    14.153     0.29426         24766    0.14091    13874     0.13407     0.10412
+     "R6"          67067    16.522     0.29976         48074    0.14427    26330     0.13797     0.11011
+
+wrote ISSUE_ANALYSES/orbit_position_dependence/region_nadir_1km_modis.pdf

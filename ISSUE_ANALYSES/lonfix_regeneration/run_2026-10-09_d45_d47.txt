@@ -1,0 +1,317 @@
+[^HWarning: Directory access failure: /Users/petercornillon/Documents/MATLAB]^H 
+
+######## GENERATION v2
+build_preclip_matchups: loaded cache (2959813 rows) from /Users/petercornillon/Dropbox/Data/MODIS_L2/matchups_v2/matchups_preclip.parquet
+
+outlier_attribution: N = 2959813, robust-z threshold 3
+  marginal anomaly rates:  |zAM|>t 2.421%   |zAB|>t 2.997%   |zMB|>t 2.485%
+  the A-M iterative-3sigma clip removes 2.27% of the table
+
+  of the 73538 matchups with MODIS anomalous vs. buoy (|zMB|>t):
+    12.7% also have AMSR-E anomalous vs. buoy   (2.997% if independent; enrichment x4)
+    of those co-anomalous, 93.6% are SAME-signed (buoy is the odd one out)
+    and 88.2% of the co-anomalous have |zAM|<=t, i.e. the two satellites agree
+  of the 88714 with AMSR-E anomalous vs. buoy, 10.5% also have MODIS anomalous
+
+  attribution (a source is "odd" when the two differences containing it
+  are both large and the third is not):
+    category      count     % of N   % clipped by A-M   med 3x3 std   med dist   med |dt|   med wind
+    clean        2795662   94.4540              0.0         0.116        4.0       1.44        7.2
+    A odd          41373    1.3978             96.1         0.128        4.1       1.47        8.0
+    M odd          17945    0.6063             94.5         0.171        4.0       1.46        7.4
+    B odd           8225    0.2779              0.0         0.431        4.0       1.51        7.6
+    all three       1104    0.0373             97.3         0.268        3.9       1.52        7.2
+    single-pair    95504    3.2267              9.8         0.182        4.0       1.47        7.6
+
+  category rate by decile of the 3x3 MODIS std (a local-gradient proxy):
+    decile   3x3 std range      N        A odd     M odd     B odd
+        1   0.000 - 0.052    295981     1.291%    0.391%    0.033%
+        2   0.052 - 0.068    295981     1.217%    0.462%    0.044%
+        3   0.068 - 0.084    295980     1.205%    0.434%    0.036%
+        4   0.084 - 0.100    295983     1.345%    0.404%    0.067%
+        5   0.100 - 0.117    295978     1.301%    0.454%    0.051%
+        6   0.117 - 0.139    295983     1.308%    0.404%    0.093%
+        7   0.139 - 0.166    295982     1.365%    0.430%    0.111%
+        8   0.166 - 0.207    295980     1.470%    0.544%    0.164%
+        9   0.207 - 0.284    295982     1.592%    0.788%    0.291%
+       10   0.284 -   Inf    295983     1.883%    1.751%    1.888%
+
+  wrote 9329 co-anomalous matchups (|zAB|>t & |zMB|>t) to /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/coanomalous_matchups.csv
+
+  hottest 2-deg cells for "M odd" (>= 200 matchups in cell):
+      21.0 N     63.0 E   rate 28.076%   (89 of 317)
+      19.0 N    -17.0 E   rate 17.883%   (49 of 274)
+      23.0 N     65.0 E   rate 16.981%   (36 of 212)
+      13.0 N     47.0 E   rate 14.583%   (35 of 240)
+      13.0 N    -23.0 E   rate 14.027%   (62 of 442)
+      19.0 N    -29.0 E   rate 13.208%   (70 of 530)
+      17.0 N    -23.0 E   rate 12.890%   (62 of 481)
+      19.0 N    -21.0 E   rate 12.720%   (94 of 739)
+      17.0 N    -33.0 E   rate 12.609%   (29 of 230)
+      15.0 N    -21.0 E   rate 12.420%   (39 of 314)
+
+  hottest 2-deg cells for "B odd" (>= 200 matchups in cell):
+      43.0 N    -49.0 E   rate 17.416%   (62 of 356)
+      41.0 N    -69.0 E   rate 15.315%   (34 of 222)
+      45.0 N    -57.0 E   rate 15.139%   (38 of 251)
+     -39.0 N    -55.0 E   rate 14.254%   (64 of 449)
+      43.0 N    -47.0 E   rate 12.735%   (61 of 479)
+      45.0 N    -45.0 E   rate 11.350%   (37 of 326)
+      41.0 N    -65.0 E   rate 10.780%   (47 of 436)
+      45.0 N    -47.0 E   rate 10.298%   (38 of 369)
+      41.0 N    -63.0 E   rate 10.263%   (39 of 380)
+      39.0 N    -67.0 E   rate 10.105%   (29 of 287)
+
+  hottest 2-deg cells for "all three" (>= 200 matchups in cell):
+      33.0 N     35.0 E   rate  4.491%   (15 of 334)
+     -23.0 N    113.0 E   rate  4.281%   (14 of 327)
+      29.0 N    -89.0 E   rate  3.914%   (20 of 511)
+      33.0 N     15.0 E   rate  3.385%   (13 of 384)
+      27.0 N     35.0 E   rate  3.288%   (12 of 365)
+      35.0 N     33.0 E   rate  3.236%   (10 of 309)
+      35.0 N     35.0 E   rate  3.195%   (17 of 532)
+      37.0 N    173.0 E   rate  2.996%   (8 of 267)
+      13.0 N     47.0 E   rate  2.917%   (7 of 240)
+      27.0 N   -111.0 E   rate  2.791%   (12 of 430)
+
+saved to /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/outlier_attribution.mat
+build_preclip_matchups: loaded cache (2959813 rows) from /Users/petercornillon/Dropbox/Data/MODIS_L2/matchups_v2/matchups_preclip.parquet
+
+buoy_clip_gaussianity: N = 2959813 pre-clip triples
+
+clip on none   N = 2959813  (0.00% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM    0.0275   0.5649     0.4521   0.8003    1.08     17.26
+  AB    0.0127   0.5262     0.4003   0.7607    1.22     19.38
+  MB   -0.0148   0.3908     0.3177   0.8130   -0.38     14.88
+  sigma  SD  0.471 0.312 0.235    MAD 0.363 0.269 0.169    MAD/SD 0.771 0.863 0.717
+
+clip on A-M    N = 2892670  (2.27% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM    0.0008   0.4611     0.4396   0.9534    0.12      0.13
+  AB   -0.0054   0.4457     0.3855   0.8649    0.23      1.45
+  MB   -0.0062   0.3633     0.3143   0.8653   -0.08      2.01
+  sigma  SD  0.374 0.270 0.243    MAD 0.349 0.268 0.165    MAD/SD 0.933 0.991 0.678
+
+clip on M-B    N = 2895737  (2.16% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM    0.0144   0.5369     0.4433   0.8257    1.09     17.53
+  AB    0.0099   0.5174     0.4003   0.7736    1.23     20.43
+  MB   -0.0044   0.3309     0.3093   0.9349   -0.02      0.18
+  sigma  SD  0.473 0.255 0.211    MAD 0.361 0.257 0.172    MAD/SD 0.765 1.008 0.817
+
+clip on A-B    N = 2879625  (2.71% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM    0.0079   0.4837     0.4384   0.9064    0.33      6.13
+  AB   -0.0096   0.4151     0.3855   0.9287    0.11      0.21
+  MB   -0.0175   0.3829     0.3147   0.8217   -0.44     15.74
+  sigma  SD  0.360 0.323 0.206    MAD 0.348 0.267 0.166    MAD/SD 0.965 0.827 0.808
+
+clip on all    N = 2812420  (4.98% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM   -0.0066   0.4408     0.4281   0.9711    0.08      0.06
+  AB   -0.0117   0.4086     0.3855   0.9433    0.11      0.20
+  MB   -0.0051   0.3266     0.3058   0.9363   -0.02      0.19
+  sigma  SD  0.357 0.259 0.199    MAD 0.345 0.253 0.171    MAD/SD 0.967 0.978 0.861
+
+Gaussianity of the retained core, buoy-containing pairs
+  clip on its own pair, then compare the core with a Gaussian of the same SD:
+  benchmark: a Gaussian of the same N through the SAME iterative clip
+             keeps 0.9968, MAD/SD 1.0120, skew -0.00, ex.kurt -0.186
+  pair   frac kept    SD      1.4826MAD   MAD/SD   (bench 1.0120)   skew   ex.kurt   q99span/N   q99.9span/N
+  M-B     0.9784   0.3309     0.3093   0.9349                   -0.02      0.18       1.041         0.900
+  A-B     0.9729   0.4151     0.3855   0.9287                    0.11      0.21       1.048         0.901
+  A-M     0.9773   0.4611     0.4396   0.9534                    0.12      0.13       1.034         0.898
+
+saved to /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/buoy_clip_gaussianity.mat
+build_preclip_matchups: loaded cache (2959813 rows) from /Users/petercornillon/Dropbox/Data/MODIS_L2/matchups_v2/matchups_preclip.parquet
+sigma_ratio_bootstrap: 2959813 finite triples, 46350 distinct orbits
+
+point estimates
+  unclipped sigma  A 0.4708  M 0.3122  B 0.2351
+  clipped   sigma  A 0.3737  M 0.2701  B 0.2429
+  ratio unc/clip   A 1.2598  M 1.1558  B 0.9679
+
+iid bootstrap (200 replicates)...
+  first replicate 0.2 s
+  iid
+    AMSR-E  ratio 1.2598  boot mean 1.2596  sd 0.00213  95% CI [1.2556 1.2637]  z vs 1 =   +121.8
+    MODIS   ratio 1.1558  boot mean 1.1558  sd 0.00197  95% CI [1.1518 1.1597]  z vs 1 =    +79.0
+    buoy    ratio 0.9679  boot mean 0.9679  sd 0.00075  95% CI [0.9666 0.9693]  z vs 1 =    -42.9
+
+orbit-cluster bootstrap (200 replicates)...
+  orbit-cluster
+    AMSR-E  ratio 1.2598  boot mean 1.2596  sd 0.00500  95% CI [1.2502 1.2692]  z vs 1 =    +52.0
+    MODIS   ratio 1.1558  boot mean 1.1555  sd 0.00566  95% CI [1.1452 1.1667]  z vs 1 =    +27.5
+    buoy    ratio 0.9679  boot mean 0.9680  sd 0.00193  95% CI [0.9644 0.9716]  z vs 1 =    -16.6
+
+Gaussian null (200 replicates, sigma = [0.374 0.270 0.243])...
+  Gaussian null
+    AMSR-E  ratio 1.2598  boot mean 1.0154  sd 0.00019  95% CI [1.0150 1.0158]  z vs 1 =  +1381.8
+    MODIS   ratio 1.1558  boot mean 1.0154  sd 0.00019  95% CI [1.0150 1.0157]  z vs 1 =   +810.7
+    buoy    ratio 0.9679  boot mean 0.9880  sd 0.00014  95% CI [0.9878 0.9883]  z vs 1 =   -232.3
+
+  measured ratio against the Gaussian-null expectation
+    AMSR-E  measured 1.2598   null 1.0154   excess +0.2444   = +48.9 cluster-bootstrap sd
+    MODIS   measured 1.1558   null 1.0154   excess +0.1404   = +24.8 cluster-bootstrap sd
+    buoy    measured 0.9679   null 0.9880   excess -0.0202   = -10.4 cluster-bootstrap sd
+
+saved to /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/sigma_ratio_bootstrap.mat
+
+######## GENERATION lonfix
+build_preclip_matchups: loaded cache (3012727 rows) from /Users/petercornillon/Data/three-way/lonfix_derived/matchups_preclip_lonfix.parquet
+
+outlier_attribution: N = 3012727, robust-z threshold 3
+  marginal anomaly rates:  |zAM|>t 2.286%   |zAB|>t 2.790%   |zMB|>t 2.449%
+  the A-M iterative-3sigma clip removes 2.12% of the table
+
+  of the 73794 matchups with MODIS anomalous vs. buoy (|zMB|>t):
+    12.4% also have AMSR-E anomalous vs. buoy   (2.790% if independent; enrichment x4)
+    of those co-anomalous, 94.8% are SAME-signed (buoy is the odd one out)
+    and 90.1% of the co-anomalous have |zAM|<=t, i.e. the two satellites agree
+  of the 84062 with AMSR-E anomalous vs. buoy, 10.9% also have MODIS anomalous
+
+  attribution (a source is "odd" when the two differences containing it
+  are both large and the third is not):
+    category      count     % of N   % clipped by A-M   med 3x3 std   med dist   med |dt|   med wind
+    clean        2852104   94.6685              0.0         0.115        4.0       1.45        7.2
+    A odd          37672    1.2504             95.0         0.124        4.1       1.48        8.0
+    M odd          18380    0.6101             94.3         0.173        4.0       1.46        7.2
+    B odd           8238    0.2734              0.0         0.424        4.1       1.51        7.6
+    all three        902    0.0299             94.2         0.279        3.9       1.49        7.6
+    single-pair    95431    3.1676             10.3         0.181        4.0       1.48        7.6
+
+  category rate by decile of the 3x3 MODIS std (a local-gradient proxy):
+    decile   3x3 std range      N        A odd     M odd     B odd
+        1   0.000 - 0.051    301265     1.225%    0.382%    0.037%
+        2   0.051 - 0.068    301279     1.137%    0.471%    0.043%
+        3   0.068 - 0.083    301272     1.170%    0.426%    0.040%
+        4   0.083 - 0.099    301271     1.190%    0.399%    0.064%
+        5   0.099 - 0.117    301273     1.169%    0.442%    0.050%
+        6   0.117 - 0.138    301275     1.200%    0.406%    0.090%
+        7   0.138 - 0.166    301269     1.185%    0.433%    0.104%
+        8   0.166 - 0.207    301275     1.262%    0.542%    0.178%
+        9   0.207 - 0.283    301267     1.376%    0.821%    0.301%
+       10   0.283 -   Inf    301281     1.590%    1.779%    1.827%
+
+  wrote 9140 co-anomalous matchups (|zAB|>t & |zMB|>t) to /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/coanomalous_matchups.csv
+
+  hottest 2-deg cells for "M odd" (>= 200 matchups in cell):
+      21.0 N     63.0 E   rate 28.076%   (89 of 317)
+      19.0 N    -17.0 E   rate 20.000%   (47 of 235)
+      23.0 N     65.0 E   rate 16.981%   (36 of 212)
+      13.0 N    -23.0 E   rate 14.027%   (62 of 442)
+      75.0 N     37.0 E   rate 13.907%   (42 of 302)
+      19.0 N    -21.0 E   rate 13.425%   (98 of 730)
+      73.0 N     -5.0 E   rate 12.937%   (37 of 286)
+      17.0 N    -23.0 E   rate 12.917%   (62 of 480)
+      19.0 N    -29.0 E   rate 12.642%   (67 of 530)
+      17.0 N    -33.0 E   rate 12.609%   (29 of 230)
+
+  hottest 2-deg cells for "B odd" (>= 200 matchups in cell):
+      43.0 N    -49.0 E   rate 17.593%   (57 of 324)
+      41.0 N    -69.0 E   rate 16.279%   (35 of 215)
+      75.0 N     35.0 E   rate 15.789%   (63 of 399)
+     -39.0 N    -55.0 E   rate 14.031%   (63 of 449)
+      45.0 N    -57.0 E   rate 13.944%   (35 of 251)
+      41.0 N    -63.0 E   rate 11.517%   (41 of 356)
+     -37.0 N    -55.0 E   rate 11.197%   (29 of 259)
+     -41.0 N     29.0 E   rate 11.000%   (22 of 200)
+      43.0 N    -47.0 E   rate 10.965%   (50 of 456)
+      41.0 N    -65.0 E   rate 10.550%   (46 of 436)
+
+  hottest 2-deg cells for "all three" (>= 200 matchups in cell):
+      29.0 N    -89.0 E   rate  4.071%   (23 of 565)
+      61.0 N    -41.0 E   rate  4.000%   (20 of 500)
+      33.0 N     35.0 E   rate  4.000%   (12 of 300)
+      27.0 N     35.0 E   rate  3.846%   (11 of 286)
+      37.0 N    173.0 E   rate  2.996%   (8 of 267)
+      45.0 N    -47.0 E   rate  2.833%   (10 of 353)
+     -23.0 N    113.0 E   rate  2.759%   (8 of 290)
+      41.0 N    -65.0 E   rate  2.752%   (12 of 436)
+     -27.0 N   -177.0 E   rate  2.315%   (5 of 216)
+      45.0 N    -45.0 E   rate  2.007%   (6 of 299)
+
+saved to /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/outlier_attribution.mat
+build_preclip_matchups: loaded cache (3012727 rows) from /Users/petercornillon/Data/three-way/lonfix_derived/matchups_preclip_lonfix.parquet
+
+buoy_clip_gaussianity: N = 3012727 pre-clip triples
+
+clip on none   N = 3012727  (0.00% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM    0.0195   0.5425     0.4482   0.8262    0.75     12.40
+  AB    0.0100   0.5020     0.4003   0.7974    0.92      8.95
+  MB   -0.0095   0.3909     0.3182   0.8139   -0.13     26.45
+  sigma  SD  0.444 0.312 0.235    MAD 0.360 0.266 0.174    MAD/SD 0.813 0.853 0.740
+
+clip on A-M    N = 2948911  (2.12% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM   -0.0031   0.4579     0.4366   0.9534    0.12      0.12
+  AB   -0.0042   0.4427     0.3855   0.8707    0.23      1.41
+  MB   -0.0011   0.3629     0.3149   0.8678   -0.07      1.96
+  sigma  SD  0.370 0.270 0.243    MAD 0.346 0.266 0.169    MAD/SD 0.936 0.985 0.696
+
+clip on M-B    N = 2948286  (2.14% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM    0.0067   0.5133     0.4396   0.8564    0.79      7.42
+  AB    0.0073   0.4933     0.3929   0.7964    0.92      9.19
+  MB    0.0006   0.3311     0.3098   0.9357   -0.02      0.18
+  sigma  SD  0.446 0.255 0.211    MAD 0.355 0.260 0.169    MAD/SD 0.796 1.020 0.799
+
+clip on A-B    N = 2936716  (2.52% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM    0.0041   0.4817     0.4356   0.9043    0.21     11.00
+  AB   -0.0080   0.4131     0.3855   0.9330    0.12      0.22
+  MB   -0.0121   0.3836     0.3154   0.8222   -0.17     28.59
+  sigma  SD  0.357 0.323 0.207    MAD 0.346 0.265 0.171    MAD/SD 0.967 0.821 0.825
+
+clip on all    N = 2868534  (4.79% removed)
+  pair    mean       SD    1.4826MAD   MAD/SD    skew   ex.kurt
+  AM   -0.0101   0.4383     0.4255   0.9710    0.08      0.06
+  AB   -0.0101   0.4067     0.3781   0.9297    0.12      0.21
+  MB   -0.0000   0.3270     0.3064   0.9369   -0.02      0.18
+  sigma  SD  0.354 0.258 0.200    MAD 0.339 0.257 0.167    MAD/SD 0.958 0.994 0.833
+
+Gaussianity of the retained core, buoy-containing pairs
+  clip on its own pair, then compare the core with a Gaussian of the same SD:
+  benchmark: a Gaussian of the same N through the SAME iterative clip
+             keeps 0.9968, MAD/SD 1.0120, skew -0.00, ex.kurt -0.185
+  pair   frac kept    SD      1.4826MAD   MAD/SD   (bench 1.0120)   skew   ex.kurt   q99span/N   q99.9span/N
+  M-B     0.9786   0.3311     0.3098   0.9357                   -0.02      0.18       1.040         0.900
+  A-B     0.9748   0.4131     0.3855   0.9330                    0.12      0.22       1.045         0.901
+  A-M     0.9788   0.4579     0.4366   0.9534                    0.12      0.12       1.033         0.898
+
+saved to /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/buoy_clip_gaussianity.mat
+build_preclip_matchups: loaded cache (3012727 rows) from /Users/petercornillon/Data/three-way/lonfix_derived/matchups_preclip_lonfix.parquet
+sigma_ratio_bootstrap: 3012727 finite triples, 45835 distinct orbits
+
+point estimates
+  unclipped sigma  A 0.4435  M 0.3123  B 0.2351
+  clipped   sigma  A 0.3702  M 0.2696  B 0.2429
+  ratio unc/clip   A 1.1982  M 1.1584  B 0.9681
+
+iid bootstrap (200 replicates)...
+  first replicate 0.2 s
+  iid
+    AMSR-E  ratio 1.1982  boot mean 1.1978  sd 0.00127  95% CI [1.1952 1.2002]  z vs 1 =   +156.1
+    MODIS   ratio 1.1584  boot mean 1.1582  sd 0.00258  95% CI [1.1536 1.1635]  z vs 1 =    +61.3
+    buoy    ratio 0.9681  boot mean 0.9681  sd 0.00063  95% CI [0.9668 0.9693]  z vs 1 =    -50.4
+
+orbit-cluster bootstrap (200 replicates)...
+  orbit-cluster
+    AMSR-E  ratio 1.1982  boot mean 1.1975  sd 0.00375  95% CI [1.1910 1.2051]  z vs 1 =    +52.8
+    MODIS   ratio 1.1584  boot mean 1.1585  sd 0.00679  95% CI [1.1469 1.1719]  z vs 1 =    +23.3
+    buoy    ratio 0.9681  boot mean 0.9683  sd 0.00146  95% CI [0.9652 0.9711]  z vs 1 =    -21.8
+
+Gaussian null (200 replicates, sigma = [0.370 0.270 0.243])...
+  Gaussian null
+    AMSR-E  ratio 1.1982  boot mean 1.0154  sd 0.00018  95% CI [1.0151 1.0157]  z vs 1 =  +1128.8
+    MODIS   ratio 1.1584  boot mean 1.0154  sd 0.00021  95% CI [1.0150 1.0158]  z vs 1 =   +747.1
+    buoy    ratio 0.9681  boot mean 0.9881  sd 0.00014  95% CI [0.9878 0.9884]  z vs 1 =   -224.4
+
+  measured ratio against the Gaussian-null expectation
+    AMSR-E  measured 1.1982   null 1.0154   excess +0.1828   = +48.7 cluster-bootstrap sd
+    MODIS   measured 1.1584   null 1.0154   excess +0.1431   = +21.1 cluster-bootstrap sd
+    buoy    measured 0.9681   null 0.9881   excess -0.0200   = -13.7 cluster-bootstrap sd
+
+saved to /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/sigma_ratio_bootstrap.mat

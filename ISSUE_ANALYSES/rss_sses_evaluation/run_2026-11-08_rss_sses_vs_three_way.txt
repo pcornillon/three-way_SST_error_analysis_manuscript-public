@@ -1,0 +1,53 @@
+
+--- 2002 ---
+  natural SST finite 416183, natural SSES finite 416183, mismatched 0
+  post-cascade natural 11119, nearest 11110
+
+--- 2003 ---
+  natural SST finite 1075947, natural SSES finite 1075947, mismatched 0
+  post-cascade natural 34883, nearest 34853
+
+--- 2004 ---
+  natural SST finite 1268747, natural SSES finite 1268747, mismatched 0
+  post-cascade natural 43012, nearest 42975
+
+--- 2005 ---
+  natural SST finite 1799674, natural SSES finite 1799674, mismatched 0
+  post-cascade natural 53590, nearest 53543
+
+--- 2006 ---
+  natural SST finite 2344876, natural SSES finite 2344876, mismatched 0
+  post-cascade natural 64273, nearest 64212
+
+--- 2007 ---
+  natural SST finite 2409002, natural SSES finite 2409002, mismatched 0
+  post-cascade natural 58903, nearest 58823
+
+--- 2008 ---
+  natural SST finite 2802962, natural SSES finite 2802962, mismatched 0
+  post-cascade natural 63239, nearest 62957
+
+--- 2009 ---
+  natural SST finite 2777846, natural SSES finite 2777846, mismatched 0
+  post-cascade natural 63587, nearest 63302
+
+--- 2010 ---
+  natural SST finite 3190342, natural SSES finite 3190342, mismatched 0
+  post-cascade natural 67498, nearest 67254
+
+--- 2011 ---
+  natural SST finite 2125366, natural SSES finite 2125366, mismatched 0
+  post-cascade natural 42615, nearest 42497
+
+natural: sigA 0.3171 sigM 0.2699 sigB 0.2327 N 495187 | rms SSES sd 0.6398 mean 0.6124 median 0.5800 | mean bias +0.1509 sd 0.2539
+   sigA of A-bias 0.3938, of A+bias 0.4183
+   cells N>=200: 746 (746 with finite sigA), matchups in them 441021; median sigA 0.2917, median rms sd 0.6346; r 0.505, Spearman 0.490
+
+nearest: sigA 0.3202 sigM 0.2704 sigB 0.2322 N 494099 | rms SSES sd 0.6396 mean 0.6121 median 0.5800 | mean bias +0.1506 sd 0.2539
+   sigA of A-bias 0.3961, of A+bias 0.4208
+   cells N>=200: 743 (743 with finite sigA), matchups in them 440055; median sigA 0.2947, median rms sd 0.6345; r 0.499, Spearman 0.487
+
+Saved /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/pcmask1c/rss_sses_vs_three_way.mat
+natural: sigA 0.3171, limits [0.2415, 0.3933]; SSES sd median 0.580, rms 0.640, min 0.17, max 1.36; fraction <= upper 0.0905, <= sigA 0.0209
+nearest: sigA 0.3202, limits [0.2446, 0.3955]; SSES sd median 0.580, rms 0.640, min 0.17, max 1.36; fraction <= upper 0.0908, <= sigA 0.0260
+Figures written to ISSUE_ANALYSES/rss_sses_evaluation/figures

@@ -1,0 +1,11 @@
+2002: 1606530 rows, none outside the record, untouched
+2003: 4037739 rows, none outside the record, untouched
+2004: 4707858 rows, none outside the record, untouched
+2005: 6712793 rows, none outside the record, untouched
+2006: 8200749 rows, none outside the record, untouched
+2007: 8659236 rows, none outside the record, untouched
+2008: 10469430 rows, none outside the record, untouched
+2009: 11159314 rows, none outside the record, untouched
+2010: 12272871 rows, none outside the record, untouched
+2011: 10153989 rows; outside the record 808552 (months 2011-11 2011-12); of these, finite AMSR-E 0, finite convolved MODIS 0, with buoy ID 0
+    kept 9345437 rows, verified (53 columns identical) and replaced; original in /Users/petercornillon/Data/three-way/PCC-matchups_natural_pcmask/pre_trim (2.4 min)

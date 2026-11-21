@@ -1,0 +1,6 @@
+N preclip 2521372; clip keeps 2484326 (9 iters)
+classification on A-M: median -0.0316, scaled MAD 0.4137 -> |A-M - median| > 1.2412
+clip on A-M: final mean -0.0305, std 0.4182 -> kept if |A-M - mean| <= 1.2546 (range -1.2851..1.2241)
+classification band in A-M: outside -1.2728..1.2097
+AMSR-E odd: 9467, removed 96.0%, kept 374; kept |zAM| range 3.00..3.03, max |zAM| of kept 3.03
+MODIS odd: 19269, removed 97.4%, kept 507; kept |zAM| range 3.00..3.03, max |zAM| of kept 3.03

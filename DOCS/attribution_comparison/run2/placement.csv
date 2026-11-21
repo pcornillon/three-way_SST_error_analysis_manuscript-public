@@ -1,0 +1,86 @@
+id,section,heading,after,note
+K01,1,Introduction,without remapping to an Earth-fixed grid.,
+K02,1,Introduction,between a point measurement and an area average.,"End of the ""Fourth, a single global σ conceals…"" sentence."
+K03,2,Terminology,Three terms are used in a strict sense.,
+K04,3.1,AMSR-E,using the ten channels from 6.9 to 36.5 GHz for SST.,"Not at the anchor (""These are the RSS v7 retrievals…""): this is the channel sentence the assistant corrected."
+K05,3.1,AMSR-E,which removes 29.7% of the L2eqa AMSR-E SST values.,Also where the separate K05 footnote Peter asked for goes.
+K06,3.2,MODIS,corresponds to an R2019 quality level of 0 or 1.,"The flag sentences the assistant argued to keep, not the opening ""We use the URI MR2019…""."
+K07,3.2,MODIS,no observations from different overpasses are combined.,
+K08,3.2,MODIS,sampled at 10 km intervals along and across the AMSR-E scan.,"End of ""The first is a convolution of the L2eqa MODIS field…""."
+K09,3.2,MODIS,"depends essentially only on distance from nadir, not on latitude.",The sentence the assistant drafted and then measured; one sentence after the anchor.
+K10,3.2,MODIS,substantially complicates the machine-learning analysis.,"End of the rhombic-cell sentence, which closes the grid-choice argument."
+K11,3.2,MODIS,"by at most 0.4% and 0.3%, respectively, in any year.","The effect sentence (common-row comparison), two sentences after the anchor ""The choice of interpolation is a trade-off.""."
+K12,3.2,MODIS,refer to it unless stated otherwise.,"End of the ""Convolved MODIS is the MODIS variable in every three-way solution…"" sentence."
+K13,3.3,In-situ buoys,For MODIS minus in-situ SST it is,"Marker at the end of that sentence. It gives the platform numbers the assistant recomputed. The run-1 marker p1 sits two sentences later, after ""estuaries and river mouths.""; it would move here."
+K14,4,Background,uncorrelated over the averaging area.,
+K15,4,Background,by misclassification error near cloud (Section 6.4).,"The interpretation sentence, two after the 0.38/0.35 °C numbers."
+K16,4,Background,the value at which the buoy variance would vanish.,The conditional bound the assistant attached to Peter's weak-correlation reason.
+K17,5.1,Matchup construction,one row per matchup.,
+K18,5.1,Matchup construction,after the diurnal-warming filter and before outlier rejection (Table 1).,
+K19,5.1,Matchup construction,only its report nearest in time to the overpass.,
+K20,5.1,Matchup construction,for each of the two AMSR-E fields.,"End of the long ""The tables, which are publicly available from Zenodo…"" sentence."
+K21,5.2,Filter cascade,both of which follow the cascade.,
+K22,5.2.2,Nearby-cloud screen,as a contributor to its MODIS uncertainty.,
+K23,5.2.2,Nearby-cloud screen,is not necessarily free of cloud.,
+K24,5.2.3,Cool-skin correction,in the upper millimeter of the water column.,
+K25,5.2.3,Cool-skin correction,change by less than,"Marker at the end of that sentence. It gives the without-correction numbers, one sentence after the anchor."
+K26,5.2.4,Diurnal-warming exclusion,in which diurnal warming is likely to be large.,
+K27,5.2.4,Diurnal-warming exclusion,before the diurnal-warming exclusion is applied.,Run-1 marker i6 is already here.
+K28,5.3,Three-way error analysis,"for AMSR-E, MODIS and the buoy.",Run-1 marker p2 is already here.
+K29,5.3,Three-way error analysis,rather than of any instrument.,
+K30,5.3,Three-way error analysis,and it is not tested here.,"After the c_AB = c_MB = 0 sentence and its caveat, not the topic sentence ""Two assumptions are made throughout.""."
+K31,5.3,Three-way error analysis,shows what each estimated value measures:,"Before the bias equation (eq:tc_bias); the identity is the equation itself, and a marker inside it would be unreadable."
+K32,5.3,Three-way error analysis,when the cross-correlation is positive.,
+K33,5.3,Three-way error analysis,also bounds the satellite errors from above.,
+K34,5.3,Three-way error analysis,The data also bound the satellite errors from below,Marker at the end of that sentence.
+K35,5.5,Correlated-error sensitivity and sampling uncertainty,is given in its caption.,"Where the orbit bootstrap is described (""…so we redraw whole orbits with replacement…""), not the forward reference in 5.3 that the anchor names."
+K36,5.4,Iterative outlier rejection,exhibits substantial non-Gaussian behaviour.,
+K37,5.4,Iterative outlier rejection,until the sample is stable,After the reference that closes the sentence.
+K38,5.4,Iterative outlier rejection,which contains no buoy term.,"The buoy-insensitivity sentence, two after the anchor."
+K39,5.4,Iterative outlier rejection,that the three-way solution attributes to the buoy (Section 5.5).,
+K40,5.4,Iterative outlier rejection,neither removed nor allowed to dominate.,"End of the MAD paragraph. The assistant's part (showing the old buoy-MAD reading was invalid) removed text, so no sentence carries it."
+K41,5.5,Correlated-error sensitivity and sampling uncertainty,in the microwave than in the infrared.,
+K42,5.5,Correlated-error sensitivity and sampling uncertainty,and not on their absolute scale.,Run-1 marker p3 is already here.
+K43,5.5,Correlated-error sensitivity and sampling uncertainty,"the shifts reverse, to",Marker at the end of that sentence.
+K44,5.5,Correlated-error sensitivity and sampling uncertainty,it is smaller than the shift for,"Marker at the end of that sentence. It sets sampling against the correlated-error shifts, one sentence after the anchor."
+K45,5.5,Correlated-error sensitivity and sampling uncertainty,shown with their bootstrap standard deviations.,
+K46,5.6,Geo-temporal stratification,from 70°S to 80°N.,
+K47,5.6,Geo-temporal stratification,would count July to October ten times.,Run-1 marker p6 is already here.
+K48,5.6,Geo-temporal stratification,those with fewer than 200 matchups are not shown.,"The 200 floor, end of the Sample-size paragraph, not the Tsamalis sentence the anchor names."
+K49,6.1,Global three-way errors,and a scaled MAD estimator.,
+K50,6.1,Global three-way errors,both differences are discussed in Section 7.1.,
+K51,6.2,Bounds on the headline values,against the estimated,Marker at the end of that sentence.
+K52,6.3,Estimated errors as a function of wind speed,"Above 6 m s−1, where both branches are present","Marker at the end of that sentence. Run-1 marker i7 sits two sentences earlier, after ""(night-time) branches.""; it would move here."
+K53,6.3,Estimated errors as a function of wind speed,made the daytime branch a high-wind subsample.,
+K54,6.4,Cloud near the matchup,MODIS value at the central cell.,"End of ""First, σ̂_MODIS rises from ≈ 0.27 °C to ≈ 0.37 °C…"", not the Kilpatrick sentence the anchor names."
+K55,6.4,Cloud near the matchup,the latter separately within each bin (Figure 6).,Run-1 marker i8 is already here.
+K56,6.4,Cloud near the matchup,though it does not isolate that term (Appendix B).,"End of the ""Third, σ̂_buoy also rises…"" sentence the assistant reworded."
+K57,6.5,Spatial and spatio-temporal structure,only cells with at least 200 matchups are shown.,
+K58,6.5,Spatial and spatio-temporal structure,at high latitudes in both hemispheres (Figure 7a).,
+K59,6.5,Spatial and spatio-temporal structure,as it rises from the tropics to the high latitudes.,"The result sentence, one after the anchor."
+K60,6.5,Spatial and spatio-temporal structure,off West Africa (Figure 7b).,
+K61,6.5,Spatial and spatio-temporal structure,generally falls with wind speed.,
+K62,6.5,Spatial and spatio-temporal structure,"at 15°S–15°N (Appendix A, Figure A1).",
+K63,6.5,Spatial and spatio-temporal structure,is allocated to the buoy (Section 5.3).,
+K64,6.5,Spatial and spatio-temporal structure,"the seasons separate widely, and in opposite senses.",
+K65,7.1,Comparison with Gentemann's L3 analysis,inflates the L3,"Mid-sentence: marker after the ""(Section 6.4)"" that follows, before the semicolon. K66 takes the end of the same sentence."
+K66,7.1,Comparison with Gentemann's L3 analysis,lowers the L3 buoy σ (Appendix B).,
+K67,7.1,Comparison with Gentemann's L3 analysis,would likely lower the L3,Marker at the end of that sentence.
+K68,7.2,Comparison with the AATSR analyses,centred near the equator (mean latitude 0.3°N).,"The sampling finding (""A large part of the difference is likely to be one of sampling…""), not the opening sentence the anchor names."
+K69,7.2,Comparison with the AATSR analyses,evident in the figures of Section 6.5.,Run-1 marker i3 is already here.
+K70,7.3,Representativeness in the buoy error,so the spread is not a pure measure of,Marker at the end of that sentence.
+K71,7.3,Representativeness in the buoy error,depending on its sign.,
+K72,7.3,Representativeness in the buoy error,to 0.16 against 0.44 °C in the most variable.,"The platform-by-decile result, one sentence after ""Buoys also differ among themselves.""."
+K73,7.4,Reading the stratified values,only the change of one estimate relative to the other is free of,Marker at the end of that sentence. Run-1 marker i10 is already here.
+K74,7.4,Reading the stratified values,Three quantities should be kept distinct in reading the stratified values.,Run-1 marker i11 is already here.
+K75,7.5.1,Sensor error correlations,the AMSR-E random uncertainty reported by,After the reference to Tsamalis that closes the sentence.
+K76,7.5.1,Sensor error correlations,only weakly on wind speed at fixed spread (not shown).,
+K77,7.5.1,Sensor error correlations,would grow with wind speed.,"The platform and SST-spread result. Its other half, the fixed-SST sentence (""…colder water in which high winds occur.""), follows K78; one marker covers both."
+K78,7.5.1,Sensor error correlations,understates the true rise.,
+K79,7.5.2,Spatio-temporal variability of the three-way σ,where the reference SST is large.,Run-1 marker p8 is already here.
+K80,7.5.2,Spatio-temporal variability of the three-way σ,a substantial part of the rise but probably not all of it.,"The assistant's verdict, one sentence after the anchor."
+K81,7.5.2,Spatio-temporal variability of the three-way σ,changes much less with season.,"The continental-outflow sentence, one after the anchor ""We suggest that the hemispheric contrast…""."
+K82,7.5.2,Spatio-temporal variability of the three-way σ,which contaminates IR SST retrievals,After the two references that close the sentence.
+K83,A,Three-way σ as a function of across-track position,with day and night pooled.,
+K84,A,Three-way σ as a function of across-track position,with the AMSR-E footprint as the reference area).,
+K85,B,Area-mismatch terms in the three-way solution,lists where each process lands.,"One marker for the appendix's derivation, at the sentence pointing to its summary table."

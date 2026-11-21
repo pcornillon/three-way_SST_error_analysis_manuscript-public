@@ -1,0 +1,36 @@
+
+=== Fig8_map: 2596 cells shown (N >= 200) ===
+sigma       N<500    undef   rel>10%   rel>20%  abs>0.03  abs>0.05
+AMSR-E       1024        2       482        19       694        42   (of 2596 with a sigma)
+MODIS         992       93      1384       482      1010       275   (of 2554 with a sigma)
+buoy         1005       56      1596       395       958       177   (of 2572 with a sigma)
+median half-width AMSR-E: N<500 0.032, N>=500 0.018; median rel AMSR-E: N<500 9.4%, N>=500 5.9%
+median half-width MODIS: N<500 0.037, N>=500 0.020; median rel MODIS: N<500 15.5%, N>=500 7.9%
+median half-width buoy: N<500 0.035, N>=500 0.021; median rel buoy: N<500 15.0%, N>=500 9.4%
+
+=== Fig9_hovmoller: 2012 cells shown (N >= 200) ===
+sigma       N<500    undef   rel>10%   rel>20%  abs>0.03  abs>0.05
+AMSR-E        452        0       180         3       356        26   (of 2012 with a sigma)
+MODIS         429       75       792       330       591       201   (of 1978 with a sigma)
+buoy          446       19      1118       215       588       117   (of 2002 with a sigma)
+median half-width AMSR-E: N<500 0.034, N>=500 0.016; median rel AMSR-E: N<500 9.1%, N>=500 5.3%
+median half-width MODIS: N<500 0.041, N>=500 0.018; median rel MODIS: N<500 17.6%, N>=500 6.7%
+median half-width buoy: N<500 0.040, N>=500 0.020; median rel buoy: N<500 14.3%, N>=500 9.5%
+AMSR-E  rel>10%: median sigma flagged 0.279 vs not 0.311, median N flagged 304 vs not 742 | abs>0.05: median sigma 0.442, median N 229
+MODIS   rel>10%: median sigma flagged 0.201 vs not 0.265, median N flagged 426 vs not 1114 | abs>0.05: median sigma 0.152, median N 324
+buoy    rel>10%: median sigma flagged 0.187 vs not 0.255, median N flagged 455 vs not 1066 | abs>0.05: median sigma 0.192, median N 278
+
+Fig8_map
+AMSR-E  (of 2596): >0.050   42 ( 2%, medN  229) >0.040  171 ( 7%, medN  259) >0.030  694 (27%, medN  311) >0.025 1108 (43%, medN  364) >0.020 1578 (61%, medN  424)
+MODIS   (of 2554): >0.050  275 (11%, medN  324) >0.040  525 (21%, medN  337) >0.030 1010 (40%, medN  369) >0.025 1327 (52%, medN  407) >0.020 1742 (68%, medN  463)
+buoy    (of 2572): >0.050  177 ( 7%, medN  278) >0.040  397 (15%, medN  300) >0.030  958 (37%, medN  354) >0.025 1365 (53%, medN  405) >0.020 1851 (72%, medN  476)
+
+Fig9_hovmoller
+AMSR-E  (of 2012): >0.050   26 ( 1%, medN  237) >0.040  114 ( 6%, medN  255) >0.030  356 (18%, medN  315) >0.025  562 (28%, medN  381) >0.020  881 (44%, medN  495)
+MODIS   (of 1978): >0.050  201 (10%, medN  347) >0.040  345 (17%, medN  358) >0.030  591 (30%, medN  418) >0.025  790 (40%, medN  483) >0.020 1055 (53%, medN  573)
+buoy    (of 2002): >0.050  117 ( 6%, medN  316) >0.040  279 (14%, medN  336) >0.030  588 (29%, medN  416) >0.025  883 (44%, medN  512) >0.020 1229 (61%, medN  638)
+No MATLAB command specified for -batch command line argument.
+Fig 8 flag location (0.05): all shown cells 2596, |lat|>=40 26%, coastal 26%
+AMSR-E  flagged  42: |lat|>=40 74%, coastal 38%, S of 40S 45%, N of 40N 29%
+MODIS   flagged 275: |lat|>=40 74%, coastal 24%, S of 40S 56%, N of 40N 18%
+buoy    flagged 177: |lat|>=40 51%, coastal 37%, S of 40S 33%, N of 40N 18%

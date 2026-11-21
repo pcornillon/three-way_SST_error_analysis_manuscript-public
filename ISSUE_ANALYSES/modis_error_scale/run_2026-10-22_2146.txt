@@ -1,0 +1,5 @@
+Generation pcmask: 2484326 filtered rows, 2484311 with all three MODIS values
+1 km pixels per L2eqa cell: median 55, 10th pct 10, 90th pct 99
+  km1     SD(M-B) 0.3781  robust SD(M-B) 0.3160 | three-way sigA 0.3595  sigM 0.3397  sigB 0.1660
+  l2eqa   SD(M-B) 0.3512  robust SD(M-B) 0.2961 | three-way sigA 0.3510  sigM 0.2996  sigB 0.1832
+  conv    SD(M-B) 0.3551  robust SD(M-B) 0.3112 | three-way sigA 0.3206  sigM 0.2685  sigB 0.2323

@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,gensymb,textcomp,siunitx,xcolor,parskip}
+\usepackage[normalem]{ulem}
+\usepackage{fvextra,newunicodechar}
+\fvset{breaklines=true,fontsize=\small,frame=single,framesep=2mm,rulecolor=\color{gray!60},formatcom=\color{black!85}}
+\newunicodechar{§}{\S}\newunicodechar{°}{\textdegree}\newunicodechar{²}{\textsuperscript{2}}
+\newunicodechar{·}{\textperiodcentered}\newunicodechar{×}{\texttimes}\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ε}{\ensuremath{\epsilon}}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{–}{\textendash}
+\newunicodechar{…}{\ldots}\newunicodechar{→}{\ensuremath{\rightarrow}}\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{≈}{\ensuremath{\approx}}\newunicodechar{≠}{\ensuremath{\neq}}\newunicodechar{—}{\textemdash}
+\newunicodechar{}{\ensuremath{\hat{\sigma}}}
+\usepackage{xr}
+\externaldocument{../../LATEX/main}
+\newcommand{\ac}[1]{\textup{#1}}\newcommand{\acs}[1]{\textup{#1}}\newcommand{\acp}[1]{\textup{#1}s}
+\newcommand{\aic}[1]{}\renewcommand{\caption}[1]{\textit{Caption:} #1}
+\newcommand{\citet}[1]{\textsf{[#1]}}\newcommand{\citep}[1]{\textsf{[#1]}}
+\newcommand{\citealt}[1]{\textsf{[#1]}}\newcommand{\citeauthor}[1]{\textsf{[#1]}}
+\newcommand{\amsre}{\ac{AMSR-E}}\newcommand{\modis}{\ac{MODIS}}\newcommand{\sst}{\ac{SST}}
+\newcommand{\Ltwo}{\ac{L2}}\newcommand{\Lthree}{\ac{L3}}\newcommand{\sixghz}{$6.93\,{\rm GHz}$}
+\newcommand{\del}[1]{{\color{red}\sout{#1}}}
+\newcommand{\add}[1]{{\color{blue}#1}}
+\newcommand{\query}[1]{{\color{orange}#1}}
+\newcommand{\tagD}[1]{\textsuperscript{\,\textcolor{teal}{\textbf{[#1]}}}}
+\begin{document}
+\section*{Round 2, remaining D items: each paragraph as it would read}
+Generated from the section files as they stand (\texttt{ISSUE\_ANALYSES/Python/review\_redline.py}, \texttt{LOG.md} P877).
+\del{Struck red} is removed, \add{blue} is added, \query{orange} is a question, and the \textcolor{teal}{\textbf{[tag]}} after each change names the review item.
+Each item opens with the reviewer's original entry, verbatim from \texttt{DOCS/manuscript\_review\_2026-11-10.md} (in the box), followed by my note in grey on what I checked, and then the paragraph. Citations appear as their bibliography keys; section, figure and equation numbers are the manuscript's.
+Already settled and not shown: D1--D38, with D20 going with the Conclusions (S6). No D items remain open (\texttt{LOG.md} P886).
+
+
+\end{document}

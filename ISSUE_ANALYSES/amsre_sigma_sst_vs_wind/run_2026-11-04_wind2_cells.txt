@@ -1,0 +1,12 @@
+SST 26-28 wind 2-4 N 43566 sigA 0.270 bootSD 0.0014
+SST 26-28 wind 6-8 N 277660 sigA 0.277 bootSD 0.0005
+SST 2-4 wind 2-4 N 2111 sigA 0.438 bootSD 0.0071
+SST 2-4 wind 6-8 N 6033 sigA 0.442 bootSD 0.0047
+SST 26-28 wind 12-14 N 751 sigA 0.322 bootSD 0.0166
+SST 2-4 wind 14-16 N 1373 sigA 0.462 bootSD 0.0100
+check grouped: 0.277 0.438
+SST 26-28 wind 10-12 N 18320 sigA 0.311 bootSD 0.0023
+SST 2-4 wind 4-6 N 2679 sigA 0.416 bootSD 0.0061
+SST 2-4 wind 8-10 N 6754 sigA 0.437 bootSD 0.0043
+SST 2-4 wind 10-12 N 6106 sigA 0.418 bootSD 0.0041
+SST 2-4 wind 12-14 N 2895 sigA 0.450 bootSD 0.0062

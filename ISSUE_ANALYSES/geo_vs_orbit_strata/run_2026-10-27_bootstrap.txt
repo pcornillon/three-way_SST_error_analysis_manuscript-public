@@ -1,0 +1,13 @@
+
+global: 1 strata, N 2484326-2484326
+  bootstrap SD   max  A 0.0003 M 0.0002 B   95% width      max  A 0.0010 M 0.0009 B   largest sigma_B SD in the stratum of N = 2484326
+
+band x branch (seasons pooled): 69 strata, N 1269-187331
+  bootstrap SD   max  A 0.0096 M 0.0108 B 0.0088   median A 0.0012 M 0.0015 B 0.0016
+  95% width      max  A 0.0384 M 0.0432 B 0.0355   median A 0.0048 M 0.0061 B 0.0062
+  largest sigma_B SD in the stratum of N = 1269
+
+band x season (day+night pooled): 90 strata, N 1451-61325
+  bootstrap SD   max  A 0.0077 M 0.0138 B 0.0081   median A 0.0018 M 0.0020 B 0.0024
+  95% width      max  A 0.0305 M 0.0531 B 0.0315   median A 0.0069 M 0.0081 B 0.0095
+  largest sigma_B SD in the stratum of N = 1451

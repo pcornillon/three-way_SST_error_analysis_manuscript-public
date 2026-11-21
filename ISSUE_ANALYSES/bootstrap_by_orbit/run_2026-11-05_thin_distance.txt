@@ -1,0 +1,48 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+706326 matchups in 45642 orbits; per orbit median 14, mean 15.5, max 78
+distance to nearest other matchup of the same orbit (km): p10 10, median 11, p90 998; within 100 km 59.9%, within 200 km 66.0%
+
+--- none (all matchups): 706326 matchups kept (100.0%)
+    sigma A/M/B 0.3197 0.2680 0.2391 | orbit-boot SD 0.0006 0.0006 0.0008 | matchup-boot SD 0.0004 0.0004 0.0005
+    map 5x5                bins N>=200:  911 ( 666635 matchups)  N>=500:  493 | median kept fraction (bins with full N>=200) 1.00
+    Hovmoller 5deg x 3mo   bins N>=200:  757 ( 686228 matchups)  N>=500:  567 | median kept fraction (bins with full N>=200) 1.00
+    band x season          bins N>=200:   90 ( 706208 matchups)  N>=500:   87 | median kept fraction (bins with full N>=200) 1.00
+    SST x wind             bins N>=200:  114 ( 703448 matchups)  N>=500:   93 | median kept fraction (bins with full N>=200) 1.00
+
+--- global, 100 km: 469982 matchups kept (66.5%)
+    sigma A/M/B 0.3182 0.2711 0.2329 | orbit-boot SD 0.0006 0.0006 0.0007 | matchup-boot SD 0.0005 0.0005 0.0007
+    map 5x5                bins N>=200:  724 ( 413370 matchups)  N>=500:  309 | median kept fraction (bins with full N>=200) 0.66
+    Hovmoller 5deg x 3mo   bins N>=200:  673 ( 443673 matchups)  N>=500:  431 | median kept fraction (bins with full N>=200) 0.67
+    band x season          bins N>=200:   90 ( 469912 matchups)  N>=500:   85 | median kept fraction (bins with full N>=200) 0.66
+    SST x wind             bins N>=200:  104 ( 466423 matchups)  N>=500:   82 | median kept fraction (bins with full N>=200) 0.65
+
+--- per bin, 100 km: 480102 matchups kept (68.0%)
+    map 5x5                bins N>=200:  734 ( 424178 matchups)  N>=500:  315 | median kept fraction (bins with full N>=200) 0.67
+
+--- per bin, 100 km: 474436 matchups kept (67.2%)
+    Hovmoller 5deg x 3mo   bins N>=200:  675 ( 448262 matchups)  N>=500:  439 | median kept fraction (bins with full N>=200) 0.67
+
+--- per bin, 100 km: 474145 matchups kept (67.1%)
+    band x season          bins N>=200:   90 ( 474075 matchups)  N>=500:   85 | median kept fraction (bins with full N>=200) 0.66
+
+--- per bin, 100 km: 494250 matchups kept (70.0%)
+    SST x wind             bins N>=200:  106 ( 490991 matchups)  N>=500:   85 | median kept fraction (bins with full N>=200) 0.70
+
+--- global, 200 km: 432233 matchups kept (61.2%)
+    sigma A/M/B 0.3186 0.2720 0.2330 | orbit-boot SD 0.0005 0.0006 0.0007 | matchup-boot SD 0.0005 0.0006 0.0007
+    map 5x5                bins N>=200:  697 ( 373368 matchups)  N>=500:  282 | median kept fraction (bins with full N>=200) 0.62
+    Hovmoller 5deg x 3mo   bins N>=200:  661 ( 405280 matchups)  N>=500:  407 | median kept fraction (bins with full N>=200) 0.62
+    band x season          bins N>=200:   90 ( 432163 matchups)  N>=500:   84 | median kept fraction (bins with full N>=200) 0.61
+    SST x wind             bins N>=200:  103 ( 428688 matchups)  N>=500:   81 | median kept fraction (bins with full N>=200) 0.60
+
+--- per bin, 200 km: 454033 matchups kept (64.3%)
+    map 5x5                bins N>=200:  714 ( 395938 matchups)  N>=500:  297 | median kept fraction (bins with full N>=200) 0.64
+
+--- per bin, 200 km: 442038 matchups kept (62.6%)
+    Hovmoller 5deg x 3mo   bins N>=200:  663 ( 414929 matchups)  N>=500:  421 | median kept fraction (bins with full N>=200) 0.64
+
+--- per bin, 200 km: 441451 matchups kept (62.5%)
+    band x season          bins N>=200:   90 ( 441381 matchups)  N>=500:   84 | median kept fraction (bins with full N>=200) 0.62
+
+--- per bin, 200 km: 472607 matchups kept (66.9%)
+    SST x wind             bins N>=200:  106 ( 469400 matchups)  N>=500:   84 | median kept fraction (bins with full N>=200) 0.67

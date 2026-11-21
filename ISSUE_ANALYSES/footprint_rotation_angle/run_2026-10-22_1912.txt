@@ -1,0 +1,8 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+Orbit /Volumes/MODIS_L2_Orbits/AQUA/SST_Orbits/2005/06/AQUA_MODIS_orbit_016365_20050601T004316_L2_SST-URI_24-2.nc4
+band |nadir lat|   n scan cols   profile range (deg)   max |diff from 0-15| (deg)   rms diff
+   0-15              672         -75.12 to   76.06        0.000                     0.000
+  25-35              451         -75.06 to   75.90        0.706                     0.134
+  45-55              458         -75.40 to   76.40        2.190                     0.282
+  60-70              478         -77.18 to   77.93        5.213                     0.614
+Saved /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/rotation_angle_vs_latitude.mat

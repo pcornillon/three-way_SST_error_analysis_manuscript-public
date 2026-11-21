@@ -1,0 +1,3 @@
+I could see the supplied main.pdf in full, including Sections 1–8, Appendices A and B, and references.
+
+No ledger rows were dropped. Rows X77–X91 have NA for section and anchor because I did not find the distinct idea developed in the current manuscript; they remain visible for review rather than being silently discarded. Broad baseline topics were added as separate rows. The proximity-mask proposer remains unknown because its development session was unavailable; none is a provisional class, not a finding that nobody contributed. Dust seasonality is treated as baseline because the baseline manuscript already discusses tropical aerosol contamination.

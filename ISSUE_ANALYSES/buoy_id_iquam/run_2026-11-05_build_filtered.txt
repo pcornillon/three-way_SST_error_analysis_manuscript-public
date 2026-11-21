@@ -1,0 +1,28 @@
+2002: kept 37190 after diurnal filter
+2003: kept 133027 after diurnal filter
+2004: kept 162001 after diurnal filter
+2005: kept 260356 after diurnal filter
+2006: kept 346330 after diurnal filter
+2007: kept 301668 after diurnal filter
+2008: kept 320349 after diurnal filter
+2009: kept 326968 after diurnal filter
+2010: kept 387001 after diurnal filter
+2011: kept 246482 after diurnal filter
+one row per satellite cell: 2521372 -> 716948 rows
+one row per buoy per orbit: 716948 -> 502719 rows
+
+--- Filter cascade, source pcmask1c (N ; manuscript v2 target) ---
+raw         75050376   77980509
+platform    44014350   45472832
+missingSST   7534587
+missingWS    7534587
+3x3valid     3279605
+diurnal      2521372    2959813
+onePerCell    716948
+onePerBuoy    502719
+iter3sig      495187    2892670   (9 iterations)
+
+Writing 495187 rows x 51 columns to:
+  /Users/petercornillon/Data/three-way/pcmask1c_derived/matchups_filtered_pcmask1c.parquet
+Done.
+Elapsed time is 721.491399 seconds.

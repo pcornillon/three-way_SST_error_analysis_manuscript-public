@@ -1,0 +1,70 @@
+id,keep,kind,significance,basis
+K01,no,a w,,named the expected L3U objection and the defence of Peter's L2 framing
+K02,no,w B,,"in the whole-manuscript review, noticed that §1 announced none of what Results and Discussion are mostly about and proposed the fourth issue; Peter reshaped it (test B, borderline_3.md); may be read as organisation; dropped as a flag of minor importance, score 3 (Peter, LOG P1085)"
+K05,yes,d,5,"recognised that the RSS proximity_confidence flag had never been applied, although the text said only good retrievals were used; applying it removed many clearly bad AMSR-E values; did all the reprocessing to acquire the flag, apply it and carry the result through every table and figure; the fix moved headline σ_AMSR-E 0.370 → 0.321 °C and removed the wind-matched daytime excess (D75)"
+K07,no,a b,,checked the code and drafted the swath-fixed sentence
+K08,no,a,,found its own earlier sentence on the footprint wrong and rewrote the passage
+K11,yes,c A+,4,"Peter found the nearest-field error and framed the trade-off; the assistant designed the common-row comparison and found the longitude defect behind the _lonfix rebuild (test A+, borderline_2.md); measured σ_AMSR-E difference 0.0032 °C, 0.87 % (nearest_vs_natural_lonfix README)"
+K13,yes,c A+,4,"while tracing numbers no script produced, found the published 1.0–2.2 °C for ships and coastal moorings irreproducible on four filtering bases and recomputed traceable values (D69); news to Peter (test A+, borderline_4.md)"
+K14,no,a,,corrected premises and found citations
+K15,yes,f,5,explained why 10 km averaging barely lowers the spread (pixel errors correlated); underlies the Abstract's residual-atmospheric-contamination sentence
+K16,no,b w,,"added Peter's reason the correlation is weak, with its condition"
+K18,yes,d,5,found satellite values reused (~3.5 rows per cell) and offered the remedy Peter chose; changed N and σ_buoy 0.232 → 0.239 °C at the time (D85)
+K19,yes,d,5,"found same-drifter repeats and proposed one per buoy per orbit; Peter required iQuam IDs; changed N and σ_buoy (D87, D88)"
+K20,no,c A,,"built the released tables Peter specified (test A, borderline_4.md)"
+K23,no,a,,named the field the screen uses; caught 'clean cut' contradicting the Discussion
+K24,no,b,,verified Peter's depth and Donlon edits
+K26,no,a,,flagged a contradiction in the warm-layer wording
+K27,no,a B,,"while reproducing figures Peter asked for, found the published wind-bias figure was drawn after the cut and so could not show what the cut removes; Peter had missed it (test B, borderline_2.md); changes no value; dropped as a flag of minor importance, score 3 (Peter, LOG P1085)"
+K28,no,w,,applied Peter's notation choices
+K29,no,c A,,"small derivation supporting Peter's buoy-mismatch assignment (test A, borderline_4.md)"
+K30,no,a,,"pointed out the bounds also need c_AB = c_MB = 0, unstated in the text"
+K31,yes,f,3,derived unprompted that c_AM shifts all three estimates by the same amount (eq:tc_bias); the Conclusions-level use is credited at K73
+K33,yes,f,5,derived the upper bounds from non-negative buoy variance (D21); in the Abstract and Conclusions brackets
+K34,yes,f,5,found the sign-free lower limits after they had been withdrawn; Peter supplied the derivation (D90); in the Abstract and Conclusions brackets
+K35,yes,d e,4,found the matchup bootstrap too narrow and proposed redrawing whole orbits; the bootstrap SD rose by a factor 1.1-1.2 (Results); not in the Conclusions
+K36,no,c A,,"regenerated the heavy-tail diagnostics (test A, borderline_4.md)"
+K37,no,b,,found a better-supported reference at Peter's request
+K38,no,a B,,"in a 13-figure update, noticed that σ_MODIS now falls with the clip about as much as σ_AMSR-E, contrary to the text, and rewrote the claim with its reason (test B, borderline_4.md); changes no value; dropped as a flag of minor importance, score 3 (Peter, LOG P1085)"
+K39,yes,f,3,derived that the A−M clip induces a positive sensor-error correlation; changes no value; not in the Conclusions
+K41,no,b A,,"Peter raised the sign question and withdrew the lower bounds (D89); the assistant had earlier assumed c ≥ 0 (test A, borderline_3.md)"
+K42,yes,f B,3,"derived unasked that the simulated biases depend only on the σ ratios; found the baseline r_AM → 1 sentence wrong, since cut (test B, low confidence, borderline_4.md)"
+K43,no,c A,,"ran the two-sided sweep that Peter's questions called for (proposal p 10) (test A, borderline_4.md)"
+K44,no,c B,,"Peter's distinction and figure design; the assistant's unasked finding (the 0.01 °C clause wrong for small strata, the cancellation caveat) is credited at K45 (borderline_5.md)"
+K45,yes,f a,3,found the 0.01 °C clause wrong for small strata and raised the cancellation argument; not in the Conclusions
+K46,no,c A,,"computed the bands Peter chose (test A, borderline_5.md)"
+K47,no,a,,found the 'no partial season' claim false; the trim was Peter's (D66)
+K49,no,c A,,"reprocessed the headline values (test A, borderline_5.md)"
+K50,no,b c A,,"checked the ordering by regime (test A, borderline_5.md)"
+K51,yes,f,5,"derived the buoy-plus-mismatch bracket unprompted (D90); σ_buoy ∈ [0, 0.31] °C is in the Abstract"
+K52,no,c A,,"the MODIS fall is the plain reading of the panel Peter asked for, expecting it flat; the parts beyond that are K53 and K78 (test A, borderline_1.md)"
+K53,yes,f,5,"diagnosed the day-night difference as filter selection, not geophysics; 'by day and by night alike' is in the Conclusions"
+K54,no,c A,,"reproduced the cloud-edge result; the clip choice is credited at K55 (test A, borderline_5.md)"
+K55,yes,e,5,"proposed the within-bin clip, which sets the Abstract's 0.27 → 0.37 °C (D67); provisional: the pooled-clip values on the current data are unmeasured"
+K56,no,f B,,"corrected Peter's proposed mechanism: missed cloud affects MODIS only, so it cannot raise σ_buoy; behind the 'does not isolate that term' qualification in §6.4 (test B, borderline_5.md); dropped as a flag of minor importance, score 3 (Peter, LOG P1085)"
+K57,no,c A,,"coded the figures Peter designed (test A, borderline_5.md)"
+K58,no,c A,,"computed profiles and found supporting literature (test A, borderline_6.md)"
+K59,no,c a A,,"ran the test Peter specified; pointed out it reversed an approved sentence (proposal p 10) (test A, borderline_6.md)"
+K60,no,c A,,"regenerated maps and profiles (test A, borderline_6.md)"
+K61,no,c A,,"Peter predicted the SST dependence and asked for the MODIS panel; trivial processing (test A, borderline_1.md)"
+K62,no,c A,,"the U-shape is the plain feature of the plot Peter asked for, and Peter identified that it survives 10 km averaging (test A, borderline_1.md)"
+K63,no,c A,,"the hotspots answer Peter's own gradient hypothesis and request; Peter wrote the sentence from the map (test A, borderline_2.md)"
+K64,no,c a A,,"computed the profiles; corrected band limits (proposal p 10) (test A, borderline_6.md)"
+K65,no,a,,checked Gentemann and weakened an overstated match
+K66,no,a,,corrected the premise of the area-mismatch allocation; the derivation is credited at K85
+K68,yes,f,5,found sampling explains most of the AATSR gap; the sampling explanation is in the Conclusions
+K69,yes,f,3,"identified that Tsamalis's wind threshold also moves the night sample south; §7.2, not stated in the Conclusions"
+K70,no,c A,,"ran the spread stratification Peter proposed (proposal p 10) (test A, borderline_6.md)"
+K71,no,a A,,"the 0.16 °C floor is the bottom row of the decile table Peter asked for; the claim and its c_AM caveat are Peter's (test A, borderline_3.md)"
+K72,yes,f,3,split the buoys by platform unprompted; moored below drifters in every decile; not in the Conclusions
+K73,yes,f,5,derived that c_AM cancels from the difference of the two sensor estimates; the Conclusions' last caveat rests on it
+K74,yes,f,3,"proposed keeping bootstrap precision, bounds and stratum spread distinct; Peter refined it (D92); §7.4"
+K75,no,b,,found citations for Peter's emissivity explanation
+K78,yes,f,3,proposed a wind-dependent c_AM to explain the MODIS fall and buoy rise; a Discussion hypothesis
+K79,no,a,,corrected the NLSST term form in Peter's mechanism (proposal p 10)
+K80,yes,f,3,estimated how much of the AMSR-E rise the 6.9 GHz sensitivity loss explains; a Discussion hypothesis
+K81,yes,f,3,proposed continental outflow for the northern seasonal contrast; a Discussion hypothesis
+K82,yes,f,3,linked the summer MODIS maximum at 10-25°N to the dust season; a Discussion hypothesis
+K83,no,c A,,"built the across-track profiles Peter chose (test A, borderline_6.md)"
+K84,yes,f,3,found that finer MODIS moves the mismatch from the buoy to AMSR-E; Appendix A
+K85,yes,f,5,derived where each area term lands (Appendix B); the Conclusions' L3 explanation cites it

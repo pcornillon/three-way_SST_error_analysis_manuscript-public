@@ -1,0 +1,6 @@
+cells with N >= 200: 2596 (of 3680 occupied); matchups in them 2393041 of 2484326
+cells with a NaN (negative-variance) sigma: A 0  M 42  B 24
+cells flagged (95% half-width > 0.050 or undefined): A 1502  M 1659  B 1685
+half-width rule vs N < 500: flagged by both 976 / 967 / 978, HW only 526 / 692 / 707, N only 48 / 57 / 46
+cells flagged (N < 500): 1024 of 2596
+wrote ISSUE_ANALYSES/bootstrap_by_orbit/test_N500_3deg/spatial_sigma.pdf

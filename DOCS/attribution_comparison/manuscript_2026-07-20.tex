@@ -1,0 +1,519 @@
+% Manuscript source at commit 4cffce9 (2026-07-20), the day before the session logs begin.
+% Sections concatenated in \input order.
+
+% ===== sections/00_abstract.tex =====
+% 00_abstract.tex
+% Abstract and keywords
+%
+% \abstract{...} and \keyword{...} live in the preamble; this file
+% supplies them.
+
+\abstract{We quantify the random measurement error of Level-2 ({\Ltwo}) \acf{SST} retrievals from the \acf{AMSR-E} and the \acf{MODIS}, both aboard the \emph{Aqua} satellite, using a three-way error analysis against in-situ {\sst} from drifting and tropical moored buoys. In contrast to the only prior global {\amsre}--{\modis}--buoy three-way analysis \citep{gentemann2014three}, which relied on gridded Level-3 ({\Lthree}) composites, the analysis is conducted on the original {\Ltwo} swath grid for the full {\amsre} record (July 2002 to October 2011). \acf{RSS} v7 {\amsre} and modified R2019 {\modis} retrievals are co-located with iQuam v2.10 buoy observations on a MODIS-resolution equal-area (L2eqa) grid; a cool-skin correction, a diurnal-warming filter, and a $3\times 3$ {\modis}-neighbourhood validity screen yield $2.89\times 10^{6}$ triple matchups after iterative $3\sigma$ outlier rejection (residual kurtosis $\approx 17$; iterative-$3\sigma$ and scaled-MAD estimators agree to within $0.01$\,$^{\circ}$C for the satellite $\sigma$ values). The recovered three-way standard deviations are $\sigma_{\amsre}\geq 0.37\,^{\circ}$C, $\sigma_{\modis}\geq 0.27\,^{\circ}$C, and $\sigma_{\textrm{buoy}}\leq 0.24\,^{\circ}$C, with the inequalities reflecting a Monte-Carlo simulation of the standard uncorrelated-error assumption. The principal {\Ltwo}-specific result is a $3\times 3$ {\modis}-neighbourhood cloud-edge index that monotonically predicts $\sigma_{\modis}$ at the single-matchup scale, rising from a clear-sky floor ($\approx 0.29\,^{\circ}$C) to a cloud-edge ceiling ($\approx 0.38\,^{\circ}$C, eight invalid neighbours).}
+
+\keyword{sea surface temperature; AMSR-E; MODIS; iQuam; triple collocation; three-way error analysis; Level-2; validation; uncertainty quantification}
+
+% ===== sections/01_introduction.tex =====
+% 01_introduction.tex
+% Section 1 — Introduction
+
+\section{Introduction}\label{sec:introduction}
+
+Accurate, dense, and repeated measurements of \acf{SST} underpin a wide range of climate, weather, and ocean-physics applications. In-situ thermometers on drifting and moored buoys provide the most accurate point measurements but cannot match the spatio-temporal coverage of satellite radiometers. Two complementary classes of spaceborne instruments dominate operational and reanalysis-grade {\sst} retrieval: passive microwave (MW) radiometers, which retrieve {\sst} through most non-precipitating clouds at coarse spatial resolution, and infrared (IR) radiometers, which retrieve {\sst} at much finer scales but only in cloud-free conditions. Validating these retrievals against each other and against the in-situ reference network is essential for any downstream use, and is the central activity of the \acf{GHRSST} community \citep{donlon2007global}.
+
+The conventional approach treats matched in-situ values as truth and reports the bias and variance of the satellite-minus-in-situ difference. This is a useful first-order statistic but suffers from a well-known weakness: in-situ {\sst} observations are themselves noisy, with errors arising from sensor drift, depth ambiguity, and platform contamination \citep{kennedy2014review,xu2014situ}. Treating them as error-free conflates the in-situ noise with the satellite noise. The three-way error framework, also called triple collocation, removes this conflation by solving for the random-error variance of three independently sourced, co-located observations of the same geophysical quantity. The framework was introduced for wind validation by \citet{stoffelen1998toward} and adapted for {\sst} by \citet{o2008three}, who reported standard errors of $0.42$\,K for {\amsre} and $0.23$\,K for buoy {\sst} from co-locations with the \acf{AATSR}. \citet{lean2013validation} extended the framework to a longer \ac{ATSR} record, and \citet{gentemann2014three} produced the only published global, multi-year three-way analysis of {\amsre}, {\modis} and in-situ {\sst}, conducted on gridded {\Lthree} composites, reporting $\sigma_{\amsre}\approx 0.28$\,K, $\sigma_{\modis}\approx 0.38$\,K and $\sigma_{\text{buoy}}\approx 0.20$\,K. More recently, \citet{saha2020error} applied an extended triple collocation analysis to the Pathfinder v5.3 {\Lthree} record, and \citet{tsamalis2022clarifications} clarified equation forms and sample-size requirements for triple collocation in the {\sst} setting.
+
+Within this body of work the {\amsre}--{\modis}--buoy combination remains the natural reference because the two satellite instruments fly on the same platform with simultaneous overpasses, fixing the temporal sampling and isolating random measurement error from the temporal mismatch that complicates inter-platform comparisons. \citet{gentemann2014three} however worked entirely with gridded {\Lthree} composites, in which the full-resolution {\Ltwo} swath data are remapped onto a regular global grid (25\,km for {\amsre}, 4\,km for {\modis}) before comparison. Remapping introduces averaging and re-sampling steps that can mask {\Ltwo}-level error structure and, in the case of {\modis}, blend cloud-edge contamination into otherwise clear cells. {\Ltwo} swath products are the basis of all higher-order products and are the natural target for an analysis of the underlying instrument-plus-retrieval error budget. To our knowledge no published global triple-collocation study has closed the {\amsre}--{\modis}--buoy framework on the original {\Ltwo} swath grid for the full {\amsre} lifetime (July 2002 to October 2011).
+
+Beyond the {\Ltwo}-versus-{\Lthree} gap, three methodological issues common to {\sst} triple-collocation papers have, to our knowledge, not been addressed at {\Ltwo} resolution. First, the residual distribution from which the three-way variances are computed is strongly non-Gaussian: cloud-edge contamination, sub-pixel inhomogeneity, and rare retrieval failures populate tails that single-pass $3\sigma$ outlier rejection only partially removes. Iterative clipping is standard in fields such as astronomical photometry but, to our knowledge, has not been applied with explicit convergence diagnostics in the {\sst} setting. Second, cloud screening in the {\modis} branch is typically implemented through a global cloud-fraction threshold within a fixed window centred on the {\amsre} footprint; this captures average clear-sky fraction but is insensitive to cloud-edge geometry at the scale of a single matchup. Third, the standard derivation of the three-way formulas assumes uncorrelated errors across the three observation types, which is unlikely to hold strictly when two of the three are co-orbital satellite radiometers viewing the same atmospheric column. The sensitivity of the recovered $\sigma$ estimates to violations of this assumption is rarely quantified in the {\sst} literature.
+
+The aim of the present study is to close these gaps. Section~\ref{sec:contribution} states the contributions explicitly. Section~\ref{sec:terminology} fixes terminology following the \ac{GUM} \citep{bipm2008evaluation}. Sections~\ref{sec:background}, \ref{sec:datasets}, and \ref{sec:methodology} describe the error budgets, datasets, and matchup pipeline, respectively. Section~\ref{sec:results} presents the global, day/night, spatial, and temporal results, including bootstrap confidence intervals. Section~\ref{sec:conclusion} summarises the findings and discusses the sensitivity of the three-way framework to the uncorrelated-error assumption.
+
+% ===== sections/02_contribution.tex =====
+% 02_contribution.tex
+% Section 2 — Contributions of this study
+
+\section{Contributions of this study}\label{sec:contribution}
+
+Relative to the state of the art reviewed in Section~\ref{sec:introduction}, this study makes five contributions, presented in the order they are evaluated in the rest of the paper.
+
+\begin{enumerate}
+    \item \textbf{Cloud-edge contamination resolved at the single-matchup scale.} We replace the aggregate clear-sky-fraction screen of earlier {\Lthree} work with an ordinal cloud-edge index --- the count of invalid {\modis} cells in the $3\times 3$ L2eqa neighbourhood at the matchup --- applied to $2.89\times 10^{6}$ {\Ltwo} triple matchups spanning the full {\amsre} lifetime (July 2002 to October 2011). The three-way $\sigma_{\modis}$ rises monotonically with this index from $\approx 0.29\,^{\circ}$C (clear-sky floor; atmospheric and instrumental terms of Equation~(\ref{eq:modis_budget_footprint})) to $\approx 0.38\,^{\circ}$C (cloud-edge ceiling; misclassification term). The ceiling coincides numerically with the global $\sigma_{\modis}$ reported by \citet{gentemann2014three} from {\Lthree} composites, consistent with cloud-edge contamination in the {\Lthree} window-averaged screen as a contributing mechanism for the satellite-ordering inversion between {\Ltwo} ($\sigma_{\modis}<\sigma_{\amsre}$) and {\Lthree} ($\sigma_{\modis}>\sigma_{\amsre}$). The buoy disagreement ($0.24$ vs $0.20\,^{\circ}$C) is addressed in Section~\ref{sec:results_global}. This is the genuinely L2-specific result: a kilometre-scale ordinal predictor of {\modis} {\Ltwo} error that, by construction, carries finer per-matchup information than any threshold-based clear-sky-fraction screen at the footprint scale (Section~\ref{sec:results_cloud}, Figure~\ref{fig:cloud_proximity}).
+
+    \item \textbf{Buoy-iterated matchup on the L2eqa MODIS-resolution grid.} Each buoy observation is matched to the nearest satellite pixel on a MODIS-resolution equal-area grid, returning at most one matchup per buoy per orbit; this removes the implicit cross-matchup correlation present when one buoy is paired with several satellite pixels in the same orbit (Section~\ref{sec:methodology_matchups}).
+
+    \item \textbf{Heavy-tail-aware outlier handling, with cross-estimator audit.} The residual distribution of {\amsre}-minus-{\modis} differences is strongly non-Gaussian (kurtosis $\approx 17$); single-pass $3\sigma$ clipping retains a heavy-tailed residual that an iterative procedure removes more cleanly. We report the iterative-$3\sigma$ values as the headline, accompanied by unclipped and scaled-MAD estimates. Cross-estimator results are reported in Section~\ref{sec:results_global}. Iterative clipping itself is standard practice in robust statistics; the contribution here is the explicit cross-estimator audit on a {\sst}-triple-collocation table.
+
+    \item \textbf{Bootstrap uncertainty quantification, distinguished from systematic uncertainty.} Every point estimate of three-way $\sigma$ is accompanied by a 95\% bootstrap confidence interval ($B = 1000$); the manuscript is explicit that these intervals capture sampling noise only, not the systematic uncertainty from the uncorrelated-error assumption addressed in contribution 5 (Section~\ref{sec:methodology_bootstrap}).
+
+    \item \textbf{Sensitivity to the uncorrelated-error assumption, with lower-bound interpretation.} The three-way framework requires the three error terms to be mutually independent, an assumption likely violated for two co-orbital radiometers viewing the same atmospheric column. We quantify the resulting bias through a Monte-Carlo simulation in which the cross-correlation $r_{AM}$ is varied from $0$ to $1$ (Section~\ref{sec:methodology_correlated}, Figure~\ref{fig:correlated_sim}) and accordingly report the satellite $\sigma$ values as lower bounds and the buoy $\sigma$ value as an upper bound. Quantifying $r_{AM}$ from a fourth independent {\sst} source is identified as the natural next step.
+\end{enumerate}
+
+% ===== sections/03_terminology.tex =====
+% 03_terminology.tex
+% Section 3 — Terminology (Error, Bias, Uncertainty)
+
+\section{Terminology}\label{sec:terminology}
+
+Throughout this paper we follow the conventions of the \acf{GUM} \citep{bipm2008evaluation}. Three terms are used in a strict sense. An \emph{error} is the difference between an individual {\sst} measurement and the (unknown) true value at the same location and time. A \emph{bias} is the mean error over a large set of measurements. An \emph{uncertainty} is the standard deviation of that error distribution after the bias has been removed. The conventional satellite-versus-buoy validation reports a bias and an uncertainty under the assumption that the in-situ measurement equals the true value; the three-way framework introduced in Section~\ref{sec:methodology_3way} relaxes this assumption by treating all three observation types as noisy and solving for the random-error variance of each.
+
+% ===== sections/04_background.tex =====
+% 04_background.tex
+% Section 4 — Background (error budgets)
+
+\section{Background: error budgets for L2 SST retrievals}\label{sec:background}
+
+The factors that limit the accuracy of an {\Ltwo} {\sst} retrieval differ between MW and IR instruments. The \ac{NASA}--\ac{NOAA} {\sst} Science Team error-budget framework \citep{Cornillon2017SSTEB} groups these factors into instrument electronics, retrieval algorithm, atmospheric contamination, and cloud-screening errors. We summarise the components relevant to the present analysis below in instrument order (AMSR-E first, then MODIS); for the full taxonomy the reader is referred to \citet{Cornillon2017SSTEB}.
+
+\subsection{\amsre{} \sst{} error budget}
+
+The total {\Ltwo} variance of the {\amsre} retrieval is decomposed as
+\begin{equation}\label{eq:amsre_budget}
+    \sigma_{A}^{2}
+    \;=\;
+    \sigma_{\text{Ins}}^{2} + \sigma_{\text{Cal}}^{2}
+    + \sigma_{\text{retrieval}}^{2} + \sigma_{\text{RFI}}^{2},
+\end{equation}
+where $\sigma_{\text{retrieval}}^{2}$ captures environmental retrieval errors arising from cloud liquid water, wind speed, and water vapour, and $\sigma_{\text{RFI}}^{2}$ captures errors from \acf{RFI}. {\amsre} retrieval errors increase near the coast, at high wind speeds, and at the edge of the swath; the upstream {\amsre} \ac{RSS} quality flag handles these regimes (Section~\ref{sec:datasets}).
+
+\subsection{\modis{} \sst{} error budget}
+
+The accuracy of the {\Ltwo} {\modis} skin-temperature retrieval is determined by instrument noise and retrieval errors. Instrument noise is short-wavelength and approximately pixel-to-pixel (P2P) decorrelated; it includes contributions from electronics ($\sigma_{\text{Ins}}$), digitisation ($\sigma_{\text{Dig}}$) and calibration ($\sigma_{\text{Cal}}$). Retrieval errors are long-wavelength and have decorrelation scales of many pixels: they include atmospheric contamination ($\sigma_{\text{atmosphere}}$) and pixel misclassification ($\sigma_{\text{misc}}$, i.e.\ residual cloud not removed by the operational cloud mask). At the full sensor resolution the total variance is
+\begin{equation}\label{eq:modis_budget_full}
+    \sigma_{M}^{2}
+    \;=\;
+    \underbrace{\sigma_{\text{Ins}}^{2}+\sigma_{\text{Dig}}^{2}+\sigma_{\text{Cal}}^{2}}_{\text{short-wavelength P2P}}
+    \;+\;
+    \underbrace{\sigma_{\text{misc}}^{2}+\sigma_{\text{atmosphere}}^{2}}_{\text{long-wavelength}}.
+\end{equation}
+When the highest-resolution {\modis} pixels are averaged into the {\amsre} footprint, the P2P contribution is suppressed by the number of clear pixels in the footprint, leaving the footprint-averaged variance
+\begin{equation}\label{eq:modis_budget_footprint}
+    \sigma_{M_{\text{a}}}^{2}
+    \;\simeq\;
+    \sigma_{\text{misc}}^{2}+\sigma_{\text{atmosphere}}^{2}.
+\end{equation}
+For matchups in which a substantial fraction of the {\amsre} footprint is cloud-contaminated, $\sigma_{\text{misc}}^{2}$ is expected to dominate. We return to this point in Section~\ref{sec:results_cloud}, where the three-way $\sigma_{M}$ is shown to rise monotonically with a measure of cloud-edge proximity (Figure~\ref{fig:cloud_proximity}).
+
+% ===== sections/05_datasets.tex =====
+% 05_datasets.tex
+% Section 5 — Description of SST datasets
+
+\section{Datasets}\label{sec:datasets}
+
+We use three independent {\sst} datasets, each with its own measurement principle and error structure. These datasets were obtained from {\amsre}, a microwave radiometer, {\modis}, an infrared radiometer, and drifting and tropical moored buoys. All three cover the {\amsre} lifetime from July 2002 to October 2011.
+
+\subsection{AMSR-E} \label{sec:datasets_amsr}
+
+{\amsre} is a dual-polarised, conical-scanning passive microwave radiometer on the \emph{Aqua} platform. The instrument's 1450\,km swath and near-polar Sun-synchronous orbit provide near-global coverage twice daily: ascending overpasses cross the equator at approximately 13:30 local solar time (daytime) and descending at 01:30 (nighttime). The {\sixghz} channel, from which the {\sst} retrieval is primarily derived, has an effective footprint of approximately 75\,km$\times$43\,km, with adjacent observations spaced 10\,km along-track and across-track \citep{jaxa2006data}. The \ac{RSS} v7 retrieval algorithm simultaneously fits {\sst}, wind speed, columnar water vapour, and columnar liquid water from brightness temperatures across all spectral channels used, resampling each channel to the {\sixghz} footprint before retrieval. We use the regridded {\amsre} fields available in the \ac{URI} swath archive, https://sst.uri.edu/Aqua/SST\_Orbits/, and described in the next section. %These are the RSS v7 retrievals co-registered with the corresponding {\modis} swath (Section~\ref{sec:datasets_modis}) and with a reference convolution of the {\modis} field onto the {\amsre} footprint \citep{Boussidi_et_all}. 
+Errors in {\amsre} {\sst} are captured by the components listed in Equation~(\ref{eq:amsre_budget}); the RSS v7 quality flag suppresses retrievals in known high-error regimes (heavy rain, ice proximity, swath edge, $WS > 20$\,m\,s$^{-1}$, RFI) and only high-quality retrievals are used here.
+
+\subsection{MODIS}\label{sec:datasets_modis}
+
+%{\modis} is a multi-spectral imaging spectroradiometer with thermal-infrared channels that support high-resolution {\sst} retrievals. We use the \ac{MR2019} {\Ltwo} {\sst} product produced by Cornillon et al. \citeyearpar{improved_MODIS_SST}. Beginning with the \acused{R2019}\ac{R2019} dataset produced by the \ac{NASA} \ac{OBPG} \citep{OBPG} based on the \ac{NLSST} \citep{walton1988nonlinear}, Cornillon et al., combined the \ac{R2019} granules into complete orbits, modified the quality flag associated with each pixel to address issues in high gradient or rapidly evolving regions (predominantly in the vicinity of western boundary currents) and regridded the orbital data into a slightly modified L2 projection to address distortions resulting from the bow-tie effect. Like that of the original \ac{R2019} fields, the resolution of \ac{MR2019} fields is approximately 1\,km at nadir, the primary difference being that the spacing of scan lines changes only very slowly along-track, unlike that of the original \ac{R2019} data, which change both with distance from nadir and between groups of 10 pixels. The \ac{R2019} quality-control system assigns each pixel a quality level from 0 (best) to 4 (worst) while the \ac{MR2019} quality flag is simply 0 for good and 1 for bad, with 0 corresponding to an \ac{R2019} quality of 0 or 1 in most cases. Errors in the {\Ltwo} {\modis} {\sst} are dominated by residual cloud contamination not removed by the operational mask, particularly at cloud edges, and by atmospheric water vapour; collectively these are referred to as ``cloud contamination'' in the rest of the paper. The \ac{URI} swath archive provides each {\modis} orbit re-projected onto a MODIS-resolution equal-area grid (the \ac{L2eqa} grid) co-registered with the corresponding {\amsre} swath. Two derived fields are also provided on the \ac{L2eqa} grid: the simple regrid of the {\modis} retrieval and a reference convolution of the high-resolution {\modis} field onto the {\amsre} footprint using the empirical footprint shape of \citet{Boussidi_et_all}. We use the footprint-convolved field throughout.
+{\modis} is a multispectral imaging spectroradiometer the thermal-infrared channels of which support high-resolution {\sst} retrievals. We use the \ac{URI} \ac{MR2019} {\Ltwo} {\sst} product described by Cornillon et al. \citeyearpar{improved_MODIS_SST}. Starting from the \acused{R2019}\ac{R2019} dataset produced by the \ac{NASA} \ac{OBPG} \citep{OBPG} using the \ac{NLSST} \citep{walton1988nonlinear}, Cornillon et al.\ assembled individual granules into complete orbits, revised the pixel quality flags to improve performance in regions of strong gradients and rapid temporal variability (primarily western boundary current systems), and regridded the orbital data onto a modified Level-2 projection that mitigates distortions associated with the MODIS bow-tie effect.
+
+Like the original \ac{R2019} product, \ac{MR2019} has an approximate nadir resolution of 1\,km. The principal difference is geometric: in \ac{MR2019} the scan-line spacing varies only slowly along track, whereas in the original \ac{R2019} data it changes both with distance from nadir and between successive groups of ten pixels. The \ac{R2019} quality-control system assigns each pixel a quality level ranging from 0 (best) to 4 (worst), while the \ac{MR2019} product uses a binary quality flag, with 0 denoting good pixels and 1 denoting bad pixels. In most cases, an \ac{MR2019} quality flag of 0 corresponds to an \ac{R2019} quality level of 0 or 1.
+
+Errors in the {\Ltwo} {\modis} {\sst} retrievals are dominated by residual cloud contamination that escapes the operational cloud mask, particularly near cloud edges, and by errors associated with atmospheric water vapour. Throughout the remainder of this paper, these effects are collectively referred to as ``cloud contamination.''
+
+%In addition to the native-resolution \ac{R2019} and \ac{MR2019} fields, the \ac{URI} swath archive provides a set of products on a 10\,km equal-area grid (\ac{L2eqa}). The \ac{L2eqa} grid is constructed by overlaying a 10\,km $\times$ 10\,km grid on the \ac{MR2019} swath and averaging all good {\modis} pixels falling within each grid cell. One axis of the grid is aligned with the satellite nadir track. The 10\,km cell size was chosen to be comparable to the sampling interval of the corresponding {\amsre} swath. This substantially reduces the computational cost of convolving the high-resolution {\modis} observations with the {\amsre} footprint, which is itself defined on a 10\,km grid, while introducing negligible loss of accuracy. The \ac{L2eqa} and {\amsre} grids are not, however, co-registered. This reflects the fundamentally different geometries of the two sensors: {\amsre} scan lines trace circular arcs on the Earth's surface, whereas {\modis} scan lines are approximately straight and nearly perpendicular to the nadir track.
+
+%For each orbit, two additional {\sst} fields relevant to this project are provided on the \ac{L2eqa} grid in the \ac{URI} swath dataset. The first is the %simple average of the native-resolution {\modis} retrievals within each 10\,km grid cell. The second is the corresponding binary \ac{MR2019} quality flag. The third is a reference 
+%convolution of the \ac{L2eqa} field, described in the previous paragraph, with the empirical {\amsre} footprint of \citet{Boussidi_et_all}. Unless otherwise noted, the footprint-convolved field is the one used throughout this study. The second is the \ac{RSS} {\amsre} field regridded to the the \ac{L2eqa} grid. In addition to reducing the computational cost of the convolution, the use of a grid with spatial scales comparable to those of the {\amsre} sampling grid also facilitates subsequent regridding of {\amsre} observations onto the \ac{L2eqa} grid. 
+
+In addition to the native-resolution \ac{R2019} and \ac{MR2019} fields, the \ac{URI} swath archive provides a set of products on a 10\,km \ac{L2eqa} grid. The \ac{L2eqa} grid is constructed by overlaying a 10\,km $\times$ 10\,km grid on the \ac{MR2019} swath and averaging all good {\modis} pixels falling within each grid cell. One axis of the grid is aligned with the satellite nadir track. The 10\,km cell size was chosen to be comparable to the sampling interval of the corresponding {\amsre} swath. This substantially reduces the computational cost of convolving the high-resolution {\modis} observations with the {\amsre} footprint, which is itself defined on a 10\,km grid, while introducing negligible loss of accuracy. The \ac{L2eqa} and {\amsre} grids are not, however, co-registered. This reflects the fundamentally different geometries of the two sensors: {\amsre} scan lines trace circular arcs on the Earth's surface, whereas {\modis} scan lines are approximately straight and nearly perpendicular to the nadir track.
+
+For each orbit, the \ac{URI} swath archive provides two additional {\sst} fields on the \ac{L2eqa} grid that are used in this study. The first is a convolution of the \ac{L2eqa} {\modis} field with the empirical {\amsre} footprint model of \citet{Boussidi_et_all}. Unless otherwise noted, this footprint-convolved field is the {\modis} product used throughout thia study. The second is the \ac{RSS} {\amsre} {\sst} field regridded to the \ac{L2eqa} grid. In addition to reducing the computational cost of the convolution, the use of a grid whose spatial scale is comparable to that of the {\amsre} sampling grid improves the accuracy of this regridding, thereby facilitating direct comparison of the two datasets. Unless otherwise noted, this regridded {\amsre} field is the {\amsre} product used throughout thia study. The {\amsre} {\rss} wind speed, used for the cool-skin and diurnal-warming filters discussed in Section~\ref{sec:methodology_filters}, were also regridded to the \ac{L2eqa} grid.
+
+\subsection{In-situ buoys}\label{sec:datasets_insitu}
+
+The in-situ dataset is the \emph{in-situ SST Quality Monitor} (iQuam) v2.10 produced by \ac{NOAA}/\ac{NESDIS}/\ac{STAR} \citep{xu2014situ}, distributed as monthly {\Ltwo}i netCDF files at \url{https://www.star.nesdis.noaa.gov/pub/sod/sst/iquam/v2.10/}. iQuam aggregates {\sst} reports from drifting buoys, tropical moored buoys, coastal moored buoys, ships, Argo floats, and high-resolution drifters from the \acf{GTS} and quality-controls them through a hierarchical battery of tests (climatology, buddy check, cross-platform consistency, gross-error rejection); the result is encoded as an ordinal quality level from 1 (lowest) to 5 (highest). We retain only quality-5 reports and, following \citet{gentemann2014three}, restrict the analysis to drifting and tropical moored buoys (iQuam platform-type codes 2 and 3 respectively). Ships and coastal moored buoys are excluded because, in our matchup set, they show substantially larger pairwise STDs (1.0--2.2\,$^{\circ}$C) than drifters and tropical moorings (0.4--0.6\,$^{\circ}$C), reflecting platform-specific issues (engine-room intake contamination for ships, depth ambiguity and shore proximity for coastal moorings). Argo floats are excluded because of their sparse Aqua-overpass-coincident sampling. Each retained report contributes an {\sst} observation, a wind-speed estimate, and a UTC timestamp, latitude, and longitude.
+
+% ===== sections/06_methodology.tex =====
+% 06_methodology.tex
+% Section 6 — Methodology
+
+\section{Methodology}\label{sec:methodology}
+
+The methodology has three layers: (i) the matchup construction that converts the three independent {\sst} archives into a single triple-matchup table; (ii) the filter cascade that screens that table for cloud contamination, diurnal warming, and non-Gaussian residuals; (iii) the three-way error decomposition itself, together with the iterative outlier rejection, bootstrap uncertainty quantification, and the correlated-error sensitivity simulation. The complete pipeline, from raw monthly archives to triple-matchup table, is implemented in a single Python module; the pre-computed \ac{L2eqa}-grid orbits and the empirical {\amsre} footprint convolution follow \citet{Boussidi_et_all}.
+
+\subsection{Matchup construction}\label{sec:methodology_matchups}
+
+The {\modis} swath orbit and the {\amsre} swath orbit for the same overpass are co-registered on the \ac{L2eqa} grid as described in Section~\ref{sec:datasets_modis}. %: a MODIS-resolution equal-area grid produced by re-projecting the high-resolution {\modis} swath, with co-located {\amsre} fields resampled onto the same cells. For each \ac{L2eqa} cell the archive supplies (a) the {\modis} {\sst} from the simple re-projection, (b) the {\modis} {\sst} convolved onto the {\amsre} footprint using the empirical footprint shape of \citet{Boussidi_et_all}, and (c) the {\amsre} {\sst} from RSS v7 resampled onto the \ac{L2eqa} cell. The convolved {\modis} field is the {\modis} variable used in the three-way analysis; the simple re-projection is retained for diagnostics.
+Matchups are constructed by iterating over the in-situ archive rather than over satellite pixels. For each iQuam observation we identify the nearest \ac{L2eqa} cell within a maximum geodesic distance of $25$\,km and within $\pm 3$ hours of the satellite overpass; nearest-neighbour search uses a $k$-d tree on a three-dimensional Cartesian projection of the Earth's surface, with an exact haversine check applied to candidate matches to reject any pair that exceeds the 25\,km criterion after the Cartesian approximation. By construction each buoy observation contributes at most one matchup per orbit, removing the implicit cross-matchup correlation that arises when a single buoy is paired with multiple satellite pixels in the same orbit. Empirically the resulting matchup table has $\sim 1.003$ matchups per unique buoy observation, indicating that the same buoy is rarely seen by more than one orbit within the 3-hour window, indicating that only about 0.3\% of buoy observations are matched to more than one orbit within the $\pm3$\,h search window.
+
+For each matchup the table records the in-situ {\sst}, %the \ac{L2eqa}-cell {\modis} and {\amsre} {\sst}s (both raw and footprint-convolved {\modis}), 
+the \ac{L2eqa}-cell AMSR-E SST, and both the raw and footprint-convolved MODIS SSTs, the \ac{L2eqa}-cell {\amsre} {\rss} wind speed, %(used for the cool-skin and diurnal-warming filters below), 
+the matchup distance and time difference, the iQuam platform type and quality flag, the satellite local solar time, and the $3\times 3$ {\modis} \ac{L2eqa} neighbourhood centred on the matchup cell. This neighbourhood is the substrate for the cloud-edge screen described in Section~\ref{sec:methodology_cloud}.
+
+\subsection{Filter cascade}\label{sec:methodology_filters}
+
+The raw matchup table contains all candidate triples, including ones with platform types we exclude, missing data, residual cloud contamination, and daytime diurnal warming. A four-step filter cascade reduces the table to the set of high-quality triples used for the three-way analysis. The filters are applied in the order given; numbers at each stage are summarised in Table~\ref{tab:filter_cascade}.
+
+\begin{table}[h]
+\caption{Filter cascade. $N$ is the number of matchups remaining after each filter; the per-stage and cumulative removal fractions are computed relative to the previous and to the initial step respectively.}\label{tab:filter_cascade}
+\centering
+\begin{threeparttable}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Stage & $N$ & Removed (\%) & Cumulative (\%) \\ \midrule
+All raw matchups (2002--2011)          & \num{77980509} &        ---   &       --- \\
+After platform-type filter (drifting + tropical moored)  & \num{45472832} &     41.7\% &     41.7\% \\
+After $3\times3$ all-valid {\modis} filter & \num{5684548} &     87.5\% &     92.7\% \\
+After missing-SST and wind-speed filter & \num{3899026} &     31.4\% &     95.0\% \\
+After diurnal-warming filter            & \num{2959813} &     24.1\% &     96.2\% \\
+After iterative $3\sigma$ clip          & \num{2892670} &      2.3\% &     96.3\% \\\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+\subsubsection{Platform-type and missing-data filters}
+
+We retain only iQuam platform types 2 (drifting buoy) and 3 (tropical moored buoy); coastal moored buoys, ships, and Argo floats are excluded for the reasons given in Section~\ref{sec:datasets_insitu}. Matchups for which {\modis}, {\amsre}, or buoy {\sst} is missing or fill-valued are dropped, as are matchups for which the {\amsre} {\rss} wind-speed retrieval is missing (the wind speed is required by the cool-skin correction and the diurnal-warming filter below).
+
+\subsubsection{Cloud-edge proximity filter via the $3\times 3$ \modis{} neighbourhood}\label{sec:methodology_cloud}
+
+\citet{gentemann2014three} implements a global cloud-fraction screen by requiring that the clear-pixel fraction in a 125$\times$101 pixel window centred on the {\amsre} footprint exceed a threshold. This captures aggregate clear-sky fraction at the footprint scale but, by construction, also accepts matchups in which the centre of the footprint sits on a cloud edge while the wider window remains clear on average. We replace this aggregate screen with a local screen: we require all nine cells in the $3\times 3$ \ac{L2eqa} neighbourhood centred on the matchup cell to carry a valid convolved-MODIS value. Section~\ref{sec:results} shows that the three-way $\sigma_{\modis}$ rises monotonically with the count of invalid neighbourhood cells %(Figure~\ref{fig:cloud_proximity}), 
+confirming that the $3\times 3$ index is an ordinal predictor of {\modis} error magnitude and that requiring all nine to be valid provides a clean cut.
+
+\subsubsection{Cool-skin correction}\label{sec:methodology_coolskin}
+
+{\modis} retrieves skin temperature ($\sim$10\,$\upmu$m depth), {\amsre} retrieves sub-skin temperature ($\sim$mm depth), and buoys measure bulk temperature at depths of $\sim 0.2$--$1$\,m depending on platform. The MODIS-to-bulk mean offset is approximately $-0.2$\,$^{\circ}$C under typical wind conditions \citep{donlon2002toward}. We correct the convolved {\modis} value to the sub-skin reference frame using the empirical relation of \citet{donlon2002toward},
+\begin{equation}\label{eq:coolskin}
+\Delta T_{\text{cs}} \;=\; -0.14 - 0.30\,\exp{(-WS/3.7)},
+\end{equation}
+where $WS$ is the surface wind speed (m\,s$^{-1}$). $\Delta T_{\text{cs}}$ is negative, so subtracting it adds a small positive correction that brings {\modis} into the sub-skin reference frame:
+\begin{equation}\label{eq:coolskin_apply}
+M_{a,\text{cs}} \;=\; M_{a} - \Delta T_{\text{cs}}.
+\end{equation}
+We use the {\amsre} \ac{RSS} v7 wind-speed retrieval at the matchup location as $WS$. %The residual depth mismatch between the sub-skin {\amsre} value and the bulk buoy value is absorbed by the per-instrument $d$-terms of Equation~(\ref{eq:tc_model}) at the mean level, but contributes to the variance through near-surface thermal stratification; this is one of the sub-footprint representativeness contributions returned to in 
+The mean depth mismatch between the sub-skin {\amsre} value and the bulk buoy value is absorbed by the per-instrument $d$-terms introduced in Equation~(\ref{eq:tc_model}) below, whereas variability in that mismatch contributes to the random-error variance through near-surface thermal stratification; this is one of the sub-footprint representativeness contributions returned to in Section~\ref{sec:results_global}.
+
+\subsubsection{Diurnal-warming exclusion}\label{sec:methodology_dw}
+
+Following \citet{gentemann2014three} we exclude matchups for which the local solar time is between 10:00 and 16:00 and the {\amsre} {\rss} wind speed is below 6\,m\,s$^{-1}$, the wind-speed/time-of-day signature of diurnal warming. The diagnostic supporting this cut is presented with the results (Figure~\ref{fig:wind_speed}, Section~\ref{sec:results_wind}).
+
+\subsection{Three-way error analysis}\label{sec:methodology_3way}
+
+Following the standard formulation \citep{stoffelen1998toward,o2008three,gentemann2014three}, the three observations of {\sst} at matchup $j$ are written as the sum of the common (unknown) true value, a constant per-instrument offset, and a zero-mean random error:
+\begin{equation}\label{eq:tc_model}
+\begin{aligned}
+A_{j} & = T_{j} + d_{A} + \epsilon^{A}_{j}, \\
+M_{j} & = T_{j} + d_{M} + \epsilon^{M}_{j}, \\
+B_{j} & = T_{j} + d_{B} + \epsilon^{B}_{j},
+\end{aligned}
+\end{equation}
+where $A_{j}$, $M_{j}$, $B_{j}$ are the {\amsre}, cool-skin-corrected convolved {\modis}, and buoy {\sst}s, respectively, $T_{j}$ is the true {\sst}, and the error terms have variances $\sigma_{A}^{2}$, $\sigma_{M}^{2}$, $\sigma_{B}^{2}$. Under the assumption that the error terms are mutually uncorrelated, the pairwise variances of the differences are
+\begin{equation}\label{eq:pair_var}
+V_{AM} \;=\; \sigma_{A}^{2} + \sigma_{M}^{2},
+\qquad
+V_{AB} \;=\; \sigma_{A}^{2} + \sigma_{B}^{2},
+\qquad
+V_{MB} \;=\; \sigma_{M}^{2} + \sigma_{B}^{2},
+\end{equation}
+which inverts to the three-way decomposition
+\begin{equation}\label{eq:tc_solution}
+\sigma_{A}^{2} \;=\; \tfrac{1}{2}(V_{AM} + V_{AB} - V_{MB}),
+\quad
+\sigma_{M}^{2} \;=\; \tfrac{1}{2}(V_{AM} + V_{MB} - V_{AB}),
+\quad
+\sigma_{B}^{2} \;=\; \tfrac{1}{2}(V_{AB} + V_{MB} - V_{AM}).
+\end{equation}
+We compute Equations~(\ref{eq:pair_var})--(\ref{eq:tc_solution}) on the matchup table after the filter cascade of Section~\ref{sec:methodology_filters}.
+
+%\subsection{Iterative outlier rejection}\label{sec:methodology_iter_clip}
+%
+%The pairwise difference $A_{j}-M_{j}$ on the filtered matchup table has a kurtosis of $\approx 17$ and an excess of points beyond $\pm 3\sigma$ approximately $4.5$ times the Gaussian expectation (Figure~\ref{fig:residual}). A single-pass $3\sigma$ trim therefore leaves a residual heavy-tailed contribution to the variance. We use the iterative version of the procedure, which is standard practice in robust statistics: at each iteration we recompute $\mu$ and $\sigma$ of $A-M$ on the surviving subset, trim to $|A-M-\mu| < 3\sigma$, and repeat until the surviving count is stable. On our matchup table the procedure converges in 13 iterations and removes 2.3\% of the pre-clip sample (Table~\ref{tab:filter_cascade}). Figure~\ref{fig:iter_clip} shows the recovered $\sigma_{A}$, $\sigma_{M}$, $\sigma_{B}$ as a function of the clipping threshold over the range $1.5$ to $4.0$. The recovered $\sigma$ values are stable for thresholds in $[2.5,4.0]$ but contract rapidly below $2.0$ as the iteration begins eating into the bulk of the distribution; we use $3\sigma$ throughout. The clipped points are interpreted as matchup failures (rare retrieval errors, collocations at the spatial-temporal boundary, sub-pixel inhomogeneity events) rather than as instrument noise; the alternative interpretation, in which the heavy tail is part of the instrument error and should be retained, gives the unclipped $\sigma$ values reported in Section~\ref{sec:results_global}.
+
+\subsection{Iterative outlier rejection}\label{sec:methodology_iter_clip}
+
+The pairwise difference $A-M$ on the filtered matchup table exhibits substantial non-Gaussian behaviour. Figure~\ref{fig:residual_distribution} characterises the distribution of {\amsre}-minus-convolved-{\modis} differences after application of the platform, $3\times3$ all-valid, cool-skin, and diurnal-warming filters described above. The linear-scale histogram (left panel) appears approximately Gaussian in the bulk, but the log-scale view (centre panel) reveals heavy tails that decay much more slowly than the best-fit Gaussian. The quantile-quantile (Q-Q) plot (right panel) confirms the departure: the sample quantiles diverge from the Gaussian expectation at approximately $\pm3\sigma$. \sout{ and become strongly non-linear beyond $\pm5\sigma$.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig01_residual_distribution.pdf}
+    \caption{Distribution of the AMSR-E minus convolved-MODIS difference on the filtered matchup table ($N=\num{2959813}$). (Left) linear-scale histogram with a best-fit Gaussian overlay. (Centre) log-scale view of the same histogram revealing heavy non-Gaussian tails. (Right) Quantile-quantile (Q-Q) plot comparing the observed distribution with a Gaussian distribution; dashed orange lines mark $\pm 3\sigma$. The sample kurtosis is $\approx 17$ and the count of points beyond $\pm 3\sigma$ exceeds the Gaussian expectation by a factor of $\approx 4.5$, motivating the iterative clipping procedure.% of Section~\ref{sec:methodology_iter_clip}.}
+    }
+    \label{fig:residual_distribution}
+\end{figure}
+
+Quantitatively, the sample kurtosis is approximately 17 (Gaussian: 0), the skewness is approximately 1, and the number of points beyond $\pm3\sigma$ exceeds the Gaussian expectation by a factor of approximately 4.5. The heavy tails indicate the presence of a small population of matchup failures and representativeness errors that are not well described by the Gaussian error model assumed by the three-way analysis. These events are interpreted as arising from rare retrieval failures, collocations near the spatial-temporal acceptance boundary, unresolved sub-footprint variability, and other processes not representative of instrument noise.
+
+A single-pass $3\sigma$ trim therefore leaves a residual heavy-tailed contribution to the variance. We instead use the iterative version of the procedure, which is standard practice in robust statistics. At each iteration the mean $\mu$ and standard deviation $\sigma$ of $A-M$ are recomputed on the surviving subset, points satisfying
+%
+\[
+|A-M-\mu| \ge 3\sigma
+\]
+%
+are removed, and the process is repeated until the surviving set is unchanged. For the present matchup table the procedure converges in 13 iterations and removes 2.3\% of the pre-clip sample (Table~\ref{tab:matchup_counts}).
+
+The sensitivity of the recovered three-way error estimates to the clipping threshold is shown in Figure~\ref{fig:iter_clip}. The iteration was run to convergence for thresholds between $1.5\sigma$ and $4.0\sigma$. The recovered values of $\sigma_{\modis}$ and $\sigma_{\textrm{buoy}}$ show only weak dependence on threshold over the range $[2.5,4.0]$, while $\sigma_{\amsre}$ decreases systematically as the threshold tightens, consistent with the {\amsre}-minus-{\modis} difference distribution carrying the strongest heavy-tailed component. All three estimates contract rapidly for thresholds below $2.0\sigma$, indicating that clipping at those levels begins to remove observations from the core distribution rather than only the tails. We therefore adopt iterative $3\sigma$ clipping throughout the remainder of the analysis.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/fig02_iter_sigma_sweep.pdf}
+    \caption{Three-way $\sigma_{\amsre}$, $\sigma_{\modis}$, $\sigma_{\textrm{buoy}}$ as a function of iterative clipping threshold (clip levels swept from 1.5 to 4.0). Each point is the converged $\sigma$ after iterating to a stable subset of the matchup table. The recovered $\sigma$ values are stable for thresholds in $[2.5, 4.0]$; the curves diverge below $2.0$ as the iteration begins eating into the bulk of the distribution. We operate at $3\sigma$ throughout the rest of the paper.}
+    \label{fig:iter_clip}
+\end{figure}
+
+The alternative interpretation, in which the heavy tails are treated as part of the instrument-error distribution and retained in the analysis, yields the unclipped error estimates reported in Section~\ref{sec:results_global}.
+
+\subsection{Bootstrap confidence intervals}\label{sec:methodology_bootstrap}
+
+We accompany every point estimate of three-way $\sigma$ with a 95\% bootstrap confidence interval. Following standard practice \citep{efron1986bootstrap}, we sample the matchup table with replacement to its original size, compute Equation~(\ref{eq:tc_solution}) on the resample, and repeat $B = 1000$ times. The reported confidence interval is the $[2.5, 97.5]$ percentile range of the bootstrap distribution. Where the analysis is stratified (per year, per month, per spatial cell, per cloud-proximity bin), the bootstrap is applied independently within each stratum. \citet{tsamalis2022clarifications} sets out sample-size guidance for triple-collocation variance estimation in the {\sst} setting; our matchup table is well above the required threshold in every stratum reported. We emphasise that these intervals capture sampling uncertainty only; the systematic uncertainty from the uncorrelated-error assumption is addressed by the simulation of Section~\ref{sec:methodology_correlated}.
+
+\subsection{Correlated-error sensitivity simulation}\label{sec:methodology_correlated}
+
+The three-way formulas of Equation~(\ref{eq:tc_solution}) require the three error terms in Equation~(\ref{eq:tc_model}) to be mutually uncorrelated. This assumption is plausibly violated between {\amsre} and {\modis}: both view the same atmospheric column at the same time, so their retrieval errors share an atmospheric contribution. We quantify the resulting bias in the recovered $\sigma$ values through a Monte-Carlo experiment. We generate $N = 2\times 10^{5}$ synthetic triples with true values drawn from a Gaussian distribution and per-instrument errors drawn from a multivariate Gaussian with diagonal entries $(\sigma_{A}^{\text{true}})^{2}$, $(\sigma_{M}^{\text{true}})^{2}$, $(\sigma_{B}^{\text{true}})^{2}$ and a single non-zero off-diagonal element $r_{AM}\sigma_{A}^{\text{true}}\sigma_{M}^{\text{true}}$ encoding the cross-correlation between satellite errors; the buoy error is held independent of both. We then apply Equation~(\ref{eq:tc_solution}) to the synthetic triples and compare the recovered $\sigma$ values to the true input values. $r_{AM}$ is varied from $0$ to $1$ in steps of $0.05$; the result is reported in Section~\ref{sec:results} and Figure~\ref{fig:correlated_sim}.
+
+% ===== sections/07_results.tex =====
+% 07_results.tex
+% Section 7 — Results
+
+\section{Results}\label{sec:results}
+
+%We present the results in six subsections that mirror the contributions stated in Section~\ref{sec:contribution}: the residual-distribution diagnostics that motivate the iterative outlier rejection (Section~\ref{sec:methodology_iter_clip}); the global headline three-way $\sigma$ values with bootstrap confidence intervals (Section~\ref{sec:results_global}); the residual diurnal-warming signature as a function of wind speed (Section~\ref{sec:results_wind}); the dependence of the three-way $\sigma$ on cloud-edge proximity through the $3\times 3$ {\modis} neighbourhood index (Section~\ref{sec:results_cloud}); the spatial and spatio-temporal structure of the recovered errors (Section~\ref{sec:results_spatial}); and the correlated-error sensitivity simulation (Section~\ref{sec:results_correlated}).
+
+We present the results in five subsections. Section~\ref{sec:results_global} reports the global three-way $\sigma$ values, including the cross-estimator audit and the bootstrap confidence intervals (contributions 3 and 4 detailed in Section~\ref{sec:contribution}); Section~\ref{sec:results_wind} examines the residual diurnal-warming signature as a function of wind speed; Section~\ref{sec:results_cloud} establishes the dependence of $\sigma_{MODIS}$ on cloud-edge proximity through the 3×3 {\modis} neighbourhood index (contribution 1); Section~\ref{sec:results_spatial} maps the spatial and spatio-temporal structure of the recovered errors; and Section~\ref{sec:results_correlated} quantifies the sensitivity of the recovered $\sigma$ values to the uncorrelated-error assumption (contribution 2). The residual-distribution diagnostics that motivate the iterative outlier rejection are presented in Section~\ref{sec:methodology_iter_clip}; the buoy-iterated matchup design (contribution 2 of Section~\ref{sec:contribution}) is described in Section~\ref{sec:methodology_matchups}.
+
+% \subsection{Residual distribution and iterative outlier rejection}\label{sec:results_residual}
+
+% Figure~\ref{fig:residual} characterises the distribution of {\amsre}-minus-convolved-{\modis} differences on the matchup table after the platform, $3\times 3$ all-valid, cool-skin, and diurnal-warming filters of Section~\ref{sec:methodology_filters}. The linear-scale histogram (left panel) appears Gaussian-like in the bulk, but the log-scale view (centre panel) reveals heavy tails that decay much more slowly than the best-fit Gaussian. The Q-Q plot (right panel) confirms the departure: the sample quantiles diverge from the Gaussian fit at $\pm 3\sigma$ and become severely non-linear beyond $\pm 5\sigma$. Quantitatively, the sample kurtosis is $\approx 17$ (Gaussian: $0$), the skewness is $\approx 1$, and the count of points beyond $\pm 3\sigma$ is approximately $4.5$ times the Gaussian expectation. These heavy tails are the principal motivation for the iterative $3\sigma$ procedure of Section~\ref{sec:methodology_iter_clip}.
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=\textwidth]{figures/fig01_residual_distribution.pdf}
+%     \caption{Distribution of the AMSR-E minus convolved-MODIS difference on the filtered matchup table ($N=2{,}959{,}813$). (Left) linear-scale histogram with a best-fit Gaussian overlay. (Centre) log-scale view of the same histogram revealing heavy non-Gaussian tails. (Right) Quantile-quantile (Q-Q) plot comparing the observed distribution with a Gaussian distribution; dashed orange lines mark $\pm 3\sigma$. The sample kurtosis is $\approx 17$ and the count of points beyond $\pm 3\sigma$ exceeds the Gaussian expectation by a factor of $\approx 4.5$, motivating the iterative clipping procedure of Section~\ref{sec:methodology_iter_clip}.}
+%     \label{fig:residual}
+% \end{figure}
+
+% Figure~\ref{fig:iter_clip} shows the three-way $\sigma$ values as a function of iterative clipping threshold, with the iteration run to convergence at each threshold. $\sigma_{\modis}$ and $\sigma_{\textrm{buoy}}$ show only weak dependence on threshold across the range $[2.5, 4.0]$, while $\sigma_{\amsre}$ decreases systematically as the threshold tightens, consistent with the {\amsre}-minus-{\modis} difference distribution carrying the heaviest tails. All three estimates contract steeply for thresholds below $2.0$, indicating that clipping at those levels begins to remove observations from the core distribution rather than only the tails; we therefore adopt $3\sigma$ as the operating point throughout the rest of the paper.
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{figures/fig02_iter_sigma_sweep.pdf}
+%     \caption{Three-way $\sigma_{\amsre}$, $\sigma_{\modis}$, $\sigma_{\textrm{buoy}}$ as a function of iterative clipping threshold (clip levels swept from 1.5 to 4.0). Each point is the converged $\sigma$ after iterating to a stable subset of the matchup table. The recovered $\sigma$ values are stable for thresholds in $[2.5, 4.0]$; the curves diverge below $2.0$ as the iteration begins eating into the bulk of the distribution. We operate at $3\sigma$ throughout the rest of the paper.}
+%     \label{fig:iter_clip}
+% \end{figure}
+
+\subsection{Global three-way errors}\label{sec:results_global}
+
+{\color{red}I have two comments in the commented out lead off paragraph, which has been replaced with two new paragraphs designed to deal with the issues I raise. If you want to see them uncomment out the lead off paragraph and recompile.} % Global three-way $\sigma$ values under three different outlier-rejection schemes are summarised in Table~\ref{tab:three_way_summary} and visualised by day/night strata in Figure~\ref{fig:three_way_summary}. After the iterative $3\sigma$ clip the matchup table contains $N=2{,}892{,}670$ triples ($N_{\text{day}}\approx 1{,}162{,}690$; $N_{\text{night}}\approx 1{,}729{,}980$); the day/night imbalance reflects the diurnal-warming exclusion of Section~\ref{sec:methodology_dw}. {\color{red}It always drives me a bit crazy when the authors repeat what is in a table or figure as though I couldn't read the table on my own. I realize that you want to compare with Gentemann here, with which I agree, but why not add Chelle's numbers to the table and then with a short sentence saying you are comparing the headline 3-way sigmas with Gentemann's and then dive into the verbal description of the differences. That way you get to the meat of the comparison right away. I have commented out this paragraph and made the suggested changes--the next two paragraphs.}{\color{blue}The headline three-way standard deviations are $\sigma_{\amsre}\approx 0.37$\,$^{\circ}$C, $\sigma_{\modis}\approx 0.27$\,$^{\circ}$C, $\sigma_{\textrm{buoy}}\approx 0.24$\,$^{\circ}$C. The corresponding numbers from \citet{gentemann2014three}, derived from {\Lthree} composites, are $\sigma_{\amsre}\approx 0.28$, $\sigma_{\modis}\approx 0.38$, and $\sigma_{\textrm{buoy}}\approx 0.20\,^{\circ}$C:} the satellite ordering is inverted between the two studies, with the present {\Ltwo} analysis finding $\sigma_{\modis}<\sigma_{\amsre}$ and the {\Lthree} analysis finding $\sigma_{\modis}>\sigma_{\amsre}$. {\color{red}I think that there is something wrong with this comparison. It seems that the left panel in Figure 5...I commented out this paragraph and made the suggested changes , the second paragraph after this one.}{\color{blue}The cloud-edge analysis of Section~\ref{sec:results_cloud} explains the {\Lthree} $\sigma_{\modis}$ value as a cloud-edge-contaminated ceiling: $\sigma_{\modis}$ rises monotonically with the count of invalid cells in the local $3\times 3$ {\modis} neighbourhood, reaching $\approx 0.38\,^{\circ}$C in the eight-invalid bin --- the same value reported globally at {\Lthree}.} The higher buoy $\sigma$ in the present study is consistent with the representativeness contribution noted in the paragraphs below. Tsamalis's recent clarification of the triple-collocation equation form \citep{tsamalis2022clarifications} matches Equation~(\ref{eq:tc_solution}) used here, and our $N$ is well above the sample-size requirements he sets out for stable variance recovery.
+
+Global three-way $\sigma$ values under three different estimators are summarised in Table~\ref{tab:three_way_summary}; {\color{red}I suggest removing Fig. 3; all of the information in the figure is also in the table. However, if you want to keep it, it's easy to pull back in.} and visualised by day/night strata in
+ Figure~\ref{fig:three_way_summary}; 
+for comparison, Table~\ref{tab:three_way_summary}
+also lists the {\Lthree} values of \citet{gentemann2014three}. Of the \num{2892670} triples after the $3\sigma$-clipping, 
+\num{1162690} are daytime matchups and \num{1729980} are nighttime matchups. The day/night imbalance reflects the diurnal-warming exclusion of Section~\ref{sec:methodology_dw}. {\color{red}[Note to Arup, added by Peter via an independent MATLAB reproduction of the three-way analysis: the day/night matchup counts here and in the Table~\ref{tab:three_way_summary} column headers have been corrected from $\approx$1{,}167{,}000 / $\approx$1{,}725{,}000 to 1{,}162{,}690 / 1{,}729{,}980. The MATLAB run reproduced every $\sigma$ in the table exactly; the day/night split (global iterative-3$\sigma$ clip, then split on the day flag) is 1{,}162{,}690 day and 1{,}729{,}980 night, which sums exactly to the \num{2892670} total. The previously reported figures did not correspond to that split---please check where they came from in the Python pipeline.]}
+
+For reasons developed in the remainder of this section, we adopt the $3\sigma$-clipped values as our preferred estimates of the per-platform uncertainties and refer to these as the ``headline'' values hereafter. We compare these values with the {\Lthree} estimates of \citet{gentemann2014three}. The most striking difference is the satellite ordering is inverted between the two studies, with the present {\Ltwo} analysis finding $\sigma_{\modis}<\sigma_{\amsre}$ and the {\Lthree} analysis finding $\sigma_{\modis}>\sigma_{\amsre}$. We believe that one contribution to the difference between the two studies arises from unresolved clouds in the \citet{gentemann2014three} analysis (Section~\ref{sec:results_cloud}) and that another arises because \citet{gentemann2014three} did not match the area contributing to the {\modis} {\sst} average to that of the {\amsre} retrieval as was done in this study (Section~\ref{sec:datasets_modis}). %explains the {\Lthree} $\sigma_{\modis}$ value as a cloud-edge-contaminated ceiling: $\sigma_{\modis}$ rises monotonically with the count of invalid cells in the local $3\times 3$ {\modis} neighbourhood, reaching $\approx 0.38\,^{\circ}$C in the eight-invalid bin --- the same value reported globally at {\Lthree}. 
+
+The higher buoy $\sigma$ in the present study is consistent with the representativeness contribution discussed below. In addition, the formulation of the triple-collocation equations used here follows the clarification of \citet{tsamalis2022clarifications}, whose recommended sample-size requirements for stable variance recovery are comfortably exceeded by our dataset.
+
+% \begin{table}[h]
+% \caption{Three-way error standard deviations ($^{\circ}$C) under three estimators applied to the same filter cascade. The iterative $3\sigma$ column is computed on the post-clip table ($N=\num{2892670}$); the unclipped column is computed on the pre-clip table ($N=\num{2959813}$); the MAD column applies scaled median-absolute-deviation to the pairwise differences on the pre-clip table.}\label{tab:three_way_summary}
+% \centering
+% \begin{tabular}{lccc}
+% \toprule
+% Dataset & Iterative $3\sigma$ & Unclipped & MAD-based \\
+% \# of matchups & \num{2892670} & \num{2959813} & \num{2959813} \\
+% \midrule
+% AMSR-E & $0.374$ & $0.471$ & $0.363$ \\
+% MODIS  & $0.270$ & $0.312$ & $0.269$ \\
+% Buoy   & $0.243$ & $0.235$ & $0.169$ \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+
+\begin{table}[h]
+%\caption{Three-way error standard deviations ($^{\circ}$C) under three estimators applied to the same filter cascade. The iterative $3\sigma$ column is computed on the post-clip table ($N=\num{2892670}$); the unclipped column is computed on the pre-clip table ($N=\num{2959813}$); the MAD column applies scaled median-absolute-deviation to the pairwise differences on the pre-clip table.}
+\caption{Three-way error standard deviations ($^{\circ}$C) under three estimators applied to the same filter cascade. The iterative $3\sigma$ column is computed on the post-clip table and the two following columns for the corresponding day and night matchups; the unclipped column is computed on the pre-clip table; the MAD column applies scaled median-absolute-deviation to the pairwise differences on the pre-clip table; the last column is for the 3-way analysis of \citet{gentemann2014three}. The numbers in parentheses are the number of contributing matchups.}\label{tab:three_way_summary}
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+\multirow{3}{*}[5.5ex]{\centering Sensor}
+&
+\shortstack{Iterative $3\sigma$ \vphantom{p}\\All\vphantom{p}\\$(\num{2892670})$}
+&
+\shortstack{Iterative $3\sigma$ \vphantom{p}\\Day\vphantom{p}\\$(\num{1162690})$}
+&
+\shortstack{Iterative $3\sigma$ \vphantom{p}\\Night\vphantom{p}\\$(\num{1729980})$}
+&
+\multirow{2}{*}[4.0ex]{\centering \shortstack{Unclipped\\ $(\num{2959813})$}}
+&
+\multirow{2}{*}[4.0ex]{\centering \shortstack{MAD-based\vphantom{p}\\$(\num{2959813})$}}
+&
+\multirow{2}{*}[4.0ex]{\centering \shortstack{Gentemann \vphantom{p}\\$(\num{178353})$}}
+\\
+\midrule
+AMSR-E & 0.374 & 0.407 & 0.349 & 0.471 & 0.363 & 0.28 \\
+MODIS & 0.270 & 0.260 & 0.278 & 0.312 & 0.269 & 0.38 \\
+Buoy & 0.243 & 0.249 & 0.236 & 0.235 & 0.169 & 0.20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%The day/night breakdown of the iterative-$3\sigma$ matchups column is given in Figure~\ref{fig:three_way_summary}: daytime $\sigma_{\amsre}\approx 0.41$\,$^{\circ}$C versus nighttime $\sigma_{\amsre}\approx 0.35$\,$^{\circ}$C reflects residual diurnal-warming contamination not removed by the 6\,m\,s$^{-1}$ wind cut, while $\sigma_{\modis}$ and$\sigma_{\textrm{buoy}}$ are similar between day and night.
+{\color{red}I don't feel comfortable with this argument, specifically that residual diurnal-warming explains the day-night difference. First, it is not clear why the day-night difference should be larger for AMSR-E than for MODIS. Second, the sign of the difference is opposite. 3) The AMSR-E difference is much larger than one would expect from the very small number of cases where diurnal warming plays a roll in 6 m/s and larger wind speeds. I had a discussion with Chat on this: project--manuscript: Arup 3-way, chat--Error Analysis Feedback if we ever want to look at the chat. Concern 3, above, suggests to me that it is not a geophysical issue due to SST but I really don't know what gives ride to this result. In that it could be related to the error structure which we address in the next paper, we should probably dig a bit deeper on this ons.
+}The day-night difference is largest for {\amsre}
+($\approx 0.06\,^{\circ}$C), whereas the corresponding differences for {\modis} and the buoy are less than $0.02\,^{\circ}$C. This pattern is consistent with residual diurnal-warming contamination not removed by the 6\,m\,s$^{-1}$ wind cut.
+
+The 95\% bootstrap confidence intervals are narrow (width $\lesssim 0.002$\,$^{\circ}$C) because the number of matchups is large. These intervals capture only sampling variability in the estimator; they do not account for systematic uncertainty associated with the standard three-way assumption of uncorrelated errors, %These intervals capture sampling noise on the estimator; they do not capture the systematic uncertainty from the standard three-way assumption of uncorrelated errors,
+which is addressed quantitatively in Section~\ref{sec:results_correlated}. The temporal and spatial stratifications reported below are not limited by sampling uncertainty within strata; differences between strata that exceed $\sim 0.01$\,$^{\circ}$C are statistically significant in the sampling-noise sense.
+
+\paragraph{Robustness across estimators.} Three-way $\sigma$ values were computed using three estimators applied to the same filtered matchup set: the iterative-$3\sigma$ procedure that provides the headline values, an unclipped variance estimator, and a scaled median-absolute-deviation (MAD) estimator (Table~\ref{tab:three_way_summary}). %Two diagnostic cells in the analysis notebook compute three-way $\sigma$ under three estimators on the same filtered base: the iterative $3\sigma$ procedure that gives the headline numbers, the unclipped variance estimator, and a scaled-median-absolute-deviation (MAD) estimator (Table~\ref{tab:three_way_summary}). 
+Two patterns are worth flagging. First, for the satellite retrievals, the iterative-$3\sigma$ and MAD estimators agree to within 0.01~$^\circ$C ($\sigma_{\mathrm{AMSR\mbox{-}E}}$: 0.374 vs.\ 0.363~$^\circ$C; $\sigma_{\mathrm{MODIS}}$: 0.270 vs.\ 0.269~$^\circ$C). Together with the Q--Q plots discussed above, this close agreement indicates that the estimated random error standard deviations are determined primarily by the nearly Gaussian core of the residual distribution and are largely insensitive to the treatment of the relatively small population of extreme residuals. The unclipped variance is meaningfully higher in both cases ($\sigma_{\amsre}: 0.471$, $\sigma_{\modis}: 0.312$), quantifying the variance that the heavy tail would contribute if it were re-interpreted as instrument error. Whether the heavy tails should be interpreted as matchup failures or as part of the measurement error budget is ultimately a methodological choice. %Whether to read the tails as failures or as error is a methodological choice; w%
+We adopt the iterative-$3\sigma$ headline and report the unclipped column so the reader can apply the alternative interpretation. Second, the buoy $\sigma$ shows a larger between-estimator spread: iterative-$3\sigma$ and unclipped both give $\sim 0.24$\,$^{\circ}$C, but MAD gives $0.17$\,$^{\circ}$C. The MAD-iterative gap for the buoy, absent for the satellites, points to non-Gaussian distributional features (asymmetry or sub-population structure) in the buoy-vs-footprint differences that MAD downweights more aggressively than variance does. We interpret this as further evidence that $\sigma_{\textrm{buoy}}$ carries a representativeness contribution with non-Gaussian structure (see the paragraph below); the satellite headline values do not depend on this interpretation.
+
+\paragraph{Headline $\sigma$ values as lower (upper) bounds.} Under the standard assumption of mutually uncorrelated errors the recovered $\sigma$ values are unbiased. The Monte-Carlo simulation in Section~\ref{sec:results_correlated} shows that any non-zero cross-correlation $r_{AM}$ between {\amsre} and {\modis} errors biases both satellite $\sigma$ values low and the buoy $\sigma$ high. Because the two satellites share atmospheric viewing conditions, some non-zero $r_{AM}$ is physically expected. We therefore interpret the satellite $\sigma$ values as lower bounds and the buoy $\sigma$ value as an upper bound for any practical use of the three-way decomposition. The magnitude of the bias is quantified by the right panel of Figure~\ref{fig:correlated_sim}: at $r_{AM}=0.2$ the recovered $\sigma_{\amsre}$ is biased low by $\approx 8\%$, $\sigma_{\modis}$ by $\approx 14\%$, and $\sigma_{\textrm{buoy}}$ is biased high by $\approx 18\%$.
+
+\paragraph{Representativeness contribution to $\sigma_{\textrm{buoy}}$.} The three-way formula attributes any variance not shared with the other two observations to the third, and so absorbs into $\sigma_{\textrm{buoy}}$ any spatial-representativeness mismatch between a point in-situ measurement and a footprint-averaged satellite retrieval. Section~\ref{sec:results_cloud} below shows this effect explicitly through the rise of $\sigma_{\textrm{buoy}}$ with the $3\times 3$ NaN count, which we interpret as sub-footprint inhomogeneity rather than buoy instrument error. The implication is that the reported $\sigma_{\textrm{buoy}} \approx 0.24$\,$^{\circ}$C is not a pure buoy uncertainty; it includes a representativeness contribution that decreases as the underlying SST field becomes more spatially homogeneous. This is the most likely explanation for the gap between our $0.24$\,$^{\circ}$C and the $0.20$\,$^{\circ}$C reported by \citet{gentemann2014three}, whose {\Lthree} averaging absorbs the representativeness mismatch into the gridded satellite value and so deflates the apparent buoy $\sigma$.
+
+%\iffalse
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/fig03_three_way_summary.pdf}
+    \caption{{\color{red}This is the figure I would remove.} Three-way $\sigma$ for AMSR-E, MODIS, and buoy, computed on all matchups, day-only matchups, and night-only matchups. Black whiskers are 95\% bootstrap confidence intervals; numeric labels above each bar give the point estimate and CI.}
+    \label{fig:three_way_summary}
+\end{figure}
+%\fi
+
+\subsection{Residual diurnal warming as a function of wind speed}\label{sec:results_wind}
+
+Figure~\ref{fig:wind_speed} shows the satellite-minus-buoy bias as a function of wind speed, separated by satellite (AMSR-E and MODIS) and day/night, for the matchups that survive the diurnal-warming filter. The AMSR-E night bias is flat and near zero across the full wind range; the AMSR-E day bias is near zero for $WS > 6$\,m\,s$^{-1}$ but rises to $\sim +1$\,$^{\circ}$C as $WS \to 0$\,m\,s$^{-1}$, indicating that the 6\,m\,s$^{-1}$ cut is necessary but not sufficient to remove all diurnal warming. The MODIS biases show a similar pattern with a small additional offset reflecting the residual of the cool-skin correction. The day-only excess in $\sigma_{\amsre}$ reported in Section~\ref{sec:results_global} is consistent with these residual signatures.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig04_wind_speed.pdf}
+    \caption{Mean satellite-minus-buoy bias as a function of {\amsre} {\rss} wind speed, for AMSR-E and MODIS, day and night. Shaded bands indicate the $\pm 1$ STD spread within each wind bin; the vertical red dashed line marks the 6\,m\,s$^{-1}$ diurnal-warming filter cut.}
+    \label{fig:wind_speed}
+\end{figure}
+
+\subsection{Cloud-edge proximity}\label{sec:results_cloud}
+
+Figure~\ref{fig:cloud_proximity} stratifies the three-way $\sigma$ by the count of invalid cells in the $3\times 3$ {\modis} L2eqa neighbourhood (Section~\ref{sec:methodology_cloud}). To expose the dependence we relax the $3\times 3$ all-valid filter for this analysis (only this analysis) and apply the remaining filters of Section~\ref{sec:methodology_filters} plus the iterative $3\sigma$ clip; the $\sigma$ values reported elsewhere in this section retain the full filter cascade and so correspond to the $\text{NaN count}=0$ bin of Figure~\ref{fig:cloud_proximity}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig05_cloud_proximity.pdf}
+    \caption{(Left) Three-way $\sigma_{\amsre}$, $\sigma_{\modis}$, and $\sigma_{\textrm{buoy}}$ as a function of the count of invalid cells in the $3\times 3$ {\modis} L2eqa neighbourhood centred on the matchup, after the iterative $3\sigma$ clip. (Right) Number of matchups in each bin on a log scale. $\sigma_{\modis}$ rises monotonically from $\approx 0.29$\,$^{\circ}$C at 0 invalid cells (fully clear) to $\approx 0.38$\,$^{\circ}$C at 8 invalid cells (cloud-edge), establishing the $3\times 3$ count as an ordinal predictor of {\modis} {\Ltwo} error magnitude.}
+    \label{fig:cloud_proximity}
+\end{figure}
+
+Three observations follow. First, the $\sigma_{\modis}$ rise from $\approx 0.29\,^{\circ}$C to $\approx 0.38\,^{\circ}$C with NaN count is the central result of the cloud-edge analysis: the $3\times 3$ count is an ordinal predictor of {\modis} {\Ltwo} error magnitude even though every retained matchup has a valid (quality-0) {\modis} value at the central cell. The empirical clear-sky floor of $\sigma_{\modis}\approx 0.29$\,$^{\circ}$C is consistent with the right-hand side of Equation~(\ref{eq:modis_budget_footprint}) being dominated by $\sigma_{\text{atmosphere}}^{2}$ in clear scenes; the $\approx 0.09$\,$^{\circ}$C rise from $0$ to $8$ NaN cells is then attributable to $\sigma_{\text{misc}}^{2}$, the misclassification term. Second, $\sigma_{\amsre}$ rises only weakly with the NaN count, indicating that microwave {\sst} retrieval errors are largely insensitive to the IR cloud-edge geometry, as expected. Third, $\sigma_{\textrm{buoy}}$ also rises with the NaN count, from $\approx 0.16$ to $\approx 0.28\,^{\circ}$C, consistent with the representativeness mechanism of Section~\ref{sec:results_global}.
+
+\paragraph{Strict-vs-lenient filter sensitivity.} The $3\times 3$ all-valid screen used throughout this paper accepts only matchups for which every cell in the local L2eqa neighbourhood is valid (zero NaN out of nine). The closest in-table analog of a more permissive screen, such as the CF$<$0.5 cut of \citet{gentemann2014three}, is to allow up to four invalid cells out of nine ($\text{NaN}\leq 4$). The notebook's second robustness cell recomputes the three-way $\sigma$ values on this lenient base with the iterative $3\sigma$ clip applied identically. The lenient screen increases the matchup count from $2.89\times 10^{6}$ to $5.21\times 10^{6}$ (a factor of $1.8$) and inflates $\sigma_{\modis}$ from $0.270$ to $0.282\,^{\circ}$C ($+0.012$); $\sigma_{\amsre}$ rises from $0.374$ to $0.383\,^{\circ}$C ($+0.009$) and $\sigma_{\textrm{buoy}}$ from $0.243$ to $0.246\,^{\circ}$C ($+0.003$). The direction and magnitude of the {\modis} inflation are predictable from Figure~\ref{fig:cloud_proximity}: matchups in the $1\leq \text{NaN}\leq 4$ bins each carry $\sigma_{\modis}$ between $0.28$ and $0.34\,^{\circ}$C, so blending them into the strict 0-NaN bin shifts the aggregate upward by an amount commensurate with the bin populations. This strict-vs-lenient sensitivity test confirms that accepting cloud-edge matchups inflates $\sigma_{\modis}$ in a fully accountable way; the broader claim that the local $3\times 3$ condition is a stronger predictor of {\modis} error than an aggregate clear-sky fraction within a larger window rests on the cloud-edge index analysis of Figure~\ref{fig:cloud_proximity} rather than on this test. The lenient-screen number is appropriate for a study targeting maximum sample size; the strict-screen number is appropriate for a study targeting the cleanest possible $\sigma_{\modis}$ estimate.
+
+\subsection{Spatial and spatio-temporal structure}\label{sec:results_spatial}
+
+Figure~\ref{fig:spatial_sigma} maps the three-way $\sigma$ for each instrument on a $2^{\circ}\times 2^{\circ}$ grid; only cells with at least $100$ matchups are shown. For {\modis}, the highest errors are in the tropical Atlantic and tropical Indian Ocean, both regions long associated with atmospheric aerosols (Saharan and Asian dust) that contaminate IR {\sst} retrievals \citep{merchant2008accuracy}. For {\amsre}, the highest errors are at high northern and southern latitudes, consistent with the known increase in microwave retrieval error in cold-water and proximity-to-ice regimes. Buoy errors are largest in coastal and high-latitude bins where the underlying field is most spatially variable.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig06_spatial_sigma.pdf}
+    \caption{Spatial distribution of three-way $\sigma_{\amsre}$ (top), $\sigma_{\modis}$ (middle), and $\sigma_{\textrm{buoy}}$ (bottom) on a $2^{\circ}\times 2^{\circ}$ grid. Cells with fewer than $100$ matchups are masked.}
+    \label{fig:spatial_sigma}
+\end{figure}
+
+Figure~\ref{fig:hovmoller} shows Hovm\"oller plots of the zonally-averaged monthly three-way $\sigma$ for each instrument, plus the matchup count, from July 2002 to October 2011. {\modis} $\sigma$ is lowest in the southern hemisphere and rises in the tropics between $0^{\circ}$ and $30^{\circ}$N with a faint seasonal cycle. {\amsre} $\sigma$ is lowest from $30^{\circ}$S to $30^{\circ}$N and rises symmetrically with increasing latitude. Buoy $\sigma$ is consistent within $\pm 30^{\circ}$ of the equator and shows mild seasonal fluctuations at higher latitudes. The matchup count (bottom row) shows the well-known step in early 2005 when the global drifting buoy network was substantially expanded.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig07_hovmoller.pdf}
+    \caption{Hovm\"oller plots of zonally-averaged monthly three-way $\sigma_{\amsre}$, $\sigma_{\modis}$, $\sigma_{\textrm{buoy}}$, and the number of matchups, from July 2002 to October 2011. Latitude bins are $2^{\circ}$ wide.}
+    \label{fig:hovmoller}
+\end{figure}
+
+\subsection{Correlated-error sensitivity}\label{sec:results_correlated}
+
+Figure~\ref{fig:correlated_sim} reports the Monte-Carlo simulation of Section~\ref{sec:methodology_correlated}, in which synthetic triples are generated with prescribed $\sigma$ values and a varying cross-correlation $r_{AM}$ between the satellite errors. The recovered $\sigma_{\amsre}$ and $\sigma_{\modis}$ are biased low for $r_{AM} > 0$: at $r_{AM} = 0.2$ the recovered $\sigma_{\amsre}$ is biased low by $\approx 8\%$ and $\sigma_{\modis}$ by $\approx 14\%$. The recovered $\sigma_{\textrm{buoy}}$ is biased high by $\approx 18\%$ at the same $r_{AM} = 0.2$, because the unaccounted-for satellite cross-correlation appears in the third equation of (\ref{eq:tc_solution}) with the opposite sign. For $r_{AM} \to 1$ the recovered $\sigma_{\amsre}$ and $\sigma_{\modis}$ both collapse toward zero while $\sigma_{\textrm{buoy}}$ inflates by a factor of $\sim 1.5$. The reported {\amsre} and {\modis} $\sigma$ values in Section~\ref{sec:results_global} should therefore be read as lower bounds if any non-zero physical cross-correlation exists between the two satellite error terms.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig08_correlated_error_simulation.pdf}
+    \caption{Sensitivity of the recovered three-way $\sigma$ values to a violation of the uncorrelated-error assumption. Synthetic triples are generated with $\sigma_{A}^{\text{true}}=0.40$\,$^{\circ}$C, $\sigma_{M}^{\text{true}}=0.30$\,$^{\circ}$C, $\sigma_{B}^{\text{true}}=0.25$\,$^{\circ}$C, and a varying cross-correlation $r_{AM}$ between the AMSR-E and MODIS error terms (buoy held independent). (Left) recovered $\sigma$ vs $r_{AM}$ with the true input values shown as dashed horizontal lines. (Right) per cent bias of each recovered estimate vs $r_{AM}$. These input values are illustrative, close to but not identical to the recovered headline values of Section~\ref{sec:results_global}.}
+    \label{fig:correlated_sim}
+\end{figure}
+
+% ===== sections/08_conclusion.tex =====
+% 08_conclusion.tex
+% Section 8 — Concluding Remarks
+
+\section{Discussion and Conclusions}\label{sec:conclusion}
+
+We have performed a global Level-2 three-way error analysis of co-located {\amsre}, {\modis}, and in-situ {\sst} for the full {\amsre} record (July 2002 to October 2011). The matchup pipeline iterates over in-situ observations on a MODIS-resolution equal-area grid, applies a $3\times 3$ {\modis} all-valid screen for cloud-edge contamination, a cool-skin correction, and a diurnal-warming filter, yielding $2.89\times 10^{6}$ triple matchups after iterative $3\sigma$ outlier rejection motivated by an empirical residual kurtosis of $\approx 17$. The recovered global error standard deviations are $\sigma_{\amsre}\approx 0.37$\,$^{\circ}$C, $\sigma_{\modis}\approx 0.27$\,$^{\circ}$C, and $\sigma_{\textrm{buoy}}\approx 0.24$\,$^{\circ}$C. The iterative-$3\sigma$ headline agrees with a scaled-MAD estimator to within $0.01$\,$^{\circ}$C for both satellite $\sigma$ values; the unclipped variance is higher by $0.10$\,$^{\circ}$C (\amsre{}) and $0.04$\,$^{\circ}$C (\modis{}) and is reported as an upper bound under the alternative interpretation that the heavy tail is instrument noise rather than matchup failure (Section~\ref{sec:results_global}). The 95\% bootstrap confidence intervals are well below $0.01$\,$^{\circ}$C but capture sampling, not systematic, uncertainty.
+
+\paragraph{{\Ltwo}--{\Lthree} divergence relative to \texorpdfstring{\citet{gentemann2014three}}{Gentemann (2014)}.} The present {\Ltwo} analysis inverts the satellite ordering: $\sigma_{\modis}<\sigma_{\amsre}$ at {\Ltwo} vs $\sigma_{\modis}>\sigma_{\amsre}$ at {\Lthree}. Three mechanisms drive the divergence: cloud-edge contamination in {\Lthree} cells inflates the {\Lthree} $\sigma_{\modis}$ (Section~\ref{sec:results_cloud}); spatial averaging inherent in {\Lthree} gridding of {\Ltwo} AMSR-E samples reduces the random-error variance and deflates the {\Lthree} $\sigma_{\amsre}$; and {\Lthree} averaging absorbs point-versus-footprint representativeness mismatch into the gridded satellite value, deflating the apparent buoy $\sigma$ (Section~\ref{sec:results_global}).
+
+\paragraph{Where the L2 framework earns its place.} The {\Ltwo} analysis is necessary not for the global numbers but for the cloud-edge result: only at {\Ltwo} can we resolve the count of invalid {\modis} cells in the $3\times 3$ neighbourhood around each matchup, the ordinal predictor of $\sigma_{\modis}$ at the single-matchup scale (Figure~\ref{fig:cloud_proximity}). The empirical clear-sky floor ($\sigma_{\modis}\approx 0.29$\,$^{\circ}$C) and cloud-edge rise (up to $\approx 0.38$\,$^{\circ}$C) provide an empirical decomposition that maps onto Equation~(\ref{eq:modis_budget_footprint}). This is the genuinely L2-specific contribution; the buoy-iterated matchup design and bootstrap accounting are supporting methodological choices.
+
+\paragraph{Limitations.} The principal limitation is the standard assumption that the three error terms are mutually uncorrelated. This is physically implausible for two co-orbital radiometers viewing the same atmospheric column, and the Monte-Carlo experiment of Section~\ref{sec:results_correlated} shows that even a modest cross-correlation $r_{AM}=0.2$ biases $\sigma_{\amsre}$ low by $\approx 8\%$, $\sigma_{\modis}$ low by $\approx 14\%$, and $\sigma_{\textrm{buoy}}$ high by $\approx 18\%$. We accordingly interpret $\sigma_{\amsre}$ and $\sigma_{\modis}$ as lower bounds and $\sigma_{\textrm{buoy}}$ as an upper bound throughout. Estimating $r_{AM}$ requires either a physical model of the shared atmospheric retrieval error or a fourth independent {\sst} source; both are beyond the scope of this paper but are the natural next-step deliverables for a follow-up. A second caveat is that $\sigma_{\textrm{buoy}}$ as recovered here is not a pure buoy uncertainty but includes a sub-footprint representativeness contribution that scales with the spatial variability of the underlying SST field; the MAD-based estimator gives $\sigma_{\textrm{buoy}}\approx 0.17$\,$^{\circ}$C, below the iterative value, consistent with non-Gaussian distributional features in the buoy-versus-footprint differences. A third caveat is the residual depth mismatch between {\amsre} (sub-skin, $\sim$mm) and the buoy bulk measurement (typically $\sim 0.2$--$1$\,m depending on platform): the mean offset is absorbed by the per-instrument $d$-terms in Equation~(\ref{eq:tc_model}), but near-surface thermal stratification contributes additional variance.
+
+\paragraph{Future work.} Two natural extensions are worth flagging. First, the framework is directly portable to the {\amsre} successor \ac{AMSR2} (operational from 2012), to \ac{VIIRS} as a replacement infrared imager, and to \ac{SLSTR} for inter-comparison with the (A)ATSR series; closing the framework on a current co-orbital pair would extend the validation record into the present and demonstrate transferability. Second, the matchup table produced here, together with the $3\times 3$ {\modis} neighbourhood field per matchup, constitutes a re-usable validation dataset; making it publicly available with the per-matchup cloud-edge index would let downstream users apply their own filter cascade to a vetted starting point. Estimating $r_{AM}$ via an extended (four-way) collocation analysis with an independent fourth source (Pathfinder L2, AVHRR/3, or a calibrated reanalysis) is the most direct route to a fully two-sided uncertainty quantification on the satellite $\sigma$ values.
+
+% ===== sections/09_backmatter.tex =====
+% 09_backmatter.tex
+% Backmatter — author contributions, funding, acknowledgments, conflicts
+
+\vspace{6pt}
+
+\authorcontributions{Conceptualization, A.M. and P.C.; methodology, A.M. and P.C.; software, A.M.; validation, A.M. and P.C.; formal analysis, A.M.; investigation, A.M.; data curation, A.M.; writing---original draft preparation, A.M.; writing---review and editing, A.M. and P.C.; visualization, A.M.; supervision, P.C.; funding acquisition, P.C. All authors have read and agreed to the published version of the manuscript.}
+
+\funding{This research was supported by the NASA Physical Oceanography Program (Grant NNX16AI24G) and by NOPP funding (Grant 80NSSC18K0837). Partial salary support for P.~Cornillon was provided by the State of Rhode Island.}
+
+\acknowledgments{{\amsre} data were produced by Remote Sensing Systems (RSS) and sponsored by the NASA AMSR-E Science Team; data were acquired from the PO.DAAC server at \url{https://podaac.jpl.nasa.gov}. {\modis} data were produced by the NASA Ocean Biology Processing Group and acquired from \url{http://oceancolor.gsfc.nasa.gov}. The in-situ matchup data were obtained from the NOAA in-situ SST Quality Monitor (iQuam) v2.10 at \url{https://www.star.nesdis.noaa.gov/pub/sod/sst/iquam/v2.10/}. We thank the High Performance Research Computing facility at the University of Rhode Island.}
+
+\conflictofinterests{The authors declare no conflict of interest.}
+
+% ===== sections/10_acronyms.tex =====
+% 10_acronyms.tex
+% Acronym list — trimmed to those actually used in this manuscript.
+% Loaded by the `acronym` package with [printonlyused], so unused entries
+% are silently suppressed in the rendered output. Kept here are the
+% acronyms referenced from the section text and from preamble macros.
+
+{\begin{acronym}[GHRSSTAA]
+\setlength{\itemsep}{4pt}
+\parskip 4pt
+
+% --- Instruments ---
+\acro{AATSR}{Advanced Along Track Scanning Radiometer}
+\acro{AMSR-E}{Advanced Microwave Scanning Radiometer-{EOS}}
+\acro{AMSR2}{Advanced Microwave Scanning Radiometer 2}
+\acro{ATSR}{Along Track Scanning Radiometer}
+\acro{AVHRR}{Advanced Very High Resolution Radiometer}
+\acro{MODIS}{MODerate-resolution Imaging Spectroradiometer}
+\acro{M-AERI}{Marine-Atmospheric Emitted Radiance Interferometer}
+\acro{SEVIRI}{Spinning Enhanced Visible and InfraRed Imager}
+\acro{SLSTR}{Sea and Land Surface Temperature Radiometer}
+\acro{VIIRS}{Visible Infrared Imaging Radiometer Suite}
+
+% --- Quantities / products ---
+\acro{SST}{Sea Surface Temperature}
+\acro{NLSST}{Non-Linear Sea Surface Temperature algorithm}
+\acro{RFI}{Radio-Frequency Interference}
+\acro{TSG}{ThermoSalinoGraph}
+\acro{WS}{Wind Speed}
+\acro{WV}{Water Vapour}
+\acro{CLW}{Cloud Liquid Water}
+
+% --- Institutions / programmes ---
+\acro{GHRSST}{Group for High Resolution Sea Surface Temperature}
+\acro{GODAE}{Global Ocean Data Assimilation Experiment}
+\acro{GTS}{Global Telecommunication System}
+\acro{L2eqa}{L2 equal area}
+\acro{MR2019}{Modified Revision 2019}
+\acro{NASA}{National Aeronautics and Space Administration}
+\acro{NOAA}{National Oceanic and Atmospheric Administration}
+\acro{NESDIS}{National Environmental Satellite, Data, and Information Service}
+\acro{OBPG}{Ocean Biology Processing Group}
+\acro{R2019}{Revision 2019}
+\acro{RSS}{Remote Sensing Systems}
+\acro{STAR}{Center for Satellite Applications and Research}
+\acro{URI}{University of Rhode Island}
+
+% --- Metrology / methodology ---
+\acro{GUM}{Guide to the Expression of Uncertainty in Measurement}
+
+\end{acronym}
+}

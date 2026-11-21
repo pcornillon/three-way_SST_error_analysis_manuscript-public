@@ -1,0 +1,28 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+2002: kept 37190 after diurnal filter
+2003: kept 133027 after diurnal filter
+2004: kept 162001 after diurnal filter
+2005: kept 260356 after diurnal filter
+2006: kept 346330 after diurnal filter
+2007: kept 301668 after diurnal filter
+2008: kept 320349 after diurnal filter
+2009: kept 326968 after diurnal filter
+2010: kept 387001 after diurnal filter
+2011: kept 246482 after diurnal filter
+one row per satellite cell: 2521372 -> 716948 rows
+one row per buoy per orbit: 716948 -> 532641 rows
+
+--- Filter cascade, source pcmask1b (N ; manuscript v2 target) ---
+raw         75050376   77980509
+platform    44014350   45472832
+missingSST   7534587
+missingWS    7534587
+3x3valid     3279605
+diurnal      2521372    2959813
+onePerCell    716948
+onePerBuoy    532641
+iter3sig      524662    2892670   (8 iterations)
+
+Writing 524662 rows x 51 columns to:
+  /Users/petercornillon/Data/three-way/pcmask1b_derived/matchups_filtered_pcmask1b.parquet
+Done.

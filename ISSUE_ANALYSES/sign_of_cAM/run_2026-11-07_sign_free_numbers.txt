@@ -1,0 +1,13 @@
+pcmask1c, filtered: N 495187, 45641 orbits, 1000 orbit resamples (seed 1)
+  recov A  0.3171  orbit-boot SD 0.00053
+  recov M  0.2699  orbit-boot SD 0.00059
+  lower A  0.2415  orbit-boot SD 0.00064
+  lower M  0.1750  orbit-boot SD 0.00065
+  upper A  0.3933  orbit-boot SD 0.00060
+  upper M  0.3564  orbit-boot SD 0.00058
+  buoy up  0.3105  orbit-boot SD 0.00053
+
+night-time comparison rows (tab:aatsr_comparison):
+night, all       N  297618  recovered sigA 0.309  lower 0.232  upper sd(A-B) 0.387
+night, N of 35S  N  265337  recovered sigA 0.295  lower 0.214  upper sd(A-B) 0.368
+night, S of 35S  N   32281  recovered sigA 0.410  lower 0.373  upper sd(A-B) 0.520

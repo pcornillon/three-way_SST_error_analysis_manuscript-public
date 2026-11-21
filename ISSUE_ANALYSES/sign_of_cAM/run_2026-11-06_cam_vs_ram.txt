@@ -1,0 +1,12 @@
+pcmask1c: N 495187; recovered sigma A 0.3171, M 0.2699, buoy 0.2327 degC
+c_AM range: [-0.0422, 0.0542] degC^2 (r_AM = -1 and buoy variance = 0)
+sigma_A in [0.2415, 0.3933] = [a/sqrt(V_AM), sqrt(V_AB)]; sigma_M in [0.1750, 0.3564] = [m/sqrt(V_AM), sqrt(V_MB)]; sqrt(sigma_buoy^2 + sigma_delta^2) in [0, 0.3105] degC
+check: a/sqrt(V_AM) 0.2415, m/sqrt(V_AM) 0.1750, sqrt(V_AB) 0.3933, sqrt(V_MB) 0.3564
+largest r_AM with a non-negative buoy variance: 0.38 (c_AM = 0.0527 degC^2)
+r_AM -0.60: c_AM -0.0318 degC^2; implied sigma A 0.262, M 0.203, sqrt(buoy+delta) 0.293 degC
+r_AM -0.40: c_AM -0.0243 degC^2; implied sigma A 0.276, M 0.220, sqrt(buoy+delta) 0.280 degC
+r_AM -0.20: c_AM -0.0142 degC^2; implied sigma A 0.294, M 0.242, sqrt(buoy+delta) 0.262 degC
+r_AM +0.00: c_AM +0.0000 degC^2; implied sigma A 0.317, M 0.270, sqrt(buoy+delta) 0.233 degC
+r_AM +0.20: c_AM +0.0215 degC^2; implied sigma A 0.349, M 0.307, sqrt(buoy+delta) 0.181 degC
+r_AM +0.39: c_AM +0.0550 degC^2; implied sigma A 0.394, M 0.358, sqrt(buoy+delta) 0.000 degC
+wrote ISSUE_ANALYSES/sign_of_cAM/figures/cam_vs_ram.pdf

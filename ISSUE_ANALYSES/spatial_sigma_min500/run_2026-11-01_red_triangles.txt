@@ -1,0 +1,42 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+cells with N >= 200: 2596 (of 3680 occupied); matchups in them 2393041 of 2484326
+cells with a NaN (negative-variance) sigma: A 0  M 42  B 24
+median cell sigma: A 0.304  M 0.231  B 0.216
+cells flagged (95% half-width > 0.050 or undefined): A 42  M 275  B 177
+[Warning: Vectorized content might take a long time to create, or it might
+contain unexpected results. Set 'ContentType' to 'image' for better
+performance. <a href="matlab:warning('off',
+'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see this
+message again.] 
+wrote ISSUE_ANALYSES/spatial_sigma_min500/spatial_sigma.pdf
+panel 1: flagged 42; poleward 30: 81% (all shown 44%); poleward 40: 74% (all 26%)
+panel 2: flagged 275; poleward 30: 92% (all shown 43%); poleward 40: 74% (all 25%)
+panel 3: flagged 177; poleward 30: 58% (all shown 45%); poleward 40: 51% (all 26%)
+month x lat bins: 2452 occupied, 2012 with N >= 200 (2442682 matchups of 2484326)
+bins flagged (95% half-width > 0.050 or undefined): A 26  M 200  B 112
+wrote ISSUE_ANALYSES/spatial_sigma_min500/hovmoller.pdf
+Hovmoller flags: 26 200 112
+band        N_DJF  N_JJA | A: DJF  JJA  win-sum | M: DJF  JJA  win-sum
+ -70.. -60    1451     177 | 0.445 0.384 -0.060 | 0.148 0.231 +0.083
+ -60.. -50   18748    9705 | 0.397 0.435 +0.038 | 0.174 0.264 +0.090
+ -50.. -40   44000   23655 | 0.413 0.445 +0.032 | 0.170 0.205 +0.036
+ -40.. -35   33965   18886 | 0.375 0.395 +0.020 | 0.210 0.192 -0.018
+ -35.. -30   53139   25886 | 0.314 0.366 +0.052 | 0.224 0.193 -0.031
+ -30.. -25   53061   30255 | 0.275 0.330 +0.055 | 0.221 0.216 -0.004
+ -25.. -20   35725   24067 | 0.274 0.298 +0.024 | 0.217 0.212 -0.004
+ -20.. -15   25500   19644 | 0.273 0.289 +0.015 | 0.293 0.253 -0.041
+ -15.. -10   22117   24990 | 0.256 0.285 +0.029 | 0.292 0.256 -0.037
+ -10..  -5   38754   41091 | 0.253 0.272 +0.019 | 0.296 0.229 -0.067
+  -5..   0   37603   54011 | 0.260 0.273 +0.013 | 0.310 0.260 -0.050
+   0..   5   27548   35876 | 0.271 0.281 -0.010 | 0.358 0.302 +0.056
+   5..  10   31705   21421 | 0.284 0.260 +0.024 | 0.305 0.318 -0.013
+  10..  15   41877   19535 | 0.274 0.238 +0.036 | 0.259 0.372 -0.113
+  15..  20   37415   24244 | 0.274 0.244 +0.030 | 0.248 0.360 -0.112
+  20..  25   37551   42919 | 0.289 0.246 +0.043 | 0.236 0.337 -0.101
+  25..  30   33517   60905 | 0.335 0.265 +0.070 | 0.248 0.296 -0.047
+  30..  35   25523   61325 | 0.394 0.292 +0.102 | 0.248 0.278 -0.030
+  35..  40   11815   43047 | 0.422 0.321 +0.100 | 0.228 0.286 -0.058
+  40..  50   14217   28768 | 0.448 0.353 +0.095 | 0.206 0.283 -0.077
+  50..  60    5094    7793 | 0.497 0.369 +0.127 | 0.188 0.259 -0.071
+  60..  70    2936    7329 | 0.526 0.383 +0.143 | 0.197 0.213 -0.016
+  70..  80    2882    9877 | 0.533 0.345 +0.188 | 0.118 0.244 -0.127

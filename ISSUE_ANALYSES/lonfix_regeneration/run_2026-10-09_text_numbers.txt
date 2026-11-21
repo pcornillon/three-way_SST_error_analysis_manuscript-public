@@ -1,0 +1,132 @@
+
+#### TABLE 3
+build_preclip_matchups: loaded cache (3012727 rows) from /Users/petercornillon/Data/three-way/lonfix_derived/matchups_preclip_lonfix.parquet
+
+Global iterative-3sigma clip converged in 13 iterations; kept 2948911 of 3012727.
+
+=== Table 2 replication (MATLAB vs manuscript) ===
+Column      | sigma_AMSR-E     | sigma_MODIS      | sigma_buoy       | N           
+------------------------------------------------------------------------------------
+Iter3s-All  |  0.370 (0.374)  |  0.270 (0.270)  |  0.243 (0.243)  |  2948911 ( 2892670)
+Iter3s-Day  |  0.403 (0.407)  |  0.259 (0.260)  |  0.248 (0.249)  |  1209518 ( 1167000)
+Iter3s-Ngt  |  0.345 (0.349)  |  0.278 (0.278)  |  0.236 (0.236)  |  1739393 ( 1725000)
+Unclipped   |  0.444 (0.471)  |  0.312 (0.312)  |  0.235 (0.235)  |  3012727 ( 2959813)
+MAD-based   |  0.360 (0.363)  |  0.266 (0.269)  |  0.174 (0.169)  |  3012727 ( 2959813)
+Gentemann   |    NaN (0.280)  |    NaN (0.380)  |    NaN (0.200)  |      NaN (  178353)
+------------------------------------------------------------------------------------
+(each cell: MATLAB (manuscript);  Gentemann column is literature, not recomputed)
+
+#### FILTER CASCADE
+     dataDir: '/Users/petercornillon/Data/three-way/PCC-matchups_natural_lonfix'
+      outDir: '/Users/petercornillon/Data/three-way/lonfix_derived'
+         tag: '_lonfix'
+    amsreCol: 'L2eqa_AMSR_E_SST'
+    dropCols: {'regridded_sst_9x9'  'SST_In_9x9'}
+      period: [2002 9 2011 8]
+      matDir: '/Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/lonfix'
+        name: 'lonfix'
+     derived: @(kind)fullfile(outDir,sprintf('matchups_%s%s.parquet',kind,tag))
+
+
+#### TEXT NUMBERS
+generation lonfix
+study period 2002-09 to 2011-08 (D66)
+
+#### platform
+type          N    sd(A-B)  sd(M-B)  | clipped within type: sd(A-B)  sd(M-B)
+   1     365947     1.110    0.778  |                      0.896    0.767
+   2    2700766     0.517    0.395  |                      0.455    0.367
+   3     311961     0.322    0.354  |                      0.313    0.324
+   4     574266     1.061    0.598  |                      0.768    0.584
+   5      28607     0.550    0.413  |                      0.478    0.384
+   7     298388     0.685    0.351  |                      0.583    0.345
+TIME platform 3.5 min
+
+#### unique
+raw:      75050376 rows, 64253118 buoy observations, 1.1680 per observation, 13.75 % on >1 orbit
+filtered: 2948911 rows, 2934784 buoy observations, 1.0048 per observation, 0.41 % on >1 orbit
+TIME unique 4.7 min
+
+#### bootstrap
+B = 1000, N = 2948911
+95% CI width: A 0.0009  M 0.0009  B 0.0010 degC (bootstrap sd 0.0002 0.0002 0.0003)
+TIME bootstrap 1.0 min
+
+#### bounds
+recovered sigma A 0.3702  M 0.2696  B 0.2429;  sd(A-B) 0.4427  sd(M-B) 0.3629
+c <= 0.0590 degC^2: sigma_A <= 0.4427  sigma_M <= 0.3629  r_AM <= 0.3672
+buoy 0.15 degC: c <= 0.0365: sigma_A <= 0.4165  sigma_M <= 0.3304  r_AM <= 0.2651
+TIME bounds 0.0 min
+
+#### lenient
+NaN <= 0: pre-clip 3012727, post-clip 2948911 (13 iterations); sigma 0.3702  0.2696  0.2429
+NaN <= 4: pre-clip 5451569, post-clip 5338202 (9 iterations); sigma 0.3798  0.2810  0.2458
+TIME lenient 0.0 min
+
+#### spread
+R1:  145 bins, per-bin sigma(A-B) 0.000-0.768, sd 0.1032
+R2:  210 bins, per-bin sigma(A-B) 0.266-0.408, sd 0.0309
+R3:  431 bins, per-bin sigma(A-B) 0.060-0.823, sd 0.0981
+R4:  187 bins, per-bin sigma(A-B) 0.285-0.474, sd 0.0395
+R5:   72 bins, per-bin sigma(A-B) 0.136-0.735, sd 0.0897
+R6:   94 bins, per-bin sigma(A-B) 0.042-0.906, sd 0.1130
+years 2002-2011, bins with >= 10 matchups: 1139 (1139 inside a region)
+mean within-region sd 0.0791   whole occupied grid sd 0.1182   R3 0.060-0.823
+TIME spread 0.0 min
+
+#### windmatch
+60S-10S: 1117556 matchups; R6 holds 17.4 % of them (41.3 % of daytime; 23.5 % of those >= 6 m/s)
+mean wind day - night: 2.18 m/s overall, 2.15 m/s averaged over the 12 monthly differences
+TIME windmatch 0.0 min
+
+#### WIND MATCHED
+
+=== Day/night at matched wind speed, -60 to -10 ===
+1117556 matchups in band with a wind retrieval
+
+(1) mean AMSR-E wind speed [m/s] by month
+    month:      1      2      3      4      5      6      7      8      9     10     11     12
+    day  raw    8.38   8.38   8.61   8.75   9.04   9.20   9.25   9.08   8.99   8.72   8.49   8.32
+    night raw   6.08   6.08   6.27   6.53   6.72   7.10   7.40   7.16   7.10   6.66   6.35   6.01
+    day  >=6    8.38   8.38   8.61   8.75   9.04   9.20   9.25   9.08   8.99   8.72   8.49   8.32
+    night>=6    8.29   8.33   8.47   8.61   8.84   9.02   9.19   9.00   8.92   8.69   8.49   8.28
+
+    fraction of raw matchups below the 6 m/s floor:  day 0.000   night 0.450
+
+(2) sigma_AMSR-E in wind bins, both branches floored at 6 m/s  [THE TEST]
+    wind bin        N_day    N_night   sig_day  sig_night   day-night
+       6-8    m/s    215156    166004    0.412     0.345     +0.067   | dayNoR6 0.359 (n=140632)  gap +0.014  R6 share 79%
+       8-10   m/s    155141    118284    0.464     0.385     +0.079   | dayNoR6 0.392 (n=90429)  gap +0.007  R6 share 91%
+      10-12   m/s     68129     48602    0.530     0.418     +0.113   | dayNoR6 0.441 (n=32067)  gap +0.024  R6 share 79%
+      12-14   m/s     21999     14646    0.542     0.465     +0.077   | dayNoR6 0.454 (n=9385)  gap -0.010  R6 share 113%
+      14-20   m/s     10915      8091    0.567     0.523     +0.044   | dayNoR6 0.492 (n=4231)  gap -0.031  R6 share 171%
+
+(3) seasonal amplitude of sigma_AMSR-E, both branches floored at 6 m/s
+    subset          1      2      3      4      5      6      7      8      9     10     11     12    amplitude
+    day  >=6    0.391  0.410  0.454  0.481  0.525  0.536  0.536  0.512  0.460  0.423  0.398  0.377    0.159
+    night>=6    0.360  0.350  0.365  0.373  0.403  0.399  0.404  0.405  0.391  0.377  0.372  0.363    0.055
+
+Saved: /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/lonfix/wind_matched_day_night.mat
+
+
+#### DT3x3
+build_preclip_matchups: loaded cache (3012727 rows) from /Users/petercornillon/Data/three-way/lonfix_derived/matchups_preclip_lonfix.parquet
+
+modis_3x3_range_hist: N = 2948911 (post-clip table)
+  mean 0.4458   median 0.3500   sd 0.3539   min 0.015   max 11.225 degC
+  dT3x3 is quantized at 0.005 degC (all values are exact multiples)
+
+  percentiles of max-min over the 3x3 (degC)
+          1       5      10      25      50      75      90      95      99    99.9
+      0.080   0.120   0.155   0.230   0.350   0.550   0.830   1.075   1.765   3.340
+
+  fraction of the table below a homogeneity cut
+    dT3x3 <    0.10    0.15    0.20    0.25    0.30    0.40    0.50    0.75    1.00
+    frac      0.025   0.092   0.192   0.292   0.400   0.578   0.701   0.870   0.939
+    N         73121  272356  565507  861077 1178479 1704516 2067346 2566559 2767702
+
+  equal-count decile edges for the binned three-way analysis:
+    0.0000 0.1550 0.2050 0.2500 0.3000 0.3500 0.4150 0.4950 0.6150 0.8300 Inf
+
+  wrote ISSUE_ANALYSES/lonfix_regeneration/figures/modis_3x3_range_hist.pdf
+  saved to /Users/petercornillon/Dropbox/Data/MODIS_L2/three-way-analysis/lonfix/modis_3x3_range.mat

@@ -1,0 +1,12 @@
+swath side: 19447 day orbits usable; d(lon)/d(col) > 0 in 2.2 %, median -0.1024 deg/px
+matchups with all of A, B, Mc, Me finite: 2484326; of those, 1 km M1 not finite: 15
+
+-- all filtered matchups: pooled sigma A / M / B, convolved | L2eqa | 1 km; sigma_M min-max over column bins
+70°S–40°S N  191228 | conv 0.4265 0.1836 0.3099 | L2eqa 0.4824 0.2074 0.2128 | 1km 0.4965 0.2328 0.1772 | sigM conv 0.1542-0.2227 L2eqa 0.1754-0.2560 1km 0.2115-0.2836
+40°S–15°S N  607625 | conv 0.3229 0.2261 0.2404 | L2eqa 0.3575 0.2572 0.1851 | 1km 0.3671 0.2995 0.1653 | sigM conv 0.1872-0.3223 L2eqa 0.2150-0.3618 1km 0.2586-0.3913
+15°S–15°N N  779522 | conv 0.2697 0.3004 0.1435 | L2eqa 0.2755 0.3323 0.1321 | 1km 0.2773 0.3769 0.1283 | sigM conv 0.2676-0.3919 L2eqa 0.2903-0.4374 1km 0.3355-0.4753
+15°N–40°N N  742334 | conv 0.3018 0.2851 0.2509 | L2eqa 0.3342 0.3165 0.2057 | 1km 0.3434 0.3566 0.1898 | sigM conv 0.2428-0.3844 L2eqa 0.2701-0.4194 1km 0.3136-0.4535
+40°N–80°N N  163602 | conv 0.4185 0.2512 0.3285 | L2eqa 0.4765 0.2841 0.2367 | 1km 0.4922 0.3088 0.2021 | sigM conv 0.2064-0.2972 L2eqa 0.2373-0.3244 1km 0.2700-0.3504
+largest per-bin sigma A / M / B over all regions and fields: 0.5253 0.4753 0.3747 (axis top 0.6)
+wrote /private/tmp/claude-502/-Users-petercornillon-Git-Repos-three-way-SST-error-analysis-manuscript/fc6f349a-05b2-45a1-a413-61942b8e6235/scratchpad/t54/b/appendix_region_sigma_profiles.pdf
+wrote LATEX/figures/latband_sigma_across_track.pdf

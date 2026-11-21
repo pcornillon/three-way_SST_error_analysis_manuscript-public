@@ -1,0 +1,4 @@
+    {'orbit_number'}    {'buoy_time_unix'}    {'buoy_lat'}    {'buoy_lon'}
+
+preclip 502719, cloudbin 0-NaN 502719, identical rows: 1
+Elapsed time is 5.264966 seconds.

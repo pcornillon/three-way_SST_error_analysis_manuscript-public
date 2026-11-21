@@ -1,0 +1,18 @@
+6122354 matchups in 46006 orbits; budget 9.00 h, cap 20 orbits
+    10 orbits,     219 s, 21.89 s per orbit (wall)
+    20 orbits,     271 s, 13.53 s per orbit (wall)
+done: 20 orbits, 2747 matchups, 271 s
+per-orbit s: median 4.81 max 8.63
+rows 2747, ffp finite 2747; conv check: n 2505, median |d| 0.0164, 90% 0.0553, corr 1.0000
+    nnan      ffp       fnanfp       conv     convchk
+    ____    _______    _________    ______    _______
+
+     0      0.29757    0.0089341    27.494    27.507 
+     6      0.94651      0.45941    11.011    11.004 
+     4      0.95981      0.59393    14.242    14.196 
+     3      0.81467      0.46739    25.162    25.146 
+     7      0.96699      0.59969    26.841    26.842 
+     3       0.7343      0.36146    25.738    25.731 
+     7      0.89492      0.60823    29.054    29.046 
+     9      0.97876      0.78423    10.003       NaN 
+

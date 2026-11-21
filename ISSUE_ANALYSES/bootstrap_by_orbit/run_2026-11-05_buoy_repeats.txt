@@ -1,0 +1,40 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+7250644 within-orbit pairs; same platform type 6396766
+  buoy separation <  5 km: simultaneous reports   2008 pairs | distinct report times  151004 pairs
+  buoy separation < 10 km: simultaneous reports   3085 pairs | distinct report times  211618 pairs
+  buoy separation < 20 km: simultaneous reports   4681 pairs | distinct report times  238631 pairs
+  buoy separation < 40 km: simultaneous reports   7816 pairs | distinct report times  251122 pairs
+  distinct-time pairs with buoy separation < 20 km: dt (h) p10/50/90 0.87 1.75 3.00
+
+=== link rule: speed <= 1 m/s (+2 km) ===
+linked pairs 199631 (involving 339702 matchups); implied drift speed m/s p10/50/90 0.23 0.54 1.11
+L2eqa cell separation of linked pairs (km) p10/50/90 9.8 10.1 14.0; buoy separation p50 3.3
+background (different buoys expected to pass): ~21460 pairs (10.7% of linked); ratio 7.6
+groups: 525043 (one buoy in one pass); size 1: 366624, 2: 137006, 3: 20036, >=4: 1377
+
+--- one per buoy per orbit (1 m/s): 525043 matchups kept (74.3%)
+    sigma A/M/B 0.3184 0.2714 0.2352 | orbit-boot SD 0.0006 0.0006 0.0008 | matchup-boot SD 0.0005 0.0005 0.0006
+    map 5x5                bins N>=200:  770 ( 472307 matchups)  N>=500:  351
+    Hovmoller 5deg x 3mo   bins N>=200:  696 ( 500362 matchups)  N>=500:  480
+    band x season          bins N>=200:   90 ( 524969 matchups)  N>=500:   85
+    SST x wind             bins N>=200:  109 ( 522096 matchups)  N>=500:   85
+
+=== link rule: speed <= 2 m/s (+2 km) ===
+linked pairs 226418 (involving 372892 matchups); implied drift speed m/s p10/50/90 0.24 0.60 1.56
+L2eqa cell separation of linked pairs (km) p10/50/90 9.8 10.1 14.4; buoy separation p50 3.6
+background (different buoys expected to pass): ~30027 pairs (13.3% of linked); ratio 7.6
+groups: 505154 (one buoy in one pass); size 1: 333434, 2: 145358, 3: 23815, >=4: 2547
+
+--- one per buoy per orbit (2 m/s): 505154 matchups kept (71.5%)
+    sigma A/M/B 0.3181 0.2713 0.2331 | orbit-boot SD 0.0006 0.0006 0.0007 | matchup-boot SD 0.0004 0.0005 0.0006
+    map 5x5                bins N>=200:  751 ( 450840 matchups)  N>=500:  333
+    Hovmoller 5deg x 3mo   bins N>=200:  686 ( 479651 matchups)  N>=500:  461
+    band x season          bins N>=200:   90 ( 505083 matchups)  N>=500:   85
+    SST x wind             bins N>=200:  107 ( 501954 matchups)  N>=500:   84
+
+--- all matchups: 706326 matchups kept (100.0%)
+    sigma A/M/B 0.3197 0.2680 0.2391 | orbit-boot SD 0.0006 0.0006 0.0008 | matchup-boot SD 0.0004 0.0004 0.0005
+    map 5x5                bins N>=200:  911 ( 666635 matchups)  N>=500:  493
+    Hovmoller 5deg x 3mo   bins N>=200:  757 ( 686228 matchups)  N>=500:  567
+    band x season          bins N>=200:   90 ( 706208 matchups)  N>=500:   87
+    SST x wind             bins N>=200:  114 ( 703448 matchups)  N>=500:   93

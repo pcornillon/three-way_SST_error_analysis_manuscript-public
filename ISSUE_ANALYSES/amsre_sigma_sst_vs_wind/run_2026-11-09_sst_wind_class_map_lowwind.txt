@@ -1,0 +1,5 @@
+generation pcmask1c: 495187 matchups
+SST > 25, ws < 4               N = 34916
+10 < SST < 14, ws < 4          N = 1932
+SST < 10, ws < 4               N = 2758
+wrote ISSUE_ANALYSES/amsre_sigma_sst_vs_wind/sst_wind_class_map_lowwind.png

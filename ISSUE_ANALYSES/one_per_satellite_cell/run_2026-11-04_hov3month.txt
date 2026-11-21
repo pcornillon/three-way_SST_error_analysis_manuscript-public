@@ -1,0 +1,2 @@
+month x lat bins: 1651 occupied, 1081 with N >= 200 (659103 matchups of 706326)
+wrote ISSUE_ANALYSES/one_per_satellite_cell/figures/hov_3month/hovmoller_zonal.pdf

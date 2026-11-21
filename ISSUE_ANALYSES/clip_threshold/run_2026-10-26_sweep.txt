@@ -1,0 +1,7 @@
+unclipped: N 2521372 sigA 0.3411 sigM 0.3169 sigB 0.2244
+clip 1.5: N 212 (removed 99.99%), sigA NaN sigM 0.0005 sigB 0.2486 | corr(A-B,M-B) 1.000
+clip 2.0: N 2061287 (removed 18.25%), sigA 0.2235 sigM 0.1783 sigB 0.2599 | corr(A-B,M-B) 0.625
+clip 2.5: N 2419401 (removed 4.04%), sigA 0.2974 sigM 0.2441 sigB 0.2398 | corr(A-B,M-B) 0.440
+clip 3.0: N 2484326 (removed 1.47%), sigA 0.3206 sigM 0.2685 sigB 0.2323 | corr(A-B,M-B) 0.384
+clip 3.5: N 2503813 (removed 0.70%), sigA 0.3301 sigM 0.2811 sigB 0.2292 | corr(A-B,M-B) 0.360
+clip 4.0: N 2512305 (removed 0.36%), sigA 0.3353 sigM 0.2898 sigB 0.2272 | corr(A-B,M-B) 0.346

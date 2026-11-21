@@ -1,0 +1,9 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+cells with N >= 500: 1409 (of 7818 occupied); matchups in them 1372576 of 2484326
+cells with a NaN (negative-variance) sigma: A 0  M 5  B 4
+median cell sigma: A 0.278  M 0.246  B 0.195
+wrote ISSUE_ANALYSES/spatial_sigma_min500/spatial_sigma.pdf
+cells with N >= 100: 5452 (of 7818 occupied); matchups in them 2377155 of 2484326
+cells with a NaN (negative-variance) sigma: A 2  M 197  B 137
+median cell sigma: A 0.299  M 0.232  B 0.209
+wrote /private/tmp/claude-502/-Users-petercornillon-Git-Repos-three-way-SST-error-analysis-manuscript/213efd0e-21a7-432b-ac8c-c21b4e2a032f/scratchpad/spatial_sigma.pdf

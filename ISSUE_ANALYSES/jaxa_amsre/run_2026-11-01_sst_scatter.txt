@@ -1,0 +1,8 @@
+jaxa pre-clip rows: 2598959
+all   N 2378981  RSS +22.681 +/- 6.542  JAXA +22.765 +/- 6.531  r 0.999  JAXA-RSS +0.084, SD 0.343, robust SD 0.320
+day   N 940236  RSS +22.433 +/- 6.625  JAXA +22.520 +/- 6.593  r 0.999  JAXA-RSS +0.087, SD 0.354, robust SD 0.327
+night N 1438745  RSS +22.843 +/- 6.483  JAXA +22.924 +/- 6.486  r 0.999  JAXA-RSS +0.081, SD 0.336, robust SD 0.316
+least squares, JAXA on RSS: slope 0.997, intercept +0.153
+  RSS on JAXA, as dy/dx: slope 1.000;  major axis: slope 0.998
+outside [-2 32] degC on either axis: 56 (0.002%)
+Saved ISSUE_ANALYSES/jaxa_amsre/figures/jaxa_vs_rss_sst.pdf and .png

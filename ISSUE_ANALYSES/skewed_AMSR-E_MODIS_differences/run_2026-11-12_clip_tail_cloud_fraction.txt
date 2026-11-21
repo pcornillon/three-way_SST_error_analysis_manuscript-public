@@ -1,0 +1,20 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+pre-clip 502719, post-clip 495187, matched as kept 495187, clipped 7532 (1.50 %)
+wrote ISSUE_ANALYSES/skewed_AMSR-E_MODIS_differences/figures/clip_tail_cloud_fraction.pdf
+
+measure    set              N     mean   median      p90    f=0 %    f>0.2 %
+3x3 neighbourhood kept        495187    0.382    0.377    0.768     11.4       67.7
+3x3 neighbourhood removed       7532    0.434    0.445    0.854     12.4       70.3
+centre cell kept        495187    0.346    0.247    0.886     33.4       52.9
+centre cell removed       7532    0.399    0.343    0.927     30.1       58.0
+
+fraction removed by the clip, by bin of f3x3 (pre-clip quantile edges)
+  f3x3 0.000-0.072  N  100508  removed 1.46 %  sd(A-M) of kept 0.425
+  f3x3 0.072-0.176  N   50276  removed 1.22 %  sd(A-M) of kept 0.412
+  f3x3 0.176-0.279  N   50301  removed 1.31 %  sd(A-M) of kept 0.414
+  f3x3 0.279-0.378  N   50232  removed 1.25 %  sd(A-M) of kept 0.410
+  f3x3 0.378-0.473  N   50257  removed 1.17 %  sd(A-M) of kept 0.409
+  f3x3 0.473-0.567  N   50329  removed 1.36 %  sd(A-M) of kept 0.405
+  f3x3 0.567-0.663  N   50229  removed 1.36 %  sd(A-M) of kept 0.405
+  f3x3 0.663-0.769  N   50285  removed 1.58 %  sd(A-M) of kept 0.405
+  f3x3 0.769-0.988  N   50302  removed 2.82 %  sd(A-M) of kept 0.413

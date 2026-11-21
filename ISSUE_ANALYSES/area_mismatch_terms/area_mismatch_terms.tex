@@ -1,0 +1,137 @@
+% Area-mismatch terms in the three-way solution (LOG.md P807-P809, 2026-11-09).
+% P809: mu -> delta_AM, delta -> delta_AB (Peter: mu reads as a mean).
+% Notation follows LATEX/sections/06_methodology.tex, Equations eq:tc_model, eq:pair_var,
+% eq:tc_solution and eq:tc_bias. Build: pdflatex area_mismatch_terms
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\newcommand{\amsre}{\mbox{AMSR-E}}
+\newcommand{\modis}{\mbox{MODIS}}
+\newcommand{\sA}{\sigma_{\scriptsize\amsre}}
+\newcommand{\sM}{\sigma_{\scriptsize\modis}}
+\newcommand{\sB}{\sigma_{\scriptsize{buoy}}}
+\newcommand{\hA}{\hat{\sigma}_{\scriptsize\amsre}}
+\newcommand{\hM}{\hat{\sigma}_{\scriptsize\modis}}
+\newcommand{\hB}{\hat{\sigma}_{\scriptsize{buoy}}}
+\newcommand{\eA}{\epsilon^{\scriptsize\amsre}_{j}}
+\newcommand{\eM}{\epsilon^{\scriptsize\modis}_{j}}
+\newcommand{\eB}{\epsilon^{\scriptsize{buoy}}_{j}}
+\title{Area-mismatch terms in the three-way solution}
+\date{2026-11-09}
+\begin{document}
+\maketitle
+
+\section{How convolved \modis\ is formed}
+
+From \texttt{Main\_Programs/convolve\_MODIS/process\_orbit.m} in the \texttt{MODIS\_L2} repository:
+each convolved \modis\ value is a weighted mean, with the \amsre\ footprint weights, over the L2eqa
+\modis\ cells of the footprint window, about $75\times 43$\,km, or roughly $8\times 5$ cells.
+Invalid cells are left out and the weights renormalised over the valid ones; the value is set to
+NaN unless at least 30\,\% of the window's cells are valid. When cells are invalid, convolved \modis\
+therefore represents only the valid part of the footprint.
+
+\section{The model with two area terms}
+
+As in the paper, $T_j$ is the true SST averaged over the \amsre\ footprint. To the model of the
+paper (Equation~(3)) we add $\delta_{AM,j}$, the difference between the true SST over the area that
+convolved \modis\ actually represents and $T_j$:
+\begin{equation}
+\begin{aligned}
+A_{j} & = T_{j} + d_{\scriptsize\amsre} + \eA, \\
+M_{j} & = T_{j} + \delta_{AM,j} + d_{\scriptsize\modis} + \eM, \\
+B_{j} & = T_{j} + \delta_{AB,j} + d_{\scriptsize{buoy}} + \eB.
+\end{aligned}
+\end{equation}
+$\delta_{AB,j}$ is the paper's $\delta_{j}$, and $\sigma_{\delta_{AB}}^{2}$ its $\sigma_{\delta}^{2}$. In
+each subscript the first letter names the reference area, the \amsre\ footprint, and the second the
+source whose area differs from it. $\delta_{AM,j} = 0$ when the whole footprint window is valid. The means of $\delta_{AM,j}$ and $\delta_{AB,j}$ are
+absorbed into the offsets $d$; their variances are $\sigma_{\delta_{AM}}^{2}$ and $\sigma_{\delta_{AB}}^{2}$, and
+their covariance is
+\begin{equation}
+c_{\delta_{AM}\delta_{AB}} = \mathrm{Cov}(\delta_{AM}, \delta_{AB}).
+\end{equation}
+The error terms are uncorrelated with $T_j$, $\delta_{AM,j}$ and $\delta_{AB,j}$, and $c_{AB} = c_{MB} = 0$, as in
+the paper; $c_{AM} = \mathrm{Cov}(\epsilon^{\scriptsize\amsre}, \epsilon^{\scriptsize\modis})$ is kept.
+
+\section{The pairwise differences and their variances}
+
+Dropping the offsets, which do not affect variances,
+\begin{equation}
+\begin{aligned}
+A_j - M_j & = \eA - \eM - \delta_{AM,j}, \\
+A_j - B_j & = \eA - \eB - \delta_{AB,j}, \\
+M_j - B_j & = \eM - \eB + \delta_{AM,j} - \delta_{AB,j},
+\end{aligned}
+\end{equation}
+so $\delta_{AM,j}$ appears in $A-M$ and $M-B$ but not in $A-B$, and $\delta_{AB,j}$ in $A-B$ and $M-B$ but not in
+$A-M$. The variances, the counterpart of the paper's Equation~(4), are
+\begin{equation}
+\begin{aligned}
+V_{AM} & = \sA^{2} + \sM^{2} + \sigma_{\delta_{AM}}^{2} - 2c_{AM}, \\
+V_{AB} & = \sA^{2} + \sB^{2} + \sigma_{\delta_{AB}}^{2}, \\
+V_{MB} & = \sM^{2} + \sB^{2} + \sigma_{\delta_{AM}}^{2} + \sigma_{\delta_{AB}}^{2} - 2c_{\delta_{AM}\delta_{AB}}.
+\end{aligned}
+\end{equation}
+
+\section{What the three-way solution returns}
+
+The estimates are those of the paper's Equation~(5):
+\begin{equation}
+\begin{aligned}
+\hA^{2} & = \tfrac{1}{2}(V_{AM} + V_{AB} - V_{MB}), \\
+\hM^{2} & = \tfrac{1}{2}(V_{AM} + V_{MB} - V_{AB}), \\
+\hB^{2} & = \tfrac{1}{2}(V_{AB} + V_{MB} - V_{AM}).
+\end{aligned}
+\end{equation}
+Substituting the variances above gives, in place of the paper's Equation~(6),
+\begin{equation}
+\boxed{
+\begin{aligned}
+\hA^{2} & = \sA^{2} & & - c_{AM} + c_{\delta_{AM}\delta_{AB}}, \\
+\hM^{2} & = \sM^{2} + \sigma_{\delta_{AM}}^{2} & & - c_{AM} - c_{\delta_{AM}\delta_{AB}}, \\
+\hB^{2} & = \sB^{2} + \sigma_{\delta_{AB}}^{2} & & + c_{AM} - c_{\delta_{AM}\delta_{AB}}.
+\end{aligned}}
+\end{equation}
+For example, for \amsre:
+$V_{AM} + V_{AB} - V_{MB} = 2\sA^{2} - 2c_{AM} + 2c_{\delta_{AM}\delta_{AB}}$.
+
+\paragraph{Reading.}
+$\sigma_{\delta_{AM}}^{2}$ goes entirely to \modis\ and $\sigma_{\delta_{AB}}^{2}$ entirely to the buoy. The cross
+term $c_{\delta_{AM}\delta_{AB}}$ is added to \amsre\ and subtracted from \modis\ and the buoy. When $\delta_{AM,j} = 0$,
+$\sigma_{\delta_{AM}}^{2} = c_{\delta_{AM}\delta_{AB}} = 0$ and the result reduces to the paper's Equation~(6). The sign of
+$c_{\delta_{AM}\delta_{AB}}$ has not been worked out; it depends on where the buoy lies relative to the invalid
+cells.
+
+\section{Where each process lands}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Process & Term & Effect on the estimates \\
+\midrule
+cloud contamination missed by the \modis\ mask & in $\eM$ & raises $\hM$ only \\
+partial coverage of the footprint window & $\sigma_{\delta_{AM}}^{2}$ & raises $\hM$ only \\
+buoy point vs footprint & $\sigma_{\delta_{AB}}^{2}$ & raises $\hB$ only \\
+error shared by \amsre\ and \modis, $c_{AM} > 0$ & $c_{AM}$ & lowers $\hA$ and $\hM$, raises $\hB$ \\
+correlation of $\delta_{AM}$ and $\delta_{AB}$, $c_{\delta_{AM}\delta_{AB}} > 0$ & $c_{\delta_{AM}\delta_{AB}}$ & raises $\hA$, lowers $\hM$ and $\hB$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The rise of $\hB$ with the NaN count}
+
+Neither missed cloud nor partial coverage enters $\hB^{2} = \sB^{2} + \sigma_{\delta_{AB}}^{2} + c_{AM} -
+c_{\delta_{AM}\delta_{AB}}$. A rise of $\hB$ with the number of invalid cells in the $3\times 3$ neighbourhood
+therefore needs $\sigma_{\delta_{AB}}^{2}$ to rise (the SST field more variable near cloud), $c_{AM}$ to
+rise (an error shared by the two satellite instruments near cloud), or $c_{\delta_{AM}\delta_{AB}}$ to fall. The
+NaN count measures cloud, not SST variability, and cannot separate these. The stratification on the
+spread of the nine L2eqa cell means is the direct evidence for the $\sigma_{\delta_{AB}}^{2}$ term.
+
+\section{The headline matchups}
+
+The $3\times 3$ all-valid screen covers only the central 30\,km of a footprint window about
+$75\times 43$\,km, so a matchup can pass it with invalid cells in the outer window and $\delta_{AM,j} \neq 0$.
+The effect is weaker there, because the footprint weights are smallest at the edges of the window.
+How often it happens is unmeasured.
+
+\end{document}

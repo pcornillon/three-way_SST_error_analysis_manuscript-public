@@ -1,0 +1,2 @@
+id,call,idea_c,work_c,significance,label,prompts,peter
+K05,approved,70,,,i1,"P431, P435, P439--P443, P493","I would raise the assistant's idea of the share to 70%. The main contribution was recognizing that we had not included the proximity_confidence flag in our analysis and on doing so it removed a lot of clearly bad AMSR-E values. It then did all of the reprocessing necessart to acquire the flag, apply it and carry the results through the system."

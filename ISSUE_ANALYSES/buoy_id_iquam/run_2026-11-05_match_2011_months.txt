@@ -1,0 +1,12 @@
+2011-01 rows (types 2,3)   585047 unmatched        0
+2011-02 rows (types 2,3)   525259 unmatched        0
+2011-03 rows (types 2,3)   568253 unmatched        0
+2011-04 rows (types 2,3)   420270 unmatched        0
+2011-05 rows (types 2,3)   578884 unmatched        0
+2011-06 rows (types 2,3)   504752 unmatched        0
+2011-07 rows (types 2,3)   490336 unmatched        0
+2011-08 rows (types 2,3)   497998 unmatched        0
+2011-09 rows (types 2,3)   520530 unmatched        0
+2011-10 rows (types 2,3)   288417 unmatched        0
+2011-11 rows (types 2,3)   275380 unmatched   275380
+2011-12 rows (types 2,3)   121447 unmatched   121447

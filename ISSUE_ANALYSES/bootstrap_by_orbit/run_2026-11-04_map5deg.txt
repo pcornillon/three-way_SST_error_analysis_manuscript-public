@@ -1,0 +1,5 @@
+cells with N >= 200: 1195 (of 1433 occupied); matchups in them 2469637 of 2484326
+cells with a NaN (negative-variance) sigma: A 0  M 12  B 7
+median cell sigma: A 0.317  M 0.229  B 0.221
+cells flagged (95% half-width > 0.050 or undefined): A 397  M 545  B 479
+wrote ISSUE_ANALYSES/bootstrap_by_orbit/test_5deg/spatial_sigma.pdf
