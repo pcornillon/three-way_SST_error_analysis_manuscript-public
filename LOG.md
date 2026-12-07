@@ -3396,3 +3396,249 @@ changed no file in any repo.
   → 28 rows kept, listed in `DOCS/public_release/RESULTS_ROWS.md`; 208 redact, 103 keep
 - ★ **P1104 (P27)** [`1857_cornillon-laptop`](SESSIONS/2026-11-14_1857_EST_cornillon-laptop.md) · 2026-11-21 17:02 EST · build and publish the public copy of the repo
   → `publish.sh` + `public_snapshot.py`; R061, R063 reworded; D98; `three-way_SST_error_analysis_manuscript-public` created
+- **P1105 (P28)** [`1857_cornillon-laptop`](SESSIONS/2026-11-14_1857_EST_cornillon-laptop.md) · 2026-11-21 17:13 EST · keep Arup's notebooks out of the public copy
+  → confirms D98 as published; no change
+
+## Co-author review (Brahim)
+
+- ★ **P1106 (P1)** [`1734_cornillon-laptop`](SESSIONS/2026-11-21_1734_EST_cornillon-laptop.md) · 2026-11-21 17:34 EST · assess Brahim's comments: clipped matchups, water vapour, σ trends
+  → value/effort assessment; no analysis run
+- ★ **P1107 (P2)** [`1734_cornillon-laptop`](SESSIONS/2026-11-21_1734_EST_cornillon-laptop.md) · 2026-11-21 18:19 EST · Gentemann vapour correction applied?; set up vapour extraction; trend lines; look at clipped matchups
+  → D99 (not applied, RSS or here); `extract_amsre_vapor.m`, #75 `blocked` on `satdat1`; §6.5 trend paragraph (`%P1107`), #76; `clipped_matchups_distribution.m`, #77 `done`: dust-season MODIS-cold hotspots, high-latitude AMSR-E-cold
+- ★ **P1108 (P3)** [`1734_cornillon-laptop`](SESSIONS/2026-11-21_1734_EST_cornillon-laptop.md) · 2026-11-22 15:21 EST · apply the Gentemann correction as a regridded column; prompt for `satdat1`; is there a v7.2?
+  → D100; `extract_amsre_vapor.m` + `add_vapor_to_matchups.m` tested on 2005; #75 still `blocked` on the `satdat1` run; clause held until numbers regenerate
+- **P1109 (P4)** [`1734_cornillon-laptop`](SESSIONS/2026-11-21_1734_EST_cornillon-laptop.md) · 2026-11-22 20:15 EST · run the vapour prompt from `MODIS_L2` or this repo?
+  → this repo: the scripts and the records are here
+- ★ **P1110 (P5)** [`1734_cornillon-laptop`](SESSIONS/2026-11-21_1734_EST_cornillon-laptop.md) · 2026-11-22 20:20 EST · rerun all numbers with the correction; new vs old headline table
+  → #78 `blocked` on #75's `satdat1` run; nothing run yet
+- ★ **P1111 (P1)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-22 20:57 EST · Task #75 — time the vapour extractor on the share, W = 14, 2008, 56 orbits
+  → 1.36 s/orbit wall (2.66 at 4 workers, 2005); checks pass; nothing written; #75 still `blocked` on `satdat1`
+- **P1112 (P29)** [`1857_cornillon-laptop`](SESSIONS/2026-11-14_1857_EST_cornillon-laptop.md) · 2026-11-22 21:16 EST · how many °C in the manuscript are water temperatures and how many are differences?
+  → 130 °C in the build: 7 water temperatures, 1 SST bin width, 122 differences; 13 K, all for published values; no earlier K recommendation found
+- **P1113 (P30)** [`1857_cornillon-laptop`](SESSIONS/2026-11-14_1857_EST_cornillon-laptop.md) · 2026-11-22 21:20 EST · does MDPI's instructions require K rather than °C?
+  → no: they ask only for SI units, and °C is an SI unit; the template says nothing about temperature
+- ★ **P1113 (P2)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-22 21:07 EST · Task #75 — orbits per 5 minutes by worker count
+  → sweep started, W = 1…15 odd, one year per W, writes nothing
+- ⚙ [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-22 21:20 EST · worker sweep finished
+  → 33 → 222 orbits/5 min from W = 1 to 11; 210 at W = 13; plateau ≈ 11–14 workers on the laptop
+- **P1114 (P31)** [`1857_cornillon-laptop`](SESSIONS/2026-11-14_1857_EST_cornillon-laptop.md) · 2026-11-22 21:23 EST · how many figures change if differences go to K?
+  → all 11 in the build (each rendered and read); only `sigma_sst_wind_map`'s Buoy SST axis stays °C
+- **P1115 (P3)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-22 21:30 EST · Task #75 — why laptop 18 h vs `satdat1` 32 h?
+  → both sums right; `satdat1` measured 2.38 s/orbit at 10 workers vs laptop 1.35 at 11 — `satdat1` is 1.76× slower per orbit; cause unmeasured
+- **P1116 (P32)** [`1857_cornillon-laptop`](SESSIONS/2026-11-14_1857_EST_cornillon-laptop.md) · 2026-11-22 21:31 EST · should differences go to K; what does the literature use?
+  → SST-error literature mostly uses K; recommended K for differences, °C for temperatures; awaiting Peter
+- ★ **P1117 (P4)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-22 21:34 EST · Task #75 — split the extraction between laptop and `satdat1`
+  → laptop running 2011 → 2006, 11 workers, from 02:35 UTC; `satdat1` to stop after 2005; #75 status updated
+- ★ **P1118 (P33)** [`1857_cornillon-laptop`](SESSIONS/2026-11-14_1857_EST_cornillon-laptop.md) · 2026-11-22 21:44 EST · switch differences and bin widths to K; water temperatures stay °C
+  → D101; 135 text instances to K (4 of them in the Highlights), 7 temperatures kept; all 11 figures redrawn, numbers unchanged; PDF 0 errors
+- ★ **P1119 (P34)** [`1857_cornillon-laptop`](SESSIONS/2026-11-14_1857_EST_cornillon-laptop.md) · 2026-11-22 22:25 EST · Task #47: Peter's calls on the last 26 ideas; footnotes and Appendix C entries
+  → 23 approved, K13/K45/K78 rejected; 24 markers i1–i23, p1 in manuscript order; `calls.csv`, `RANKED.md`, `IDEAS.md` regenerated; PDF 0 errors, 39 pages
+- ★ **P1120 (P35)** [`1857_cornillon-laptop`](SESSIONS/2026-11-14_1857_EST_cornillon-laptop.md) · 2026-11-22 23:10 EST · Authors: Brahim Boussidi 3rd, Chelle Gentemann last; Appendix C shares paragraph; are all CRediT roles required?
+  → `main.tex` author block (affiliation placeholders for B.B. and C.G.'s street address); `14_appendix_ai.tex` reconciliation sentence; contribution initials punctuated; MDPI: roles used as apply, not all required
+- ★ **P1121 (P1)** [`2018_satdat1`](SESSIONS/2026-11-22_2018_EST_satdat1.md) · 2026-11-22 20:18 EST · Task #75 on `satdat1`: L2P gate, timing, extraction and merge
+  → gate passed (L2P `product_version` "v7", created 2012, no correction named); 2.38 s/orbit at 10 workers; extraction + merge running; #75 `doing`
+- **P1122 (P2)** [`2018_satdat1`](SESSIONS/2026-11-22_2018_EST_satdat1.md) · 2026-11-22 20:48 EST · is the 32 h projection for one job or ten workers?
+  → ten workers; ~24 s/orbit per worker, likely SMB-bound
+- **P1123 (P3)** [`2018_satdat1`](SESSIONS/2026-11-22_2018_EST_satdat1.md) · 2026-11-22 20:50 EST · would a second job on satdat1 halve the time?
+  → measured: concurrent 2008 test 4.14 s/orbit vs 2.38 alone, ≤15 % gain; run left unchanged
+- **P1124 (P4)** [`2018_satdat1`](SESSIONS/2026-11-22_2018_EST_satdat1.md) · 2026-11-22 20:55 EST · a second job on the laptop instead?
+  → depends on where the bottleneck is; prompt given for a laptop timing test
+- ★ **P1125 (P5)** [`2018_satdat1`](SESSIONS/2026-11-22_2018_EST_satdat1.md) · 2026-11-22 21:41 EST · run split: satdat1 2002–2005, laptop 2006–2011
+  → watcher stops satdat1's MATLAB once `amsre_vapor_2005.parquet` is written; chained merge will not run
+- ★ **P1126 (P6)** [`2018_satdat1`](SESSIONS/2026-11-22_2018_EST_satdat1.md) · 2026-11-22 23:15 EST · sidecars to the NAS; README there as the completion flag; post-merge prompt for the laptop
+  → `PCC-matchups_natural_pcmask/amsre_vapor_sidecars/` + `README.md` on the share; satdat1 chain copies 2002–2005, waits for `laptop_done.txt`, merges, verifies, writes `PROCESSING FINISHED`
+- **P1127 (P7)** [`2018_satdat1`](SESSIONS/2026-11-22_2018_EST_satdat1.md) · 2026-11-22 23:22 EST · one laptop prompt covering copy, wait and refresh; going to bed
+  → combined laptop prompt; STATUS refreshed; bookkeeping committed
+- ★ **P1128 (P5)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-22 23:25 EST · Task #75 — unattended: copy laptop sidecars to the share, then fetch the merged matchup files
+  → 2011 wrote; its 226 failed orbits are 2011-10-05…20, after AMSR-E ended (551,503 rows, none with AMSR-E SST); 2006–2010 running
+- **P1129 (P36)** [`1857_cornillon-laptop`](SESSIONS/2026-11-14_1857_EST_cornillon-laptop.md) · 2026-11-22 23:27 EST · ICSI street address for Chelle Gentemann's affiliation
+  → 2150 Shattuck Avenue, Suite 250, Berkeley, CA 94704 (ICSI's own page); ICMJE roles deferred by Peter
+- ⚙ [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 02:49 EST · laptop extraction finished — share lost during 2009
+  → 2010–2011 good; 2006–2009 failed (2,287 / all orbits), bad sidecars written; nothing copied; #75 `blocked` on a rerun
+- **P1130 (P6)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 07:42 EST · Task #75 — rerun 2008–2009 on `satdat1`, 2006–2007 on the laptop; prompts and finish times
+  → share remounted; `satdat1`'s 2002–2005 on the NAS since 07:14 EST; prompts drafted; projected laptop ≈ 4.3 h, `satdat1` ≈ 6.1–6.9 h
+- ⚙ [`2018_satdat1`](SESSIONS/2026-11-22_2018_EST_satdat1.md) · 2026-11-23 07:14 EST · `satdat1` 2002–2005 extraction finished and stopped before 2006
+  → four years 0 failed orbits, checks at the half-step limits, 2.21–2.22 s/orbit; sidecars copied to the NAS and verified; merge waits for `laptop_done.txt`
+- ★ **P1131 (P8)** [`2018_satdat1`](SESSIONS/2026-11-22_2018_EST_satdat1.md) · 2026-11-23 07:46 EST · Task #75 — rerun 2008–2009 on `satdat1` (laptop's bad), then merge all ten years
+  → old merge chain stopped; 2008–2009 rerun from 12:47 UTC (10 workers); new chain checks, copies, waits for `laptop_done.txt`, re-verifies, merges
+- **P1132 (P7)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 07:49 EST · Task #75 — laptop does 2006 only before moving; 2007 and Stage 2 later
+  → prompt drafted; 2006 ≈ 2 h 10 min projected; no `laptop_done.txt` until 2007 is in
+- ★ **P1133 (P8)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 07:50 EST · Task #75 — rerun 2006 on the laptop, then copy 2006, 2010, 2011 to the NAS
+  → 2006 running from 07:50 EST, 11 workers, `'Force',true`
+- **P1134 (P37)** [`1857_cornillon-laptop`](SESSIONS/2026-11-14_1857_EST_cornillon-laptop.md) · 2026-11-23 07:56 EST · Brahim Boussidi's affiliation (LEGOS, Toulouse); Peter edits G.P./C.G. roles himself
+  → affiliation 3 in `main.tex`, "Spatial" corrected to "Spatiales"; no placeholders left on the title page
+- **P1135 (P9)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 09:35 EST · Task #75 — progress; can 2007 finish in 2 h?
+  → 2006 healthy at 1 h 45 min; 2007 would end ≈ 12:15 EST, not within 2 h
+- **P1136 (P10)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 09:38 EST · Task #75 — yes, run 2007 straight after 2006
+  → stopping 2007 midway loses it (no resume); 2007 to start when 2006 passes
+- ⚙ [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 10:09 EST · 2006 rerun passed; 2007 started
+  → 2006: 5,140 orbits, 0 failed, 1.62 s/orbit, checks at the half-step limit; 2007 from 10:09 EST, ≈ 12:30 EST projected
+- **P1137 (P11)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 12:15 EST · Task #75 — where are we?
+  → 2007 healthy at 2 h 06 min, ≈ 12:30 EST; share shows nothing from `satdat1` since 07:14 EST
+- ⚙ [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 12:24 EST · 2007 passed; laptop sidecars on the NAS
+  → 2007: 5,140 orbits, 0 failed, 1.57 s/orbit; 2006, 2007, 2010, 2011 copied and `cmp`-verified; `laptop_done.txt` written; merge waits on `satdat1`'s 2008–2009
+- **P1138 (P12)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 12:55 EST · laptop off the network for 30 min; `satdat1` prompt to follow
+  → nothing running on the laptop
+- **P1139 (P13)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 13:26 EST · Task #75 — does the laptop do the merge?
+  → no: `satdat1` merges on the NAS; the laptop's Stage 2 copies the merged files back
+- **P1140 (P14)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 13:28 EST · Task #75 — start Stage 2; how to run `claude doctor`
+  → share remounted; README watched every 10 min for PROCESSING FINISHED / FAILED
+- **P1141 (P15)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 14:48 EST · what the status-bar notices mean (`/clear`, auto-update failed)
+  → don't `/clear` until Stage 2 reports; run `claude doctor` in another terminal
+- **P1142 (P16)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 14:51 EST · Task #75 — is `satdat1`'s merge status as expected?
+  → yes; NAS README and `pre_vapor/` (2002–2007) agree with its report; watcher still waiting
+- ⚙ [`2018_satdat1`](SESSIONS/2026-11-22_2018_EST_satdat1.md) · 2026-11-23 15:28 EST · Task #75 — 2008–2009 rerun and the ten-year merge finished on `satdat1`
+  → 2008–2009 0 failed, checks at the limits; merge 19:07–20:28 UTC, all ten years verified, 60 columns; `PROCESSING FINISHED` on the NAS; README "Run on satdat1"; #75 `blocked` on the laptop refresh
+- **P1143–P1145 (P9–P11)** [`2018_satdat1`](SESSIONS/2026-11-22_2018_EST_satdat1.md) · 2026-11-23 09:35–14:49 EST · three status checks on the `satdat1` rerun and merge
+  → progress reported; no change to the run
+- ⚙ [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 15:29 EST · `satdat1` merge finished; Stage 2 started
+  → local originals moved to `pre_vapor/` (sizes matched the NAS originals); copying the ten merged files
+- **P1146 (P17)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 16:11 EST · Task #75 — what is running, how close; what is lost by shutting down?
+  → Stage 2 copy at ~0.5 MB/s over the VPN: 2002 done, 2003 partial; ≈ 15 h left; safe to stop, restart copies at home from 2003
+- **P1147 (P18)** [`2057_cornillon-laptop`](SESSIONS/2026-11-22_2057_EST_cornillon-laptop.md) · 2026-11-23 16:17 EST · laptop leaving the network; Stage 2 to resume at home from 2003
+  → copy abandoned mid-2003; resume prompt in P17's response
+- ★ **P1148 (P1)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-23 18:21 EST · Task #75 Stage 2 — copy merged 2003–2011 from the share, verify, README "Run on cornillon-laptop"
+  → all ten local files `cmp`-identical to the share, 60 columns, row counts equal `pre_vapor/`; README laptop section and "Still to do"; #75 `doing` (σ by vapour next)
+- ★ **P1149 (P2)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-23 18:49 EST · Task #75 — how much does the vapour correction change SST; ready for the manuscript?
+  → `plot_vapor_correction_hist.m`: non-zero in 9.9 % of the headline set, mean −0.0055 K, poleward of 40°; README "Size of the correction"; STATUS shared state refreshed (ASK yes); #78 → `todo`
+- **P1150 (P3)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-23 21:52 EST · Task #75 — is ~1 % non-zero, mean ~0.15 K right? headline safe, high latitudes affected?
+  → no: 9.9 % non-zero, mean of non-zero −0.056 K (log axis misleads); high-latitude reading agreed; headline change unmeasured
+- **P1151 (P4)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-23 22:32 EST · what is Task #78?
+  → summary from `TASKS.md`
+- ★ **P1152 (P5)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-23 22:35 EST · ASK answers: no quick check; do #78
+  → generation `pcmask1v` built; clip 495,187 → 495,009; headline σ 0.319 / 0.271 / 0.232 K; the correction makes AMSR-E 0.12–0.22 K cold below 9 mm; #78 `blocked` on Peter; `ISSUE_ANALYSES/vapor_corrected_regeneration/`
+- ★ **P1153 (P6)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-24 10:22 EST · Task #78 — Eq. 3 screenshot; is it the surface-to-depth difference?
+  → Eq. 3 transcribed correctly; overcorrection below 9 mm holds at night and against MODIS, so not a depth effect; #78 still `blocked` on the apply/drop call
+- **P1154 (P7)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-24 10:27 EST · Task #78 — what to ask Chelle Gentemann about the low-vapour correction
+  → six questions with our numbers; #78 still `blocked`
+- **P1155 (P38)** [`1857_cornillon-laptop`](SESSIONS/2026-11-14_1857_EST_cornillon-laptop.md) · 2026-11-24 10:44 EST · add the Gentemann et al. (2014) PDF and `peters-attribution.rtf`; commit and push
+  → both committed; the publisher's PDF added to `public_snapshot.py` EXCLUDE so it stays out of the public copy
+- **P1156 (P39)** [`1857_cornillon-laptop`](SESSIONS/2026-11-14_1857_EST_cornillon-laptop.md) · 2026-11-24 10:49 EST · keep `peters-attribution.rtf` out of the public version
+  → added to `public_snapshot.py` EXCLUDE and the README note; test snapshot omits it and the Gentemann PDF
+- **P1155 (P8)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 10:01 EST · is water vapour in the matchup tables?
+  → yes in the ten source files and the `pcmask1v` filtered/preclip tables; not in the `pcmask1c` derived tables or any cloudbin table
+- **P1156 (P9)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 10:02 EST · and cloud liquid water?
+  → same tables as vapour (checked in P1155)
+- **P1157 (P10)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 10:06 EST · which one set of parquet files holds everything the manuscript uses?
+  → the ten `PCC-matchups_natural_pcmask` source files; two derived quantities and the cloudbin selection are not stored; CLAUDE.md matchup section is stale
+- **P1158 (P11)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 10:18 EST · was pcmask1v in an earlier manuscript? plan for σ and differences by vapour and cloud liquid water
+  → pcmask1v never used in any version; CLW has 31 distinct values (0.01 mm steps), equal-count deciles impossible; 2,892,670 is the old v2 count
+- **P1159 (P12)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 10:32 EST · do the ten source files reproduce the pre-correction manuscript? vapour and CLW on every AMSR-E row?
+  → yes (uncorrected SST unchanged, correction a separate column); vapour on all 20,210,945 AMSR-E rows, CLW missing on 35,817 (1,800 headline)
+- ★ **P1160 (P13)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 10:50 EST · Task #79 — AMSR-E − buoy by vapour and CLW on 20.2 M rows; CLW histogram; "current version" alias
+  → `amsre_buoy_by_vapor_clw.m`; lowest vapour decile A−B +0.21 K over all rows; CLW 37 values, −0.05 to 0.31 mm; CLAUDE.md "The matchup dataset" rewritten, alias = `pcmask1c`; #79 opened
+- **P1161 (P14)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 11:03 EST · Task #79 — natural or nearest vapour/CLW, why 37 values; how long for σ by vapour and CLW deciles?
+  → natural-neighbour, rounded to the orbit files' storage step (vapour 0.3 mm, CLW 0.01 mm); about 30 min; share would not mount
+- ★ **P1162 (P15)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 18:48 EST · Task #79 σ by vapour; how hard to test CLW rounding on 2002; start making the files self-contained (#80)
+  → σ by vapour deciles done; #80 opened and done on the laptop (63 columns, verified), share pending; CLW test needs the share
+- ★ **P1163 (P16)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 22:36 EST · Task #79 — CLW rounding test yes; σ per CLW value with counts; σ by vapour within latitude bands, aligned on σ_buoy at 7.5°N
+  → `plot_sigma_by_vapor_lat.m`, `PerValue` in `plot_sigma_by_vapor_clw.m`; trends survive within bands; rounding test waits on the share
+- ★ **P1164 (P17)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 22:56 EST · Task #79 — σ by vapour with hemispheres pooled (four bands, line styles); σ images on vapour × latitude
+  → `Fold` in `plot_sigma_by_vapor_lat.m`, `plot_sigma_vapor_lat_image.m`; `sigma_by_vapor_lat_folded.pdf`, `sigma_vapor_lat_image.pdf`
+- **P1165 (P18)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 23:10 EST · NAS will not mount from the laptop (Finder volume dialog hangs)
+  → port 445 reachable over the VPN; nothing mounted; Keychain password rejected by the NAS; hung NetAuthAgent stopped
+- **P1166 (P19)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 23:16 EST · `smbutil view` with the typed password lists MODIS_L2_Orbits on .13
+  → saved Keychain password likely stale; steps to replace it
+- **P1167 (P20)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 23:20 EST · should `<user>` connect to <internal-server> or .14?
+  → .14 reachable, no Keychain entry; login dialog opened; CLAUDE.md not yet changed
+- **P1168 (P21)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 23:22 EST · close all connections to the NASs
+  → done; no mounts, processes or connections left
+- **P1169 (P22)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-29 23:22 EST · which user name for .14?
+  → `<user>`
+- ★ **P1170 (P23)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-30 15:41 EST · Task #79 — three-panel σ against wind, vapour and latitude (5° bands)
+  → `plot_sigma_wind_vapor_lat.m`, `sigma_wind_vapor_lat.pdf`
+- **P1171 (P24)** [`1821_cornillon-laptop`](SESSIONS/2026-11-23_1821_EST_cornillon-laptop.md) · 2026-11-30 15:44 EST · Task #79 — the three-panel σ plot with north and south latitude bands pooled
+  → `FoldLat` in `plot_sigma_wind_vapor_lat.m`; `sigma_wind_vapor_lat_folded.pdf`
+- **P1172 (P1)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-11-30 22:17 EST · where the matchup-database work stopped, and which asks are open
+  → share mounts again from .13; #80 share copy and #79 rounding test can resume
+- ★ **P1173 (P2)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-11-30 22:21 EST · Tasks #79, #80 — share copy, 2002 cloud-water rounding test, MODIS − buoy
+  → `modis_buoy_by_vapor_clw.m`, `clw_unrounded.m`; #80 copy running; rounding test verified on 20 orbits, full year waiting on where to run it
+- **P1174 (P3)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-02 17:04 EST · how is the #80 share copy going; leaving soon
+  → 8 of 10 years copied and verified; STATUS records where to resume
+- **P1175 (P6)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-02 20:28 EST · satdat1 rounding-test text pasted into the laptop session by mistake
+  → not run
+- **P1176 (P7)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-02 20:29 EST · stop it; meant for satdat1
+  → nothing had started; no MATLAB, share not mounted
+- **P1177 (P8)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-02 20:30 EST · does 2011 need finishing before the satdat1 rounding test?
+  → no; `MatchupDir` option added to `clw_unrounded.m` so satdat1 can read 2002 from the share
+- ★ **P1178 (P10)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-02 20:39 EST · Task #80 — restart the 2011 share copy
+  → 2011 copied and verified; all ten on the share; #80 `done`
+- **P1179 (P12)** [`2018_satdat1`](SESSIONS/2026-11-22_2018_EST_satdat1.md) · 2026-11-30 15:47 EST · pull
+  → `main` at abd9a3c
+- ★ **P1180 (P13)** [`2018_satdat1`](SESSIONS/2026-11-22_2018_EST_satdat1.md) · 2026-12-02 20:33 EST · Task #79 — the 2002 cloud-water rounding test on `satdat1` (prompt from LOG P1175, matchups from the share)
+  → share remounted; `clw_unrounded(2002)` 2,309 orbits, 0 failed, method check 100 %; no row changes 0.01 mm bin; equal-count unrounded groups give the same σ curve (≈0.01 K); `clw_rounding_sigma_2002.m`; README + #79 updated
+- ⚙ [`2018_satdat1`](SESSIONS/2026-11-22_2018_EST_satdat1.md) · 2026-12-02 21:16 EST · `clw_unrounded(2002)` finished; σ comparison run
+  → results under P1180 (P13)
+
+## In-situ wind
+
+- ★ **P1181 (P11)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-05 14:56 EST · Task #81 — Figure 5 with buoy winds only; row-matched parquet files
+  → `plot_wind_matched_insitu.m`, `insitu_wind/wind_matched_insitu.pdf`; files not built (`buoy_wind_speed` already in the source files)
+- ★ **P1182 (P12)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 11:38 EST · Task #81 — no sidecars; night-only σ by buoy wind against AMSR-E wind, all and same matchups
+  → `plot_wind_night_insitu_vs_amsre.m`; `wind_night_insitu_vs_amsre_all.pdf`, `…_same.pdf`
+- **P1183 (P4)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-02 17:11 EST · when will 2010 finish? (backfilled 2026-12-06)
+  → copied, being verified; estimate given
+- **P1184 (P5)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-02 17:28 EST · is 2010 done? (backfilled 2026-12-06)
+  → yes, verified 17:18 EST
+- **P1185 (P9)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-02 20:38 EST · is the satdat1 job the one that stopped at 2011? (backfilled 2026-12-06)
+  → no: that was the #80 share copy; the rounding test is separate
+- **P1186 (P13)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 10:43 CST · Task #81 — the two night-only figures with the AMSR-E-wind curves in red
+  → redrawn
+- **P1187 (P14)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 13:14 CST · abstract word limit
+  → about 300 words (Remote Sensing instructions); MDPI template says about 200
+- **P1188 (P15)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 13:22 CST · sensor subscripts of σ larger than buoy's
+  → `\ac` keeps text size in subscripts; fix proposed
+- ★ **P1189 (P16)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 13:24 CST · apply the subscript fix after pulling Overleaf
+  → Overleaf edits pulled (`9d6981c`); `\amsre`, `\modis` use `\text{\acs{…}}` in maths; PDF rebuilt
+- ★ **P1190 (P17)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 13:35 CST · Gentemann's comment on the abstract's σ_AMSR-E sentence (wind also rises poleward)
+  → abstract reworded: σ_AMSR-E rises with wind (except coldest water) and poleward; at fixed wind, with colder water (Figure `fig:sst_wind`a)
+- ★ **P1191 (P18)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 13:40 CST · abstract length limits; quick test: does σ_AMSR-E rise with cold water at fixed wind?
+  → yes at every AMSR-E wind bin (0.22–0.30 K warm vs 0.41–0.47 K cold); buoy wind covers only ≥ 21 °C; abstract 187 words; "scre ening" split rejoined
+- **P1192 (P19)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 13:43 CST · plot the σ_AMSR-E SST × wind table
+  → `plot_sigma_amsre_vs_sst_by_wind.m`; `amsre_sigma_sst_vs_wind/sigma_amsre_vs_sst_by_wind.pdf`
+- **P1193 (P20)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 13:49 CST · two panels: σ_AMSR-E vs AMSR-E wind and vs SST (buoy-wind panel dropped)
+  → `sigma_amsre_vs_sst_by_wind.pdf` redrawn
+  - ↳ mid-turn: add bootstrap σ to the points → ±1 orbit-bootstrap SD error bars
+- **P1194 (P21)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 13:54 CST · 2-D image of σ_AMSR-E, wind across, SST up
+  → `amsre_sigma_sst_vs_wind/sigma_amsre_sst_wind_image.pdf`
+- ★ **P1195 (P22)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 14:09 CST · separate SST-dependence section, or fold SST into the Tsamalis comparison?
+  → Tsamalis (2022) §6.2 already shows σ_AMSR-E vs SST (one-D); proposed: §7.3 becomes wind and SST, comparison in §8.2; awaiting Peter
+- ★ **P1196 (P23)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 14:14 CST · checkpoint the current version, then make the wind/SST changes
+  → git tag `earlier-checkpoint` (`ea34fb4`); §6.3 now wind speed and SST, `fig:sst_wind` moved in; §7.2 Tsamalis (2022) Fig. 9 paragraph; Task #82 `doing`, #81 `done`
+- **P1197 (P24)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 16:06 CST · Task #82 — "σ̂_AMSR-E falls as SST rises" in place of "rises as SST falls"
+  → four places (abstract, §6.3, §7.2, §7.5), second clause "differs between the high latitudes and the tropics"; Conclusions' "rather than with higher wind" flagged
+- ★ **P1198 (P25)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 16:21 CST · Task #82 — wind vs SST share of the equator-to-pole rise of σ_AMSR-E, from Fig. 6a
+  → `sigma_amsre_wind_sst_attribution.m`: rise +0.15 K; wind 5–10 %, SST 90–95 %; parts sum to 0.99–1.12 of the actual change
+- **P1199 (P26)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 16:32 CST · Task #82 — expand §7.5 to SST and explain how each contribution was determined? (backfilled)
+  → yes, with the split and its method in §6.3 as results, cited from §7.5; §7.5 retitled
+- ★ **P1200 (P27)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 16:34 CST · Task #82 — "Ask 1: Yes": apply the §6.3, §7.5 and Conclusions edits
+  → §6.3 method + split (90 %/10 %; 95 %/5 % on the manuscript's bands); §7.5 numbers and title; Conclusions reworded; §6.3 and §7.5 titles use `\acs{SST}`
+- ★ **P1201 (P28)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 16:58 CST · Task #82 — three problems with the abstract's σ_AMSR-E sentence
+  → slope test: rise with wind significant down to 5–7 °C, not below 5 °C; rewrite proposed (90 %/10 % as in Conclusions)
+- **P1202 (P29)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 17:04 CST · Task #82 — Peter's abstract wording: "attributed to wind … in fact, due to a decrease in SST"
+  → framing kept; "previous work" narrowed to "mainly", "due to" softened to "goes with" (§7.5's correlate-not-mechanism), 10 % wind kept
+- ★ **P1203 (P30)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 17:06 CST · Task #82 — "Ask 1: Yes": the new abstract sentence
+  → abstract: "Previous work attributed the poleward increase … about 90% … colder water and only about 10% with stronger wind"; 182 words
+- **P1204 (P31)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 17:07 CST · Task #82 — does today's wind/SST work change the AI-attribution appendix?
+  → only i19 and i15 touched; shares unchanged or i19 idea 60/40 → 65/35; no new entry; text updates proposed
+- **P1205 (P32)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 17:10 CST · Task #82 — "the poleward increase" not introduced in the abstract
+  → "σ̂_AMSR-E increases poleward; previous work attributed this mainly to stronger winds, but we find …"
+- ★ **P1206 (P33)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 17:12 CST · Task #82 — AI appendix i19 (idea 65/35) and i15 updated; reread for anything missed
+  → SST added to the Results introduction, §7.5 opening, Conclusions (Tsamalis comparison) and Highlights; Results intro no longer puts the SST × wind bins in §6.5
+- **P1207 (P34)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 18:12 CST · Is Figure 1 (bias vs wind, day/night) already in one of Gentemann's papers?
+  → yes: Gentemann (2014) Figure 3, same quantity, 0–20 m/s; already cited for the 6 m/s threshold; no edit
+- ★ **P1208 (P35)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 18:22 CST · Figure 1 cut at 10 m/s (preview); Figure 4 full width; Hovmöller side panels ticked −60…60
+  → `plot_wind_speed_bias` 'XMax' → `ISSUE_ANALYSES/wind_speed_error_bars/wind_speed_stages13_to10.pdf` (not installed); `correlated_error_simulation` width 0.6 → 1 \textwidth; `plot_hovmoller` profile ticks; `hovmoller_profiles.pdf` redrawn
+- ★ **P1209 (P36)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 18:44 CST · Task #83 — counts panel (2 × 2); Conclusions paragraph on 1 km MODIS problems (from the 30 Nov discussion with Gentemann)
+  → Task #82 `done`, #83 opened; Figure 6 (`fig:sst_wind`) 2 × 2 with (d) N per bin; paragraph added as the last of the Conclusions
+- ↳ mid-turn · 2026-12-06 18:45 CST · "the counts panel should go in Fig. 6" — the σ-map change (Figure 8) reverted, unpublished
+- ★ **P1210 (P37)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 18:57 CST · Task #83 — Conclusions "tens of kilometres"; §5 tail sources left as they are; Figure 1 at 10 m/s installed
+  → `wind_speed.pdf` replaced; §5.2.4 sentence on the bias above 10 m/s removed; caption: error bars "at most 0.02 K"; runner passes 'XMax' 10
+- **P1211 (P38)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 19:04 CST · Zenodo DOI for the public repo (Gentemann's suggestion): how?
+  → GitHub–Zenodo release integration explained; public repo stale since 2026-11-21 and unlicensed; nothing done yet
+- ★ **P1212 (P39)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 19:07 CST · Task #84 — update the public repo with everything since 21 Nov, redacted
+  → rows R313–R361 and six cuts in `DOCS/public_release/`; snapshot published (see Task #84)
+- **P1213 (P40)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 19:10 CST · Task #84 — can Arup switch on the Zenodo integration?
+  → no: it needs admin rights on the GitHub repo, which only its owner (Peter) has
+- **P1214 (P41)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 19:12 CST · Task #84 — how long will the review take (Peter landing)
+  → publish goes ahead without him; borderline calls redacted, not kept (reversible in the next snapshot)

@@ -17,7 +17,7 @@
 set -e
 cd "$(dirname "$0")"
 remote=git@github.com:pcornillon/three-way_SST_error_analysis_manuscript-public.git
-[[ -z $(git status --porcelain -- . ':!SESSIONS') ]] || { echo "publish.sh: commit first (uncommitted changes outside SESSIONS/)"; exit 1; }
+[[ -z $(git status --porcelain --untracked-files=no -- . ':!SESSIONS') ]] || { echo "publish.sh: commit first (uncommitted changes outside SESSIONS/)"; exit 1; }   # untracked files ignored: the snapshot is built from HEAD (LOG P1212)
 sha=$(git rev-parse --short HEAD)
 work=$(mktemp -d)
 python3 ISSUE_ANALYSES/Python/public_snapshot.py "$work/snap"

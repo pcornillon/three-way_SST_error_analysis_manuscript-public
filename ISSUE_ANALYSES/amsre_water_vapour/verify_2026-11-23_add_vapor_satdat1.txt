@@ -1,0 +1,10 @@
+2002 rows 1606530 (pre_vapor 1606530) cols 60 (pre_vapor 56) new4 1
+2003 rows 4037739 (pre_vapor 4037739) cols 60 (pre_vapor 56) new4 1
+2004 rows 4707858 (pre_vapor 4707858) cols 60 (pre_vapor 56) new4 1
+2005 rows 6712793 (pre_vapor 6712793) cols 60 (pre_vapor 56) new4 1
+2006 rows 8200749 (pre_vapor 8200749) cols 60 (pre_vapor 56) new4 1
+2007 rows 8659236 (pre_vapor 8659236) cols 60 (pre_vapor 56) new4 1
+2008 rows 10469430 (pre_vapor 10469430) cols 60 (pre_vapor 56) new4 1
+2009 rows 11159314 (pre_vapor 11159314) cols 60 (pre_vapor 56) new4 1
+2010 rows 12272871 (pre_vapor 12272871) cols 60 (pre_vapor 56) new4 1
+2011 rows 9345437 (pre_vapor 9345437) cols 60 (pre_vapor 56) new4 1

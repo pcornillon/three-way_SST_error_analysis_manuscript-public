@@ -106,7 +106,7 @@ ax1.errorbar([], [], yerr=[], fmt='none', ecolor='k', capsize=2,
 ax1.errorbar([], [], yerr=[], fmt='none', ecolor='0.4', capsize=2,
              label=rf'$\pm 2$ SD sampling, $N$ = {N_SMALL:,} (right)')
 ax1.set_xlabel(f'Cross-correlation between AMSR-E and MODIS errors ({RAM})')
-ax1.set_ylabel(r'$\hat{\sigma}$ (°C)')
+ax1.set_ylabel(r'$\hat{\sigma}$ (K)')
 ax1.set_title(r'Three-way $\hat{\sigma}$ estimates vs satellite error correlation')
 ax1.legend(loc='upper center', bbox_to_anchor=(0.5, -0.21), ncol=2, fontsize=10, frameon=False)   # below the axes from LOG P669: at the larger type it hid the MODIS curve
 ax1.grid(alpha=0.3)

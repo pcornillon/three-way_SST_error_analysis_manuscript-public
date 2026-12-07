@@ -156,7 +156,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 30 % · work share 70 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 55 % · work share 75 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 25 % · work share 70 % · significance 4 · marker i2 (`calls.csv`). In his words: “Keep”
 - **Proposed call:** `i`, originated part of the idea · idea share 30 % · work share 70 % (`adjudication/proposals_2.md`)
 - **Marker, if attributed:** §3.2 *MODIS*, right after “by at most 0.4% and 0.3%, respectively, in any year.” The effect sentence (common-row comparison), two sentences after the anchor "The choice of interpolation is a trade-off.".
 
@@ -183,7 +183,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `p`, processing (code, computation, checks) · assistant's idea share 0 % · work share 30 %
 - **ChatGPT:** `p`, processing (code, computation, checks) · assistant's idea share 0 % · work share 50 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Reject** · assistant's idea share 0 % · work share 40 % · significance 4 (`calls.csv`). In his words: “Do not keep--this is a minor contribution from Claude.”
 - **Marker, if attributed:** §3.3 *In-situ buoys*, at the end of the sentence containing “For MODIS minus in-situ SST it is”. It gives the platform numbers the assistant recomputed. The run-1 marker p1 sits two sentences later, after "estuaries and river mouths."; it would move here.
 
 **The idea.** §3.3 (`sec:datasets_insitu`) keeps only iQuam quality-5 reports from drifting and tropical moored buoys, following Gentemann et al. (2014). It justifies excluding ships and coastal moorings with measured spreads. AMSR-E minus in-situ has a standard deviation of 0.59–0.86 °C for those platforms against 0.30–0.41 °C for drifters and tropical moorings, and MODIS minus in-situ 0.54–0.86 against 0.35–0.40 °C. It cites Kennedy (2014) for the likely causes. Argo floats and high-resolution drifters are excluded for sparse sampling, the latter contributing 440 matchups. The restriction was in the baseline, with different, untraced numbers (1.0–2.2 against 0.4–0.6 °C).
@@ -209,7 +209,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 40 % · work share 75 %
 - **ChatGPT:** `p`, processing (code, computation, checks) · assistant's idea share 0 % · work share 65 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 10 % · work share 65 % · significance 5 · marker p1 (`calls.csv`). In his words: “We both had the idea so the assistant supported me but I would have said the same thing on my own.”
 - **Proposed call:** `i`, originated part of the idea · idea share 40 % · work share 75 % (`adjudication/proposals_1.md`)
 - **Marker, if attributed:** §4 *Background*, right after “by misclassification error near cloud (Section 6.4).” The interpretation sentence, two after the 0.38/0.35 °C numbers.
 
@@ -250,7 +250,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 40 % · work share 80 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 65 % · work share 80 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 80 % · work share 80 % · significance 5 · marker i3 (`calls.csv`). In his words: “Keep”
 - **Proposed call:** `i`, originated part of the idea · idea share 60 % · work share 80 % (`adjudication/proposals_2.md`)
 - **Marker, if attributed:** §5.1 *Matchup construction*, right after “after the diurnal-warming filter and before outlier rejection (Table 1).”
 
@@ -264,7 +264,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 50 % · work share 80 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 40 % · work share 75 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 75 % · work share 80 % · significance 5 · marker i4 (`calls.csv`). In his words: “Keep”
 - **Marker, if attributed:** §5.1 *Matchup construction*, right after “only its report nearest in time to the overpass.”
 
 **The idea.** §5.1 adds a second selection. A drifting buoy reporting about hourly can cross into the next L2eqa cell within the ±3 h window, giving two or three matchups in adjacent cells of one pass. They share most of the AMSR-E footprint and the buoy's own error. For each buoy in each orbit only the report nearest in time to the overpass is kept, the buoy being recognised by its iQuam platform identifier, which each matchup now carries. It is a row of the cascade table, and the paper's numbers were regenerated on it (D87, D88). The baseline had only the per-report rule.
@@ -421,7 +421,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 50 % · work share 80 %
 - **ChatGPT:** `p`, processing (code, computation, checks) · assistant's idea share 0 % · work share 65 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 50 % · work share 80 % · significance 3 · marker i5 (`calls.csv`). In his words: “Keep”
 - **Proposed call:** `i`, originated part of the idea · idea share 30 % · work share 75 % (`adjudication/proposals_2.md`)
 - **Marker, if attributed:** §5.3 *Three-way error analysis*, right after “shows what each estimated value measures:” Before the bias equation (eq:tc_bias); the identity is the equation itself, and a marker inside it would be unreadable.
 
@@ -448,7 +448,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 50 % · work share 75 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 70 % · work share 70 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 70 % · work share 80 % · significance 5 · marker i6 (`calls.csv`). In his words: “Keep”
 - **Marker, if attributed:** §5.3 *Three-way error analysis*, right after “also bounds the satellite errors from above.”
 
 **The idea.** §5.3 (`eq:tc_upper`) argues that since neither the true buoy variance nor `σ_δ²` can be negative, `c_AM ≤ σ̂²_buoy`, and hence `σ²_AMSR-E ≤ σ²(A−B)` and `σ²_MODIS ≤ σ²(M−B)`, the equalities following exactly from the solution. These bounds hold whatever the sign of `c_AM`, provided the buoy error is uncorrelated with both sensors. The baseline had only the opposite reading (sensor values as lower bounds, buoy as upper bound, under positive correlation). It matters because it gives the paper's only sign-free statement about how large the sensor errors can be, and is half of the bracket quoted in the headline (CLAUDE.md cites D89, D90).
@@ -461,7 +461,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 60 % · work share 75 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 55 % · work share 70 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 80 % · work share 80 % · significance 5 · marker i7 (`calls.csv`). In his words: “Keep”
 - **Marker, if attributed:** §5.3 *Three-way error analysis*, at the end of the sentence containing “The data also bound the satellite errors from below”.
 
 **The idea.** §5.3 (`eq:tc_lower`) uses the Cauchy–Schwarz condition `r_AM ≥ −1` on the two sensor errors. Because both true sensor variances share the one unknown `c_AM`, this gives `c_AM ≥ −σ̂²_AMSR-E σ̂²_MODIS / σ²(A−M)`, and hence `σ_AMSR-E ≥ σ̂²_AMSR-E / σ(A−M)` and likewise for MODIS, with equality at perfect anti-correlation. The text says these limits rest only on the two stated assumptions and, with `eq:tc_upper`, "bracket the true sensor errors whatever the sign of `c_AM`". This is not in the baseline; it replaced the baseline's sign-dependent "lower bound" reading. It matters because it is the other half of the headline bracket.
@@ -474,7 +474,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 80 % · work share 90 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 60 % · work share 75 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 70 % · work share 90 % · significance 4 · marker i10 (`calls.csv`). In his words: “Keep”
 - **Marker, if attributed:** §5.5 *Correlated-error sensitivity and sampling uncertainty*, right after “is given in its caption.” Where the orbit bootstrap is described ("…so we redraw whole orbits with replacement…"), not the forward reference in 5.3 that the anchor names.
 
 **The idea.** §5.3 says sampling uncertainty is estimated by bootstrap "redrawing whole orbits and recomputing all three pairwise variances from each resample", and §5.5 explains why: matchups from the same orbit can share local conditions, so whole orbits are drawn with replacement (1000 resamples for the global values). The manuscript states that redrawing single matchups instead understates the sampling standard deviation by a factor of 1.1–1.2 for the global values, and that the global 95 % intervals are 0.002–0.003 °C wide. The baseline bootstrap resampled matchups one at a time. It matters because the error bars used to compare strata rest on it.
@@ -526,7 +526,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 75 % · work share 90 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 85 % · work share 90 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 75 % · work share 90 % · significance 3 · marker i8 (`calls.csv`). In his words: “Keep”
 - **Marker, if attributed:** §5.4 *Iterative outlier rejection*, right after “that the three-way solution attributes to the buoy (Section 5.5).”
 
 **The idea.** §5.4 explains that because the clip is applied to A−M, "it preferentially retains matchups in which the AMSR-E and MODIS errors agree", which induces a positive correlation between the sensor errors in the retained sample; the three-way solution then lowers the sensor estimates and raises the buoy estimate. Tightening the threshold strengthens this, loosening it readmits the heavy tail, so 3σ is presented as a compromise. The text concludes that the clip adds a positive error correlation of its own "whatever the sign of the physical cross-correlation", and gives the 4σ values for comparison. This is not in the baseline. It matters because it explains the threshold dependence of K38 and shows that the clip choice is a judgement, not something the statistics can decide.
@@ -565,7 +565,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 30 % · work share 60 %
 - **ChatGPT:** `p`, processing (code, computation, checks) · assistant's idea share 0 % · work share 65 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 50 % · work share 60 % · significance 3 · marker i9 (`calls.csv`). In his words: “Keep”
 - **Proposed call:** `p`, processing (code, computation, checks) · idea share 15 % · work share 60 % (`adjudication/proposals_2.md`)
 - **Marker, if attributed:** §5.5 *Correlated-error sensitivity and sampling uncertainty*, right after “and not on their absolute scale.” Run-1 marker p3 is already here.
 
@@ -606,7 +606,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 50 % · work share 80 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 50 % · work share 75 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Reject** · assistant's idea share 50 % · work share 80 % · significance 3 (`calls.csv`). In his words: “Do not keep. I think that this is a rather inconsequential contribution.”
 - **Marker, if attributed:** §5.5 *Correlated-error sensitivity and sampling uncertainty*, right after “shown with their bootstrap standard deviations.”
 
 **The idea.** In the same §5.5 paragraph, the manuscript qualifies K44. Sampling uncertainty "does remain the relevant measure when strata are compared with one another, because a shift common to all strata cancels in their difference". The binned and stratified estimates in the figures are therefore shown with bootstrap standard deviations. A closing caveat says that if `r_AM` itself varies between strata, part of a between-stratum difference would be that variation, and it points to the Discussion. This is what justifies the error bars on every latitude-band, seasonal, wind and cloud-bin figure. The baseline took the opposite line. It said the stratifications were "not limited by sampling uncertainty within strata" and that differences over about 0.01 °C were significant. The cancellation argument is not in it.
@@ -699,7 +699,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 60 % · work share 85 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 50 % · work share 75 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 50 % · work share 70 % · significance  · marker i11 (`calls.csv`). In his words: “Keep”
 - **Marker, if attributed:** §6.3 *Estimated errors as a function of wind speed*, at the end of the sentence containing “Above 6 m s−1, where both branches are present”. Run-1 marker i7 sits two sentences earlier, after "(night-time) branches."; it would move here.
 
 **The idea.** §6.3 (`sec:results_wind`, Figure `fig:wind_matched`) solves the three-way σ in wind-speed bins on the daytime and night-time branches separately. Above 6 m/s, `σ_AMSR-E` rises by about 57 % and `σ_MODIS` falls by about 40 % on both branches. `σ_buoy` rises from 0.22 to 0.30 °C. Below 6 m/s (night only) `σ_AMSR-E` has its minimum between 4 and 6 m/s. The Discussion attributes the AMSR-E rise to wind-roughened emissivity. It treats the MODIS fall as hard to attribute, and offers a covariance `c_AM` rising with wind as one candidate. The baseline had no σ-versus-wind result: its §6.3 plotted only satellite-minus-buoy bias against wind.
@@ -712,7 +712,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 60 % · work share 85 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 50 % · work share 70 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 60 % · work share 80 % · significance 5 · marker i12 (`calls.csv`). In his words: “Keep”
 - **Marker, if attributed:** §6.3 *Estimated errors as a function of wind speed*, right after “made the daytime branch a high-wind subsample.”
 
 **The idea.** In §6.3 the manuscript states that where both branches are present, daytime and night-time `σ_AMSR-E` agree to within 0.01 °C at matched wind speed. The day–night difference in the global table (about 0.02 °C) is therefore consistent with the wind dependence alone. The diurnal-warming exclusion has made the daytime branch a high-wind subsample. This retires the baseline's explanation. The baseline gave a day–night difference of about 0.06 °C and called it "consistent with residual diurnal-warming contamination". Peter's red comment beside that sentence objected to it on three grounds.
@@ -738,7 +738,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 70 % · work share 80 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 60 % · work share 75 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 60 % · work share 75 % · significance 5 · marker i13 (`calls.csv`). In his words: “Keep”
 - **Marker, if attributed:** §6.4 *Cloud near the matchup*, right after “the latter separately within each bin (Figure 6).” Run-1 marker i8 is already here.
 
 **The idea.** In §6.4 the manuscript specifies that the iterative 3σ clip is applied "separately within each bin" of the NaN count, not once to the pooled set. A single clip calibrated on the mostly clear matchups would cut the noisier cloud-edge bins harder, which would flatten the very rise the figure is meant to show. This is a methodological choice that sets the values in Figure `fig:cloud_proximity`. The baseline said only "after the iterative 3σ clip", without saying how it was applied.
@@ -909,7 +909,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 40 % · work share 75 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 55 % · work share 70 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 50 % · work share 70 % · significance 5 · marker i14 (`calls.csv`). In his words: “Keep”
 - **Marker, if attributed:** §7.2 *Comparison with the AATSR analyses*, right after “centred near the equator (mean latitude 0.3°N).” The sampling finding ("A large part of the difference is likely to be one of sampling…"), not the opening sentence the anchor names.
 
 **The idea.** §7.2 and Table 3 compare the present night-time `σ_AMSR-E` with the two earlier three-way analyses that used AATSR rather than MODIS (O'Carroll et al. 2008; Tsamalis et al. 2018). Their buoy values agree with ours, but their AMSR-E values do not. Over all latitudes both published values exceed this paper's upper bound (`eq:tc_upper`), so the gap cannot come from an error shared by AMSR-E and MODIS. Most of the gap is attributed to sampling: Tsamalis's night-time triples lie mainly at southern mid-latitudes, where `σ_AMSR-E` is large in both analyses, while this paper's are centred near the equator; north of 35°S the two agree. Two differences of method (no footprint averaging and up to 3 h time separation in the AATSR analyses; possible shared error between the two *Aqua* sensors) are noted as acting in the direction of the remaining difference. None of this comparison was in the baseline.
@@ -922,7 +922,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 70 % · work share 85 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 55 % · work share 70 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 70 % · work share 85 % · significance 3 · marker i15 (`calls.csv`). In his words: “Keep”
 - **Marker, if attributed:** §7.2 *Comparison with the AATSR analyses*, right after “evident in the figures of Section 6.5.” Run-1 marker i3 is already here.
 
 **The idea.** In §7.2 the manuscript agrees with Tsamalis (2022) that AMSR-E day–night differences come mainly from wind speed, but points out a confound in his test. Applying the same 10 m/s threshold to day and night moves the night-time collocations from about 25°S to about 40°S, so his agreement between day and night cannot separate a wind dependence from a latitude dependence. The present analysis instead compares day and night within the same wind-speed bins (Figure 5), with mean absolute latitudes agreeing within 0.6° per bin. This is what lets the paper claim its day–night result as independent support rather than a repeat. It was not in the baseline, which cited Tsamalis only for the formulation.
@@ -962,7 +962,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 90 % · work share 90 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 50 % · work share 70 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 90 % · work share 90 % · significance 3 · marker i16 (`calls.csv`). In his words: “Keep”
 - **Proposed call:** `i`, originated part of the idea · idea share 65 % · work share 90 % (`adjudication/proposals_4.md`)
 - **Marker, if attributed:** §7.3 *Representativeness in the buoy error*, right after “to 0.16 against 0.44 °C in the most variable.” The platform-by-decile result, one sentence after "Buoys also differ among themselves.".
 
@@ -976,7 +976,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 70 % · work share 85 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 45 % · work share 65 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 70 % · work share 85 % · significance 5 · marker i17 (`calls.csv`). In his words: “Keep”
 - **Proposed call:** `i`, originated part of the idea · idea share 70 % · work share 85 % (`adjudication/proposals_4.md`)
 - **Marker, if attributed:** §7.4 *Reading the stratified values*, at the end of the sentence containing “only the change of one estimate relative to the other is free of”. Run-1 marker i10 is already here.
 
@@ -990,7 +990,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 70 % · work share 80 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 50 % · work share 65 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 50 % · work share 80 % · significance 3 · marker i18 (`calls.csv`). In his words: “Keep”
 - **Marker, if attributed:** §7.4 *Reading the stratified values*, right after “Three quantities should be kept distinct in reading the stratified values.” Run-1 marker i11 is already here.
 
 **The idea.** §7.4 asks the reader to keep three quantities apart. The bootstrap intervals measure sampling precision and are necessarily narrow at N = 495,187, which says nothing about whether the estimates are well determined in any broader sense. The bounds of `eq:tc_upper` and `eq:tc_lower` bracket the true `σ`. The variation of the estimated `σ` across latitude bands and seasons (Figure `fig:hovmoller`) is a third thing, and part of it may be variation in `c_AM` rather than in the sensor errors. This guards against reading narrow error bars or stratified patterns as more than they are. The baseline had bootstrap intervals but not this distinction.
@@ -1042,7 +1042,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 90 % · work share 90 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 80 % · work share 80 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Reject** · assistant's idea share 85 % (models' mean) · work share 85 % (models' mean) · significance 3 (`calls.csv`). In his words: “Do not keep. This is not a big deal in that it is quit obvious.”
 - **Marker, if attributed:** §7.5.1 *Sensor error correlations*, right after “understates the true rise.”
 
 **The idea.** §7.5.1 proposes that a `c_AM` increasing with wind speed would produce both the fall of `σ_MODIS` and the rise of `σ_buoy`, since by `eq:tc_bias` it lowers the two sensor estimates equally and raises the buoy estimate; it would also mean the estimated rise of `σ_AMSR-E` understates the true rise. The subsection's title presents Figure 5 as a case study of how the three estimates would move together under correlated sensor errors. The paragraph then qualifies it with the fixed-SST result of K77. Not in the baseline.
@@ -1069,7 +1069,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 40 % · work share 75 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 75 % · work share 75 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 40 % · work share 75 % · significance 3 · marker i19 (`calls.csv`). In his words: “Keep”
 - **Proposed call:** `i`, originated part of the idea · idea share 55 % · work share 80 % (`adjudication/proposals_4.md`)
 - **Marker, if attributed:** §7.5.2 *Spatio-temporal variability of the three-way σ*, right after “a substantial part of the rise but probably not all of it.” The assistant's verdict, one sentence after the anchor.
 
@@ -1083,7 +1083,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 80 % · work share 90 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 60 % · work share 70 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 50 % · work share 90 % · significance 3 · marker i20 (`calls.csv`). In his words: “Keep”
 - **Marker, if attributed:** §7.5.2 *Spatio-temporal variability of the three-way σ*, right after “changes much less with season.” The continental-outflow sentence, one after the anchor "We suggest that the hemispheric contrast…".
 
 **The idea.** §7.5.2 suggests that the hemispheric contrast in the seasonal profiles (AMSR-E and MODIS varying oppositely with season at northern mid and high latitudes, Figure `fig:hovmoller`) reflects the seasonal cycle of the conditions already identified. Northern oceans, bordered by continents that send cold, dry air over them in winter, get stronger winds, colder water and presumably a drier atmosphere in winter, each of which raises `σ_AMSR-E` or lowers `σ_MODIS`; the open Southern Ocean, under year-round westerlies, changes much less. Not in the baseline.
@@ -1096,7 +1096,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 60 % · work share 85 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 80 % · work share 75 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 60 % · work share 80 % · significance 3 · marker i21 (`calls.csv`). In his words: “Keep”
 - **Marker, if attributed:** §7.5.2 *Spatio-temporal variability of the three-way σ*, right after “which contaminates IR SST retrievals”. After the two references that close the sentence.
 
 **The idea.** The last sentence of §7.5.2 ties the large summer `σ_MODIS` between 10°N and 25°N to the boreal-summer maximum of Saharan and Arabian dust (Prospero et al. 2002), which contaminates infrared SST retrievals. The baseline already linked high `σ_MODIS` in the tropical Atlantic and Indian Oceans to dust, but not its seasonal maximum.
@@ -1122,7 +1122,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 80 % · work share 85 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 55 % · work share 70 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 40 % · work share 80 % · significance 3 · marker i22 (`calls.csv`). In his words: “Keep”
 - **Proposed call:** `i`, originated part of the idea · idea share 85 % · work share 90 % (`adjudication/proposals_4.md`)
 - **Marker, if attributed:** §A *Three-way σ as a function of across-track position*, right after “with the AMSR-E footprint as the reference area).”
 
@@ -1136,7 +1136,7 @@ The titles and descriptions were written by fresh agents from the manuscript, th
 
 - **Claude:** `i`, originated part of the idea · assistant's idea share 60 % · work share 75 %
 - **ChatGPT:** `i`, originated part of the idea · assistant's idea share 55 % · work share 70 %
-- **Authors (P.C.):** not yet reviewed.
+- **Authors (P.C.):** **Include** · assistant's idea share 50 % · work share 75 % · significance 5 · marker i23 (`calls.csv`). In his words: “Keep”
 - **Marker, if attributed:** §B *Area-mismatch terms in the three-way solution*, right after “lists where each process lands.” One marker for the appendix's derivation, at the sentence pointing to its summary table.
 
 **The idea.** Appendix B extends the model so that convolved MODIS, too, may not represent the whole footprint (when some cells are invalid), adding a term `δ_AM` beside the buoy's `δ_AB`. It shows each area term is assigned entirely to the source whose area differs from the reference, and their covariance is added to the AMSR-E estimate and subtracted from the other two (`eq:app_area_bias`). Table `tab:app_area_terms` lists where each process lands (missed cloud, partial coverage, buoy point, shared sensor error, correlated area terms), and an L3 version (`eq:app_area_l3`) underlies K66. It supplies the accounting behind several Discussion arguments, including what an increase in `σ_buoy` requires. Not in the baseline.

@@ -84,7 +84,7 @@ function H = plot_hovmoller(varargin)
             ax = nexttile(tl);
         end
         if j < 4
-            Z = H.sigma(:, :, j);  lim = o.CLim;  lab = 'σ̂ (°C)';
+            Z = H.sigma(:, :, j);  lim = o.CLim;  lab = 'σ̂ (K)';
         else
             Z = log10(H.N);  Z(H.N == 0) = NaN;  lim = [0 ceil(max(Z(:)))];  lab = 'log_{10} N';
         end
@@ -153,13 +153,13 @@ function zonal_profiles(f, k, Z, hax, hcb)
         end
         grid(ax, 'on');  box(ax, 'on');  xlim(ax, [0.1 0.6]);  ylim(ax, [-70 80]);
         ax.XTick = 0.2:0.1:0.5;
-        ax.YTick = [-50 -25 0 25 50];   % grid lines at +-25 like those at 0 and +-50 (P738)
+        ax.YTick = -60:20:60;   % as the Hovmoller panels (LOG P1208); was [-50 -25 0 25 50] (P738)
         if panel == 2
-            ax.YTickLabel = {'50°S', '25°S', '0°', '25°N', '50°N'};   % labelled on the seasonal panel only (all five, P739)
+            ax.YTickLabel = compose('%d', -60:20:60);   % labelled on the seasonal panel only (P739); was 50°S ... 50°N
         else
             ax.YTickLabel = {};
         end
-        if k == 3, xlabel(ax, 'σ̂ (°C)'); else, ax.XTickLabel = {}; end
+        if k == 3, xlabel(ax, 'σ̂ (K)'); else, ax.XTickLabel = {}; end
         letter = sprintf('(%c)', 'a' + 3 * (k - 1) + panel);
         if k == 1
             title(ax, [letter ' ' ternary(panel == 1, 'All / day / night', 'By season')]);

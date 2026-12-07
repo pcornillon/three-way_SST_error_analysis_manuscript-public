@@ -195,7 +195,7 @@ function make_figure(Q, P, Rg, outDir, name, ttl, gen)
                 title(ax(j, k), {t, sprintf('N = %d', Q(k).N)}, ...
                       'FontWeight', 'normal', 'FontSize', 9);
             end
-            if k == 1, ylabel(ax(j, k), [rl{j} ' (^{\circ}C)']); end
+            if k == 1, ylabel(ax(j, k), [rl{j} ' (K)']); end
         end
         set(ax(j, :), 'YLim', [0 0.6]);
     end

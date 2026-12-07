@@ -28,7 +28,11 @@ import tarfile
 EXCLUDE = ('LATEX/', 'DOCS/journal_requirements/', 'DOCS/public_release/',
            # Arup's notebooks as he sent them (ISSUE_ANALYSES/Figure_8/README.md): his code, not ours
            'ISSUE_ANALYSES/Figure_8/3wayAnalysis_clean.ipynb',
-           'ISSUE_ANALYSES/Figure_8/fig05_cloud_proximity.ipynb')
+           'ISSUE_ANALYSES/Figure_8/fig05_cloud_proximity.ipynb',
+           # publisher's PDF of Gentemann et al. (2014), Wiley's copyright: not ours to redistribute
+           'DOCS/JGR Oceans - 2014 - Gentemann',
+           # Peter's own attribution notes (LOG P1156): kept private at his request
+           'DOCS/attribution_comparison/run2/peters-attribution.rtf')
 MIN_GLOBAL = 20
 # regex replacements and must-not-remain patterns; kept in DOCS/public_release/, which is not published
 PATTERNS = json.load(open('DOCS/public_release/patterns.json', encoding='utf-8'))
@@ -38,7 +42,7 @@ repository except the `LATEX/` folder, which contains the manuscript's sources a
 build, and `DOCS/journal_requirements/`, which holds a copy of the journal's template: MDPI's
 terms for its LaTeX template do not allow it to be redistributed. The manuscript itself will
 be available from the journal once published. Also left out are the lists of what was
-redacted (`DOCS/public_release/`), since they quote it. Everything else (the spine files,
+redacted (`DOCS/public_release/`), since they quote it, the publisher's PDF of a cited paper, and one file of personal notes on the attribution. Everything else (the spine files,
 `SESSIONS/`, `ISSUE_ANALYSES/` and the rest of `DOCS/`) is here, with some
 personal remarks, internal network addresses and private links replaced by bracketed
 placeholders such as `[redacted: personal]`. Nothing about the paper's ideas, processing or

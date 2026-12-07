@@ -34,6 +34,7 @@ function G = plot_sigma_sst_wind_map(varargin)
     p.addParameter('CLim', [0.2 0.5]);
     p.addParameter('OutDir', fullfile('ISSUE_ANALYSES', 'amsre_sigma_sst_vs_wind'));
     p.addParameter('Format', 'pdf');
+    p.addParameter('Counts', false);   % true with three instruments: 2 x 2, panel (d) the matchup count of every occupied bin (LOG P1209)
     p.parse(varargin{:});  o = p.Results;
 
     S = matchup_source(o.Generation);
@@ -50,10 +51,36 @@ function G = plot_sigma_sst_wind_map(varargin)
         sum(N), nnz(N >= o.MinN), o.MinN, sum(N(N >= o.MinN)));
 
     ni = numel(o.Instruments);  names = {'AMSR-E', 'MODIS', 'buoy'};
+    sc = (o.SSTEdges(1:end - 1) + o.SSTEdges(2:end)) / 2;  wc = (o.WindEdges(1:end - 1) + o.WindEdges(2:end)) / 2;
+    if o.Counts && ni == 3
+        % 2 x 2 with counts (LOG P1209): every panel has its own colour bar, so the four stay the same size
+        sz = o.Size;  if isempty(sz), sz = [1150 950]; end
+        f = figure('Visible', 'off', 'Position', [50 50 sz]);
+        tl = tiledlayout(f, 2, 2, 'TileSpacing', 'compact');
+        for j = 1:4
+            ax = nexttile(tl);
+            if j <= 3
+                Z = G.sig(:, :, o.Instruments(j));  imagesc(ax, wc, sc, Z, 'AlphaData', ~isnan(Z));  clim(ax, o.CLim);
+                cb = colorbar(ax);  cb.Label.String = 'σ̂ (K)';
+                title(ax, sprintf('(%c) σ̂_{%s}', 'a' + j - 1, names{o.Instruments(j)}));
+            else
+                Z = log10(G.N);  Z(G.N == 0) = NaN;  imagesc(ax, wc, sc, Z, 'AlphaData', ~isnan(Z));
+                clim(ax, [0 ceil(max(Z(:)))]);  cb = colorbar(ax);  cb.Label.String = 'log_{10} N';
+                title(ax, '(d) N matchups');
+                fprintf('panel d: %d occupied bins, N from %d to %d; %d below MinN = %d\n', nnz(G.N), ...
+                    min(G.N(G.N > 0)), max(G.N(:)), nnz(G.N > 0 & G.N < o.MinN), o.MinN);
+            end
+            set(ax, 'YDir', 'normal');  colormap(ax, parula);  box(ax, 'on');
+            if mod(j, 2) == 1, ylabel(ax, 'Buoy SST (°C)'); else, ax.YTickLabel = {}; end
+            if j >= 3, xlabel(ax, 'AMSR-E wind speed (m s^{-1})'); else, ax.XTickLabel = {}; end
+        end
+        fontsize(f, o.FontSize, 'points');
+        save_figure(f, o.OutDir, 'sigma_sst_wind_map_counts', o.Format);
+        return
+    end
     sz = o.Size;  if isempty(sz), sz = [900 + 700 * (ni - 1) 650]; end
     f = figure('Visible', 'off', 'Position', [50 50 sz]);
     tl = tiledlayout(f, 1, ni, 'TileSpacing', 'compact');
-    sc = (o.SSTEdges(1:end - 1) + o.SSTEdges(2:end)) / 2;  wc = (o.WindEdges(1:end - 1) + o.WindEdges(2:end)) / 2;
     for j = 1:ni
         q = o.Instruments(j);  Z = G.sig(:, :, q);  ax = nexttile(tl);
         imagesc(ax, wc, sc, Z, 'AlphaData', ~isnan(Z));
@@ -61,15 +88,15 @@ function G = plot_sigma_sst_wind_map(varargin)
         if ni == 1, xlabel(ax, 'AMSR-E wind speed (m s^{-1})'); end
         if j == 1, ylabel(ax, 'Buoy SST (°C)'); else, ax.YTickLabel = {}; end   % shared axes, LOG P665
         if ni == 1 && o.Title
-            title(ax, sprintf('Three-way σ̂_{%s}, %g °C \\times %g m s^{-1} bins, N \\geq %d', ...
+            title(ax, sprintf('Three-way σ̂_{%s}, %g K \\times %g m s^{-1} bins, N \\geq %d', ...
                 names{q}, diff(o.SSTEdges(1:2)), diff(o.WindEdges(1:2)), o.MinN));
         elseif ni > 1
             title(ax, sprintf('(%c) σ̂_{%s}', 'a' + j - 1, names{q}));
         end
     end
     if ni > 1, xlabel(tl, 'AMSR-E wind speed (m s^{-1})'); end
-    cb = colorbar(ax);  cb.Layout.Tile = 'east';  cb.Label.String = 'σ̂ (°C)';
-    if ni == 1, cb.Label.String = sprintf('σ̂_{%s} (°C)', names{o.Instruments}); end
+    cb = colorbar(ax);  cb.Layout.Tile = 'east';  cb.Label.String = 'σ̂ (K)';
+    if ni == 1, cb.Label.String = sprintf('σ̂_{%s} (K)', names{o.Instruments}); end
     fontsize(f, o.FontSize, 'points');
     if ni == 1 && o.Instruments == 1
         save_figure(f, o.OutDir, 'sigma_amsre_sst_wind_map', o.Format);

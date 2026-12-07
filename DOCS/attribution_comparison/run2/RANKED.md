@@ -66,9 +66,9 @@
 <td>Averaging 1 km MODIS into 10 km cells barely lowers its spread against buoys, so the surviving error is correlated (§4)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">40</td>
+<td align="right">10 (Peter)</td>
 <td>explained why 10 km averaging barely lowers the spread (pixel errors correlated); underlies the Abstract&#x27;s residual-atmospheric-contamination sentence</td>
-<td></td>
+<td>Include; idea share 10%; work share 65%; marker p1</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">5</td>
@@ -76,9 +76,9 @@
 <td>Only one matchup is kept per satellite cell per orbit, the buoy report nearest in time (§5.1)</td>
 <td align="center">d</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">60</td>
+<td align="right">80 (Peter)</td>
 <td>found satellite values reused (~3.5 rows per cell) and offered the remedy Peter chose; changed N and σ_buoy 0.232 → 0.239 °C at the time (D85)</td>
-<td></td>
+<td>Include; idea share 80%; work share 80%; marker i3</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">5</td>
@@ -86,9 +86,9 @@
 <td>Only one matchup is kept per buoy per orbit, the buoy identified by its iQuam platform ID (§5.1)</td>
 <td align="center">d</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">≈45</td>
+<td align="right">75 (Peter)</td>
 <td>found same-drifter repeats and proposed one per buoy per orbit; Peter required iQuam IDs; changed N and σ_buoy (D87, D88)</td>
-<td></td>
+<td>Include; idea share 75%; work share 80%; marker i4</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">5</td>
@@ -96,9 +96,9 @@
 <td>Because buoy variance cannot be negative, the buoy-difference variances bound each sensor error from above (§5.3)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">≈60</td>
+<td align="right">70 (Peter)</td>
 <td>derived the upper bounds from non-negative buoy variance (D21); in the Abstract and Conclusions brackets</td>
-<td></td>
+<td>Include; idea share 70%; work share 80%; marker i6</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">5</td>
@@ -106,9 +106,9 @@
 <td>Since a correlation cannot fall below −1, the data also bound each sensor error from below, whatever the sign of the covariance (§5.3)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">≈60</td>
+<td align="right">80 (Peter)</td>
 <td>found the sign-free lower limits after they had been withdrawn; Peter supplied the derivation (D90); in the Abstract and Conclusions brackets</td>
-<td></td>
+<td>Include; idea share 80%; work share 80%; marker i7</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">5</td>
@@ -126,9 +126,9 @@
 <td>At matched wind speed, day and night AMSR-E estimates agree, so the global day–night difference is a wind-speed effect (§6.3)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">≈55</td>
+<td align="right">60 (Peter)</td>
 <td>diagnosed the day-night difference as filter selection, not geophysics; &#x27;by day and by night alike&#x27; is in the Conclusions</td>
-<td></td>
+<td>Include; idea share 60%; work share 80%; marker i12</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">5</td>
@@ -136,9 +136,9 @@
 <td>In the cloud analysis, the iterative 3σ clip is applied separately within each invalid-count bin (§6.4)</td>
 <td align="center">e</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">≈65</td>
+<td align="right">60 (Peter)</td>
 <td>proposed the within-bin clip, which sets the Abstract&#x27;s 0.27 → 0.37 °C (D67); provisional: the pooled-clip values on the current data are unmeasured</td>
-<td></td>
+<td>Include; idea share 60%; work share 75%; marker i13</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">5</td>
@@ -146,9 +146,9 @@
 <td>The AATSR-based three-way analyses give higher AMSR-E values, mostly because their matchups sit at southern mid-latitudes (§7.2)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">≈50</td>
+<td align="right">50 (Peter)</td>
 <td>found sampling explains most of the AATSR gap; the sampling explanation is in the Conclusions</td>
-<td></td>
+<td>Include; idea share 50%; work share 70%; marker i14</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">5</td>
@@ -156,9 +156,9 @@
 <td>Only the change of one sensor estimate relative to the other is free of the error covariance `c_AM` (§7.4)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">70</td>
+<td align="right">70 (Peter)</td>
 <td>derived that c_AM cancels from the difference of the two sensor estimates; the Conclusions&#x27; last caveat rests on it</td>
-<td></td>
+<td>Include; idea share 70%; work share 85%; marker i17</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">5</td>
@@ -166,9 +166,9 @@
 <td>Appendix B: where each area-mismatch term and their covariance land in the three-way solution (§B)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">≈60</td>
+<td align="right">50 (Peter)</td>
 <td>derived where each area term lands (Appendix B); the Conclusions&#x27; L3 explanation cites it</td>
-<td></td>
+<td>Include; idea share 50%; work share 75%; marker i23</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">4</td>
@@ -176,9 +176,9 @@
 <td>Natural-neighbour interpolation of AMSR-E trades slight smoothing against displacement, at little cost to σ (§3.2)</td>
 <td align="center">c A+</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">30</td>
+<td align="right">25 (Peter)</td>
 <td>Peter found the nearest-field error and framed the trade-off; the assistant designed the common-row comparison and found the longitude defect behind the _lonfix rebuild (test A+, borderline_2.md); measured σ_AMSR-E difference 0.0032 °C, 0.87 % (nearest_vs_natural_lonfix README)</td>
-<td></td>
+<td>Include; idea share 25%; work share 70%; marker i2</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">4</td>
@@ -186,9 +186,9 @@
 <td>Only drifting and tropical moored buoys are used, because other platforms disagree far more with the sensors (§3.3)</td>
 <td align="center">c A+</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">p</code></td>
-<td align="right">≈0</td>
+<td align="right">0 (Peter)</td>
 <td>while tracing numbers no script produced, found the published 1.0–2.2 °C for ships and coastal moorings irreproducible on four filtering bases and recomputed traceable values (D69); news to Peter (test A+, borderline_4.md)</td>
-<td></td>
+<td>Reject; idea share 0%; work share 40%</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">4</td>
@@ -196,9 +196,9 @@
 <td>Sampling uncertainty is estimated by redrawing whole orbits, because matchups from one pass are not independent (§5.3)</td>
 <td align="center">d e</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">≈70</td>
+<td align="right">70 (Peter)</td>
 <td>found the matchup bootstrap too narrow and proposed redrawing whole orbits; the bootstrap SD rose by a factor 1.1-1.2 (Results); not in the Conclusions</td>
-<td></td>
+<td>Include; idea share 70%; work share 90%; marker i10</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">3</td>
@@ -206,9 +206,9 @@
 <td>A sensor-error covariance lowers both sensor estimates and raises the buoy estimate by the same amount (§5.3)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">30</td>
+<td align="right">50 (Peter)</td>
 <td>derived unprompted that c_AM shifts all three estimates by the same amount (eq:tc_bias); the Conclusions-level use is credited at K73</td>
-<td></td>
+<td>Include; idea share 50%; work share 80%; marker i5</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">3</td>
@@ -216,9 +216,9 @@
 <td>Clipping on A−M retains matchups where the two sensor errors agree, which induces a positive error correlation (§5.4)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">≈80</td>
+<td align="right">75 (Peter)</td>
 <td>derived that the A−M clip induces a positive sensor-error correlation; changes no value; not in the Conclusions</td>
-<td></td>
+<td>Include; idea share 75%; work share 90%; marker i8</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">3</td>
@@ -226,9 +226,9 @@
 <td>A Monte Carlo simulation quantifies the bias from correlated sensor errors, which depends only on the ratios of the three σ (§5.5)</td>
 <td align="center">f B</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">p</code></td>
-<td align="right">15</td>
+<td align="right">50 (Peter)</td>
 <td>derived unasked that the simulated biases depend only on the σ ratios; found the baseline r_AM → 1 sentence wrong, since cut (test B, low confidence, borderline_4.md)</td>
-<td></td>
+<td>Include; idea share 50%; work share 60%; marker i9</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">3</td>
@@ -236,9 +236,9 @@
 <td>Sampling uncertainty still matters when strata are compared, because a correlated-error shift common to all strata cancels in their difference (§5.5)</td>
 <td align="center">f a</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">≈50</td>
+<td align="right">50 (Peter)</td>
 <td>found the 0.01 °C clause wrong for small strata and raised the cancellation argument; not in the Conclusions</td>
-<td></td>
+<td>Reject; idea share 50%; work share 80%</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">3</td>
@@ -246,9 +246,9 @@
 <td>Tsamalis&#x27;s 10 m/s wind threshold also moves the night sample south, so his day–night agreement cannot separate wind from latitude (§7.2)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">≈60</td>
+<td align="right">70 (Peter)</td>
 <td>identified that Tsamalis&#x27;s wind threshold also moves the night sample south; §7.2, not stated in the Conclusions</td>
-<td></td>
+<td>Include; idea share 70%; work share 85%; marker i15</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">3</td>
@@ -256,9 +256,9 @@
 <td>Moored buoys give a lower buoy estimate than drifters in every tenth of the spread (§7.3)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">65</td>
+<td align="right">90 (Peter)</td>
 <td>split the buoys by platform unprompted; moored below drifters in every decile; not in the Conclusions</td>
-<td></td>
+<td>Include; idea share 90%; work share 90%; marker i16</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">3</td>
@@ -266,9 +266,9 @@
 <td>Bootstrap precision, the bounds on `σ`, and the spread across strata are three different things (§7.4)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">≈60</td>
+<td align="right">50 (Peter)</td>
 <td>proposed keeping bootstrap precision, bounds and stratum spread distinct; Peter refined it (D92); §7.4</td>
-<td></td>
+<td>Include; idea share 50%; work share 80%; marker i18</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">3</td>
@@ -278,7 +278,7 @@
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
 <td align="right">≈85</td>
 <td>proposed a wind-dependent c_AM to explain the MODIS fall and buoy rise; a Discussion hypothesis</td>
-<td></td>
+<td>Reject</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">3</td>
@@ -286,9 +286,9 @@
 <td>Cold water&#x27;s loss of 6.9 GHz sensitivity to SST can explain a substantial part, though probably not all, of AMSR-E&#x27;s poleward rise (§7.5.2)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">55</td>
+<td align="right">40 (Peter)</td>
 <td>estimated how much of the AMSR-E rise the 6.9 GHz sensitivity loss explains; a Discussion hypothesis</td>
-<td></td>
+<td>Include; idea share 40%; work share 75%; marker i19</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">3</td>
@@ -296,9 +296,9 @@
 <td>The northern seasonal contrast reflects cold, dry continental outflow in winter, absent over the open Southern Ocean (§7.5.2)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">≈70</td>
+<td align="right">50 (Peter)</td>
 <td>proposed continental outflow for the northern seasonal contrast; a Discussion hypothesis</td>
-<td></td>
+<td>Include; idea share 50%; work share 90%; marker i20</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">3</td>
@@ -306,9 +306,9 @@
 <td>The large boreal-summer MODIS estimate at 10–25°N is consistent with the summer maximum of Saharan and Arabian dust (§7.5.2)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">≈70</td>
+<td align="right">60 (Peter)</td>
 <td>linked the summer MODIS maximum at 10-25°N to the dust season; a Discussion hypothesis</td>
-<td></td>
+<td>Include; idea share 60%; work share 80%; marker i21</td>
 </tr>
 <tr style="background:transparent;">
 <td align="center">3</td>
@@ -316,9 +316,9 @@
 <td>Finer MODIS fields shift the footprint-to-point mismatch from the buoy estimate to the AMSR-E estimate (§A)</td>
 <td align="center">f</td>
 <td align="center"><code style="background:transparent; padding:0; border:none; border-radius:0;">i</code></td>
-<td align="right">85</td>
+<td align="right">40 (Peter)</td>
 <td>found that finer MODIS moves the mismatch from the buoy to AMSR-E; Appendix A</td>
-<td></td>
+<td>Include; idea share 40%; work share 80%; marker i22</td>
 </tr>
 </tbody>
 </table>

@@ -1,0 +1,7 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+headline set: 495187 matchups; 489109 inside the grid
+cells solved (N >= 200): 268, holding 482503 matchups
+sigma AMSR-E over solved cells: min 0.222, max 0.475
+sigma MODIS over solved cells: min 0.063, max 0.425
+sigma buoy over solved cells: min 0.089, max 0.589
+wrote ISSUE_ANALYSES/amsre_water_vapour/sigma_vapor_lat_image.pdf

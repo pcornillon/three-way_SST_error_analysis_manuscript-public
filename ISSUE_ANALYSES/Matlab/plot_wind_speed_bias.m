@@ -24,6 +24,7 @@ function T = plot_wind_speed_bias(varargin)
     p.addParameter('OutDir', fullfile('ISSUE_ANALYSES', 'lonfix_regeneration', 'figures'), @ischar);
     p.addParameter('Format', 'pdf', @ischar);
     p.addParameter('YLim', [-0.5 1.0], @isnumeric);   % [-1.5 2.5] while the bands were drawn (LOG P787)
+    p.addParameter('XMax', 20, @(x) isscalar(x) && x > 0);   % 10 tried for Figure 1 (LOG P1208)
     p.addParameter('Bands', false, @(x) islogical(x) || isnumeric(x));   % true before LOG P786
     p.parse(varargin{:});  o = p.Results;
     G = matchup_source(char(o.Generation));  aCol = G.amsreCol;
@@ -99,12 +100,13 @@ function T = plot_wind_speed_bias(varargin)
         end
         yline(ax, 0, 'k');
         hx = xline(ax, 6, '--', 'Color', [0.9 0.4 0.4]);
-        xlim(ax, [0 20]); ylim(ax, o.YLim);
-        xlabel(ax, 'Wind speed (m/s)'); ylabel(ax, sprintf('%s minus Buoy (°C)', pairs{i,2}));
+        xlim(ax, [0 o.XMax]); ylim(ax, o.YLim);
+        xlabel(ax, 'Wind speed (m/s)'); ylabel(ax, sprintf('%s minus Buoy (K)', pairs{i,2}));
         title(ax, sprintf('%s: day vs night bias', pairs{i,2}));
         legend(ax, [hl hx], 'Day mean bias', 'Night mean bias', '6 m/s (DW filter cut)');
     end
     name = 'wind_speed';  if strcmpi(o.Table, 'stages13'), name = 'wind_speed_stages13'; end
+    if o.XMax ~= 20, name = sprintf('%s_to%g', name, o.XMax); end
     fontsize(f, 15, 'points');
     save_figure(f, o.OutDir, name, o.Format);
 end

@@ -135,24 +135,45 @@ infer a figure's number from anything here** — read it from `LATEX/main.aux`
 
 ## The matchup dataset
 
-The results rest on the buoy/AMSR-E/MODIS matchups described in the manuscript. The
-per-year files are
-`~/Dropbox/Data/MODIS_L2/matchups_v2/matchups_yyyy.parquet` (yyyy = 2002…2011). They
-are available here because some of the manuscript's open questions may need further
-analysis of the data. Four derived datasets built from them live in the same folder:
+### "The current version" = `pcmask1c`
 
-| File | What it is | Rows |
-|------|------------|-----:|
-| `matchups_combined.parquet` | all valid triples, NaN-screened, all 30 columns | 14,142,219 |
-| `matchups_preclip.parquet` | after cascade stages 1–4, `conv_modis_sst_cs` added | 2,959,813 |
-| `matchups_filtered.parquet` | full cascade including the iterative-3σ clip — **the headline dataset** | 2,892,670 |
-| `matchups_cloudbin.parquet` | the cascade **without** stage 2, slim columns, plus `n3x3_nan` (0–8); its 0-NaN stratum equals `matchups_preclip` | 7,220,584 |
+When Peter says **"the current version"** (of the data or of the manuscript) he means
+generation **`pcmask1c`** (D88): the manuscript in `LATEX/` as it stands, and the ten source files
+it is built from. Its AMSR-E SST is RSS v7 **without** the Gentemann (2014) vapour correction (#78
+is on hold, 2026-11-29). When another generation is adopted, change this paragraph and say so in
+`DECISIONS.md`; until then, every other generation is a candidate or a superseded one.
 
-Since 2026-11-05 (D88) every per-year file of the generation-`pcmask` source,
-`~/Data/three-way/PCC-matchups_natural_pcmask/matchups_yyyy.parquet`, also carries
-`buoy_id`, the iQuam `platform_id` of its buoy, and holds only rows inside the AMSR-E
-record (July 2002 – October 2011). The files as they were before are kept in that
-folder's `pre_buoy_id/` and `pre_trim/`.
+### The one set: the ten source files
+
+`~/Data/three-way/PCC-matchups_natural_pcmask/matchups_yyyy.parquet` (yyyy = 2002…2011; a copy
+on the share, `/Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask/`). 77,171,957 rows, July
+2002 – October 2011, 63 columns (the share copy too, since 2026-12-02). Every table, figure and number of the current version is built
+from these by the scripts in `ISSUE_ANALYSES/Matlab/` (`matchup_source('pcmask1c')`). Beyond the
+matchup values they carry:
+
+| Column | What it is |
+|---|---|
+| `cascade_stage` | where each row left the Table 1 cascade (`cascade_stage_codes.m`); **8 = the headline set, 495,187 rows**; 11–18 the same outside September 2002 – August 2011 |
+| `buoy_id` | the iQuam `platform_id` (D88) |
+| `L2eqa_AMSR_E_SST_nearest`, `cascade_stage_nearest` | nearest-neighbour AMSR-E SST and its cascade (Table 2, Task #74) |
+| `l2eqa_amsre_water_vapor`, `l2eqa_amsre_cloud_liquid_water` | AMSR-E vapour and cloud water at the cell (mm; Task #75) |
+| `l2eqa_amsre_vapor_correction`, `…_nearest` | the Gentemann (2014) correction — **not used** by the current version |
+| `conv_modis_sst_cs` | cool-skin-corrected convolved MODIS SST, the M of every three-way solution (Task #80) |
+| `n3x3_nan` | invalid cells in the 3×3 L2eqa MODIS neighbourhood, 0–9 (Task #80) |
+| `in_cloudbin` | the row is in the cloud-edge figure's table, 1,413,471 rows (Task #80) |
+
+So the headline set is `cascade_stage == 8`, the pre-clip table `cascade_stage` 7 or 8, and the cloud-edge
+table `in_cloudbin`. Earlier states of the files are kept in that folder's `pre_buoy_id/`, `pre_trim/`,
+`pre_cascade_stage/`, `pre_nearest/`, `pre_vapor/` and `pre_selfcontained/`.
+
+### Everything else is derived or superseded
+
+| Folder | Status |
+|---|---|
+| `~/Data/three-way/pcmask1c_derived/` | cached filtered (495,187), pre-clip (502,719) and cloudbin (1,413,471) tables of the current version, built 2026-11-05; they lack the vapour columns |
+| `~/Data/three-way/PCC-matchups_natural_pcmask_vapor/`, `pcmask1v_derived/` | #78's vapour-corrected candidate (`pcmask1v`); **never in the manuscript** |
+| `~/Dropbox/Data/MODIS_L2/matchups_v2/` | the old nearest-neighbour generation and its derived tables (headline 2,892,670); superseded |
+| other `~/Data/three-way/*_derived/` | earlier generations (`lonfix`, `pcmask`, `pcmask1`, `pcmask1b`, `jaxa`, …); superseded |
 
 All matchup and orbit times are **UTC**.
 
@@ -209,6 +230,7 @@ All matchup and orbit times are **UTC**.
   `\ac{L3}`), including `\ac{L2eqa}`; headings use `\acs{}`; `\acresetall` at the top of
   §1 re-defines everything after the abstract, as MDPI requires (2026-10-13).
 - **Numbers** use `siunitx` `\num{}` — e.g. `\num{2892670}`.
+- **Units:** a σ, bias, difference or bin width is in K; a temperature of the water itself is in °C (D101).
 - The manuscript is a *restructured* copy of an original single-file `paper/main.tex`;
   it is content-equivalent but split per section. Some superseded prose is left
   commented out (`%`) beside the current wording — **leave commented alternatives
@@ -292,6 +314,9 @@ not knowable when it is written. The link back is each issue's `README.md`, whic
 | `area_mismatch_terms/` | where the MODIS-coverage and buoy-point area terms land in the three-way solution |
 | `sigma_annual_by_latitude/` | annual σ per instrument in 10° latitude bands, 2002–2011, with per-band trends |
 | `insitu_platform_types/` | σ of satellite − in-situ by iQuam platform type, and when each type is present |
+| `amsre_water_vapour/` | AMSR-E vapour at each matchup; the Gentemann (2014) low-vapour correction (Task #75, D99) |
+| `clipped_matchups/` | where and when the iterative 3σ clip removes matchups (Task #77) |
+| `insitu_wind/` | Figure 5 with the buoy's own wind instead of AMSR-E's (Task #81) |
 
 An analysis prompt names an issue. If none matches, open a new folder and its
 `README.md` and say so; later analyses go there until told otherwise.

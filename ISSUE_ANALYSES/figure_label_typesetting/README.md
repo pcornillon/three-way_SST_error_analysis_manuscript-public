@@ -51,3 +51,22 @@ nine figures that show three-way σ: `iter_sigma_sweep`, `wind_matched_day_night
 interpreter would have changed the font). Numbers checked against the runs behind the installed
 figures (iterative-clip, cloud-proximity and Figure A1 tables identical). Output `hat_2026-11-12/`;
 run logs `run_2026-11-12_hat_labels.txt`, `run_2026-11-12_hat_correlated_sim.txt`.
+
+## Differences in K, water temperature in °C (2026-11-22, `LOG.md` P1118, D101)
+
+**Functions used:** `ISSUE_ANALYSES/Matlab/run_kelvin_label_figures.m` (the σ̂ driver above plus
+`plot_residual_distribution` and `plot_wind_speed_bias`), `ISSUE_ANALYSES/Python/correlated_error_simulation_fig.py`.
+
+Every label giving a σ, a difference or a bin width changed from °C to K in the plotting functions;
+the "Buoy SST (°C)" axis of `sigma_sst_wind_map` stays, being a water temperature. All 11 data
+figures in the build redrawn on `pcmask1c` into `kelvin_2026-11-22/` and copied into `LATEX/figures/`
+under their installed names (`hovmoller_zonal.pdf` → `hovmoller_profiles.pdf`,
+`sigma_sst_wind_map_amsre_modis_buoy.pdf` → `sigma_sst_wind_map.pdf`, `wind_speed_stages13.pdf` →
+`wind_speed.pdf`). Run logs `run_2026-11-22_kelvin_labels.txt` (13 min in all, 4 of them the
+wind-speed figure) and `run_2026-11-22_kelvin_correlated_sim.txt`.
+
+**Numbers unchanged:** the printed output of the eight figures redrawn on 2026-11-12 is identical to
+`run_2026-11-12_hat_labels.txt`, and the correlated-error run identical to
+`run_2026-11-12_hat_correlated_sim.txt`. The residual statistics (mean −0.0157, sd 0.4650; clipped
+−0.0267, 0.4164) and the wind-bin standard errors match the values recorded for the installed figures
+(`wind_speed_error_bars/README.md`).

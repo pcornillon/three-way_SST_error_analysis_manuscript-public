@@ -40,7 +40,7 @@ function T = plot_iter_sigma_sweep(varargin)
             'LineWidth', 1.5, 'MarkerSize', 5, 'CapSize', 3);   % +-1 orbit-bootstrap SD (sampling only; Peter, LOG P787)
     end
     legend(ax, 'σ̂ AMSR-E', 'σ̂ MODIS', 'σ̂ Buoy', 'Location', 'southeast');   % LOG P874 (review B27): northwest hid the buoy points at clip 1.5-1.9
-    xlabel(ax, 'Iterative sigma-clipping threshold'); ylabel(ax, 'Three-way error σ̂ (°C)');
+    xlabel(ax, 'Iterative sigma-clipping threshold'); ylabel(ax, 'Three-way error σ̂ (K)');
     title(ax, 'Three-way errors vs iterative sigma-clipping threshold');
     fontsize(f, 13, 'points');
     save_figure(f, o.OutDir, 'iter_sigma_sweep', o.Format);

@@ -49,3 +49,9 @@ wind     sigma_AMSR-E  sigma_MODIS   n
 
 Above 6 m/s, `sigma_AMSR-E` rises by 55 % by day (0.308 -> 0.478) and 59 % at night (0.303 -> 0.481);
 `sigma_MODIS` falls by 40 % and 38 %.
+
+## Figure 1 cut at 10 m/s (LOG.md P1208, 2026-12-06)
+
+`wind_speed_stages13_to10.pdf`: Figure 1 (`fig:wind_speed`) redrawn with `plot_wind_speed_bias('Generation','pcmask1c','Table','stages13','XMax',10)`,
+to drop the wiggles above 10 m/s (discussed with Chelle Gentemann). A preview only: not installed in `LATEX/figures/`, caption unchanged.
+The full 0–20 m/s version is Figure 3 of Gentemann (2014).

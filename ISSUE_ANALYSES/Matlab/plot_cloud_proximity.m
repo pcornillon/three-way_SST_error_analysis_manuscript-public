@@ -76,7 +76,7 @@ function T = plot_cloud_proximity(varargin)
     end
     legend(ax, 'σ̂ AMSR-E', 'σ̂ MODIS', 'σ̂ Buoy', 'Location', 'northoutside', 'Orientation', 'horizontal');   % was northwest, over the AMSR-E line at the larger type (LOG P669)
     xlabel(ax, {'NaN count in 3x3 MODIS neighbourhood', '(0 = all nine cells valid, 8 = only centre valid)'});   % two lines at the larger type, P669
-    ylabel(ax, 'Three-way error σ̂ (°C)');
+    ylabel(ax, 'Three-way error σ̂ (K)');
     title(ax, 'Three-way σ̂ vs cloud proximity (3\sigma-clipped)');  xticks(ax, 0:8);
     ax = nexttile(tl);
     bar(ax, 0:8, N, 'FaceColor', [0.33 0.51 0.7], 'BaseValue', 1); set(ax, 'YScale', 'log'); grid(ax, 'on');

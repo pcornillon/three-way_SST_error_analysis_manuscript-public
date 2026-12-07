@@ -1,0 +1,140 @@
+pcmask1c: 502719 pre-clip, 495187 kept, 7532 removed (1.50 %); post-clip table 495187 rows
+A-M of kept rows: mean -0.027, sd 0.416 degC; clip edge mu +- 3 sd = [-1.276, 1.223]
+removed with A-M above the mean (AMSR-E warm vs MODIS): 5300 (70.4 %); below: 2232
+removed rows where |A-B| > |M-B| (AMSR-E further from buoy): 37.3 %
+  of those above the mean: 21.7 %; below the mean: 74.4 %
+  A-B of removed rows, median: above-mean 0.30, below-mean -1.12 degC
+  M-B of removed rows, median: above-mean -1.26, below-mean 0.36 degC
+
+by latitude band (10 deg):
+       -70  n     605  removed    11   1.82 %  z  +0.6
+       -60  n   11013  removed   306   2.78 %  z +11.1  *
+       -50  n   24753  removed   608   2.46 %  z +12.4  *
+       -40  n   46194  removed   696   1.51 %  z  +0.1
+       -30  n   53567  removed   264   0.49 %  z -19.2  *
+       -20  n   42917  removed   218   0.51 %  z -16.9  *
+       -10  n   69934  removed   382   0.55 %  z -20.7  *
+         0  n   49163  removed   605   1.23 %  z  -4.9  *
+        10  n   53680  removed  1137   2.12 %  z +11.8  *
+        20  n   70622  removed  1202   1.70 %  z  +4.5  *
+        30  n   50943  removed  1120   2.20 %  z +13.0  *
+        40  n   17582  removed   601   3.42 %  z +21.0  *
+        50  n    6041  removed   159   2.63 %  z  +7.3  *
+        60  n    3358  removed   111   3.31 %  z  +8.6  *
+        70  n    2347  removed   112   4.77 %  z +13.1  *
+
+by year (calendar):
+      2002  n   11118  removed   110   0.99 %  z  -4.4  *
+      2003  n   34884  removed   525   1.50 %  z  +0.1
+      2004  n   43011  removed   638   1.48 %  z  -0.3
+      2005  n   53591  removed   674   1.26 %  z  -4.6  *
+      2006  n   64258  removed   898   1.40 %  z  -2.1
+      2007  n   58914  removed   918   1.56 %  z  +1.2
+      2008  n   63242  removed   978   1.55 %  z  +1.0
+      2009  n   63586  removed  1030   1.62 %  z  +2.5
+      2010  n   67479  removed  1105   1.64 %  z  +3.0
+      2011  n   42636  removed   656   1.54 %  z  +0.7
+
+by calendar month:
+         1  n   44782  removed   537   1.20 %  z  -5.2  *
+         2  n   41326  removed   483   1.17 %  z  -5.5  *
+         3  n   44275  removed   555   1.25 %  z  -4.2  *
+         4  n   38369  removed   532   1.39 %  z  -1.8
+         5  n   40802  removed   793   1.94 %  z  +7.4  *
+         6  n   38542  removed   848   2.20 %  z +11.3  *
+         7  n   43451  removed  1009   2.32 %  z +14.1  *
+         8  n   45625  removed   937   2.05 %  z  +9.8  *
+         9  n   42245  removed   530   1.25 %  z  -4.1  *
+        10  n   42634  removed   487   1.14 %  z  -6.1  *
+        11  n   38020  removed   359   0.94 %  z  -8.9  *
+        12  n   42648  removed   462   1.08 %  z  -7.1  *
+
+by is_day:
+         0  n  301359  removed  3741   1.24 %  z -11.6  *
+         1  n  201360  removed  3791   1.88 %  z +14.2  *
+
+by across-track L2eqa column (20-col bins; 0 and 231 are the edges):
+        20  n    1694  removed    30   1.77 %  z  +0.9
+        40  n   51240  removed   771   1.50 %  z  +0.1
+        60  n   66597  removed   901   1.35 %  z  -3.1  *
+        80  n   75795  removed   962   1.27 %  z  -5.2  *
+       100  n   76208  removed  1104   1.45 %  z  -1.1
+       120  n   70321  removed   993   1.41 %  z  -1.9
+       140  n   63239  removed   947   1.50 %  z  -0.0
+       160  n   54470  removed   944   1.73 %  z  +4.5  *
+       180  n   43154  removed   880   2.04 %  z  +9.3  *
+
+by AMSR-E wind (2 m/s):
+        -2  n     188  removed     5   2.66 %  z  +1.3
+         0  n   20296  removed   257   1.27 %  z  -2.7
+         2  n   46255  removed   582   1.26 %  z  -4.2  *
+         4  n   79166  removed   791   1.00 %  z -11.6  *
+         6  n  200787  removed  2922   1.46 %  z  -1.6
+         8  n  115442  removed  2055   1.78 %  z  +7.9  *
+        10  n   29839  removed   588   1.97 %  z  +6.7  *
+        12  n    7141  removed   195   2.73 %  z  +8.6  *
+        14  n    2649  removed    95   3.59 %  z  +8.8  *
+        16  n     956  removed    42   4.39 %  z  +7.4  *
+
+by buoy SST (4 degC):
+        -4  n     158  removed    11   6.96 %  z  +5.7  *
+         0  n    7787  removed   312   4.01 %  z +18.2  *
+         4  n   15841  removed   538   3.40 %  z +19.7  *
+         8  n   19077  removed   504   2.64 %  z +13.0  *
+        12  n   25057  removed   557   2.22 %  z  +9.4  *
+        16  n   46247  removed   889   1.92 %  z  +7.5  *
+        20  n   88885  removed  1252   1.41 %  z  -2.2
+        24  n  211069  removed  2268   1.07 %  z -16.0  *
+        28  n   88597  removed  1201   1.36 %  z  -3.5  *
+
+by buoy platform type (2 drifting, 3 moored):
+         2  n  451972  removed  7055   1.56 %  z  +3.5  *
+         3  n   50747  removed   477   0.94 %  z -10.4  *
+
+by AMSR-E proximity confidence:
+         4  n  502622  removed  7528   1.50 %  z  -0.0
+
+monthly removed share: median 1.32 %, 5-95 % range 0.87-2.54 %; 37 of 108 months beyond 3 SE
+  2009-07  n  5579  removed  165  2.96 %  z +9.0
+  2008-06  n  4737  removed  141  2.98 %  z +8.4
+  2010-06  n  5229  removed  141  2.70 %  z +7.1
+  2010-07  n  5871  removed  154  2.62 %  z +7.1
+  2007-07  n  5004  removed  133  2.66 %  z +6.8
+  2009-08  n  5810  removed  147  2.53 %  z +6.5
+  2011-08  n  5729  removed  137  2.39 %  z +5.6
+  2004-07  n  3633  removed   90  2.48 %  z +4.9
+
+5x5 cells with >= 200 pre-clip rows: 754; removed share median 1.04 %, 95th pct 4.78 %, max 15.60 %
+cells beyond +3 SE: 93, beyond -3 SE: 64
+    15..  20 lat,   -25..  -20 lon: n   519, removed   67, 12.91 %, z +21.4
+    10..  15 lat,   -25..  -20 lon: n   829, removed   85, 10.25 %, z +20.8
+    15..  20 lat,   -30..  -25 lon: n   634, removed   72, 11.36 %, z +20.4
+    20..  25 lat,   -25..  -20 lon: n  1151, removed   96, 8.34 %, z +19.1
+    15..  20 lat,   -20..  -15 lon: n   538, removed   61, 11.34 %, z +18.8
+    20..  25 lat,    60..   65 lon: n   250, removed   39, 15.60 %, z +18.4
+    20..  25 lat,   -30..  -25 lon: n  1128, removed   88, 7.80 %, z +17.4
+    15..  20 lat,   -35..  -30 lon: n   648, removed   60, 9.26 %, z +16.3
+    10..  15 lat,   -35..  -30 lon: n   456, removed   39, 8.55 %, z +12.4
+    45..  50 lat,   -50..  -45 lon: n   498, removed   41, 8.23 %, z +12.4
+    15..  20 lat,    60..   65 lon: n   359, removed   33, 9.19 %, z +12.0
+    10..  15 lat,   -30..  -25 lon: n   423, removed   33, 7.80 %, z +10.7
+
+clustering by orbit: 45658 groups, 5778 with any removed (binomial expectation 6813)
+  dispersion (observed / binomial variance of removed count per group): 1.53
+  share of removals in groups with >= 3 removed: 16.7 % (binomial, 200 draws: 1.3-2.9 %)
+  top groups: 10/27  9/30  9/31  9/24  8/18  8/31  8/12  7/16  (removed/pre-clip)
+
+clustering by buoy (iQuam platform_id): 4417 groups, 2667 with any removed (binomial expectation 2744)
+  dispersion (observed / binomial variance of removed count per group): 3.52
+  share of removals in groups with >= 3 removed: 70.2 % (binomial, 200 draws: 68.5-71.8 %)
+  top groups: 33/304  30/365  28/512  26/495  26/437  24/465  20/362  19/392  (removed/pre-clip)
+
+wrote ISSUE_ANALYSES/clipped_matchups/clipped_matchups_distribution.png
+E trop N Atlantic 10-25N 35-15W: pre-clip 8275, removed 701 (8.5%); removed in May-Sep 75% (pre-clip 46%); day 87%
+   removed: median A-B +0.19, M-B -1.60; MODIS-cold share (M-B < -0.8 & |A-B|<0.8) 86%, AMSR-E-odd share (|A-B|>0.8 & |M-B|<0.8) 4%
+Arabian Sea 15-25N 55-70E: pre-clip 1529, removed 131 (8.6%); removed in May-Sep 71% (pre-clip 25%); day 56%
+   removed: median A-B +0.30, M-B -1.30; MODIS-cold share (M-B < -0.8 & |A-B|<0.8) 80%, AMSR-E-odd share (|A-B|>0.8 & |M-B|<0.8) 5%
+south of 50S: pre-clip 11618, removed 317 (2.7%); removed in May-Sep 53% (pre-clip 31%); day 44%
+   removed: median A-B -0.77, M-B +0.04; MODIS-cold share (M-B < -0.8 & |A-B|<0.8) 15%, AMSR-E-odd share (|A-B|>0.8 & |M-B|<0.8) 68%
+north of 40N: pre-clip 29328, removed 983 (3.4%); removed in May-Sep 48% (pre-clip 52%); day 45%
+   removed: median A-B -0.64, M-B +0.02; MODIS-cold share (M-B < -0.8 & |A-B|<0.8) 17%, AMSR-E-odd share (|A-B|>0.8 & |M-B|<0.8) 59%

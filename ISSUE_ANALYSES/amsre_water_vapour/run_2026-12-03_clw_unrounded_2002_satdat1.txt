@@ -1,0 +1,22 @@
+started 2026-12-03 01:34 UTC  W=10  MatchupDir=/Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask
+2002: 1606530 rows read (3 s)
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 10 workers.
+2002: 2309 orbits in 41.2 min (1.07 s/orbit); 0 failed
+2002: method check over 879716 cells: round(unrounded, 0.01) == stored in 100.000 %; max |difference| 2.22e-16 mm
+2002: stored in the source file equals the stored field read here in 100.000 % of 879716 rows
+2002: unrounded - stored: mean +0.0000, sd 0.0028, max |.| 0.0050 mm
+2002: wrote /Users/petercornillon/Data/three-way/pcmask1c_derived/clw_unrounded_2002.parquet (41.2 min total)
+
+ans = 
+
+  struct with fields:
+
+       year: 2002
+      nRows: 1606530
+    nOrbits: 2309
+    nFailed: 0
+       secs: 2.4705e+03
+       file: '/Users/petercornillon/Data/three-way/pcmask1c_derived/clw_unrounded_2002.parquet'
+
+finished 2026-12-03 02:16 UTC exit=0

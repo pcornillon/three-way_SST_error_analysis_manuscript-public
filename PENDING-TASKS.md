@@ -284,6 +284,54 @@ Mapped 2026-09-27 from task titles and status lines, not from re-reading each ta
 <td></td>
 </tr>
 
+<tr style="background:transparent;">
+<td>#75</td>
+<td>Three-way σ by AMSR-E water vapour, and the Gentemann (2014) low-vapour correction</td>
+<td>O1, O2, O4</td>
+<td>keep — Brahim's review; vapour columns in all ten matchup files (2026-11-23); σ by vapour next</td>
+<td></td>
+</tr>
+
+<tr style="background:transparent;">
+<td>#76</td>
+<td>Say in §6.5 whether the σ drift over the record</td>
+<td>O1</td>
+<td>keep — awaiting Peter's reread</td>
+<td></td>
+</tr>
+
+<tr style="background:transparent;">
+<td>#78</td>
+<td>Regenerate every number in the paper with the vapour-corrected AMSR-E SST</td>
+<td>O1, O2, O4</td>
+<td>keep — Peter asked for it (P1110); its input, the vapour columns from #75, is ready (2026-11-23)</td>
+<td></td>
+</tr>
+
+<tr style="background:transparent;">
+<td>#79</td>
+<td>AMSR-E − buoy, then the three-way σ, against water vapour and cloud liquid water</td>
+<td>O1, O2</td>
+<td>keep — Peter asked for it (P1160)</td>
+<td></td>
+</tr>
+
+<tr style="background:transparent;">
+<td>#83</td>
+<td>Figures and Conclusions after the 30 Nov discussion with Chelle Gentemann</td>
+<td>O1, O2</td>
+<td>keep — Peter asked for it (P1208–P1209)</td>
+<td></td>
+</tr>
+
+<tr style="background:transparent;">
+<td>#84</td>
+<td>Public repo brought up to date, then archived on Zenodo with a DOI</td>
+<td>O1</td>
+<td>keep — Peter asked for it (P1212)</td>
+<td></td>
+</tr>
+
 </tbody>
 </table>
 

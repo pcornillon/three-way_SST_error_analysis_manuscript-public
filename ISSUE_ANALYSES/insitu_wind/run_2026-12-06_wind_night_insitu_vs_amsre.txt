@@ -1,0 +1,49 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+night-time headline matchups: 297618; with buoy wind 27035; AMSR-E curve uses 297618 (all)
+
+=== night, binned by buoy wind; N >= 500 ===
+   bin        N | AMSR-E  MODIS   buoy
+   0-2        1420 | 0.276  0.342  0.149
+   2-4        4724 | 0.245  0.345  0.145
+   4-6        8755 | 0.255  0.321  0.145
+   6-8        8931 | 0.275  0.287  0.131
+   8-10       2823 | 0.304  0.265  0.158
+  10-12        217 | NaN  NaN  NaN
+  12-14         46 | NaN  NaN  NaN
+  14-20         63 | NaN  NaN  NaN
+
+=== night, binned by AMSR-E wind (all); N >= 500 ===
+   bin        N | AMSR-E  MODIS   buoy
+   0-2       20007 | 0.311  0.289  0.244
+   2-4       45601 | 0.286  0.293  0.231
+   4-6       78288 | 0.275  0.286  0.222
+   6-8       83581 | 0.303  0.269  0.221
+   8-10      50505 | 0.333  0.248  0.238
+  10-12      14076 | 0.383  0.222  0.280
+  12-14       3478 | 0.435  0.192  0.303
+  14-20       1901 | 0.481  0.166  0.283
+wrote /Users/petercornillon/Git_Repos/three-way_SST_error_analysis_manuscript/ISSUE_ANALYSES/insitu_wind/wind_night_insitu_vs_amsre_all.pdf
+night-time headline matchups: 297618; with buoy wind 27035; AMSR-E curve uses 27035 (same)
+
+=== night, binned by buoy wind; N >= 500 ===
+   bin        N | AMSR-E  MODIS   buoy
+   0-2        1420 | 0.276  0.342  0.149
+   2-4        4724 | 0.245  0.345  0.145
+   4-6        8755 | 0.255  0.321  0.145
+   6-8        8931 | 0.275  0.287  0.131
+   8-10       2823 | 0.304  0.265  0.158
+  10-12        217 | NaN  NaN  NaN
+  12-14         46 | NaN  NaN  NaN
+  14-20         63 | NaN  NaN  NaN
+
+=== night, binned by AMSR-E wind (same); N >= 500 ===
+   bin        N | AMSR-E  MODIS   buoy
+   0-2        1511 | 0.278  0.347  0.153
+   2-4        3501 | 0.243  0.353  0.147
+   4-6        7742 | 0.243  0.329  0.136
+   6-8        9640 | 0.273  0.291  0.131
+   8-10       4203 | 0.296  0.266  0.162
+  10-12        396 | NaN  NaN  NaN
+  12-14         27 | NaN  NaN  NaN
+  14-20          8 | NaN  NaN  NaN
+wrote /Users/petercornillon/Git_Repos/three-way_SST_error_analysis_manuscript/ISSUE_ANALYSES/insitu_wind/wind_night_insitu_vs_amsre_same.pdf

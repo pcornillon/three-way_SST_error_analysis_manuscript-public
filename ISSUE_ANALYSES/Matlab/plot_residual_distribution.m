@@ -56,7 +56,7 @@ function stats = plot_residual_distribution(varargin)
         b(1).FaceColor = blue;  b(2).FaceColor = green;
         lr = plot(ax, ctr, gpdf, 'r', 'LineWidth', 1.5);
         lk = plot(ax, ctr, cpdf, 'k', 'LineWidth', 1.2);  hl = [b(1) b(2) lr lk];
-        xlim(ax, [-4 4]); xlabel(ax, 'AMSR-E minus conv. MODIS (°C)'); grid(ax, 'on');
+        xlim(ax, [-4 4]); xlabel(ax, 'AMSR-E minus conv. MODIS (K)'); grid(ax, 'on');
         if k == 1
             ylabel(ax, 'Probability density'); title(ax, 'Linear scale');
             lg = legend(ax, hl, 'Retained', 'Removed by clip', 'Gaussian, all', 'Gaussian, retained', ...
@@ -76,7 +76,7 @@ function stats = plot_residual_distribution(varargin)
     qo = plot(ax, qt(out), qs(out), '.', 'Color', green, 'MarkerSize', 5);
     qlg = legend(ax, [qk qo qr qb], 'Retained', 'Removed by clip', sprintf('Normal fit (R^2=%.4f)', stats.qqR2), 'Clip bounds', ...
            'Location', 'southeast');   % was northwest; at the larger type it hid the fit (LOG P669)
-    xlabel(ax, 'Theoretical quantiles'); ylabel(ax, 'Sample quantiles (°C)'); title(ax, 'Q-Q plot'); grid(ax, 'on');
+    xlabel(ax, 'Theoretical quantiles'); ylabel(ax, 'Sample quantiles (K)'); title(ax, 'Q-Q plot'); grid(ax, 'on');
     fontsize(f, 15, 'points');  qlg.FontSize = 13;   % Q-Q legend a little smaller, clear of the points
     save_figure(f, o.OutDir, 'residual_distribution', o.Format);
 end

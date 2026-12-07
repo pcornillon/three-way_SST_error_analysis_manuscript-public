@@ -2541,7 +2541,7 @@ the `l2eqa_modis_3x3` column is `L2eqa_MODIS_SST`, unconvolved (`MODIS_L2`
 
 ## Task #47 — Attribute the manuscript's ideas to Peter and Claude
 
-Status: doing (restarted from scratch 2026-11-12, LOG P934–P935, D94 — stage-1 prompt in `DOCS/genai_attribution_prompt.md`; run-2 upload set built in `DOCS/attribution_comparison/run2/`; Peter runs ChatGPT stage 1; Claude's stage-1 list done, 80 ideas in `run2/claude_stage1.csv`; ChatGPT's stage-1 list done 2026-11-13, 91 ideas in `run2/chatgpt_stage1.csv`, read in the per-entry form and with a narrowed MERGE (no splits or evidence, LOG P961–P1009); common list done 2026-11-13, 85 ideas K01–K85 in `run2/common/common_list.csv`, built by a fresh agent (LOG P1014); run procedure for next time in `DOCS/genai_attribution_procedure.md`; stage 2 by a second read with the fixed list (LOG P1018); Claude's stage 2 done 2026-11-13, `run2/claude_stage2.csv` (38 i, 40 p, 6 E, 1 none); ChatGPT's stage 2 done 2026-11-14, `run2/chatgpt_stage2.csv` (37 i, 46 p, 2 E), with the definitions and ledger carried in each message once LibreChat dropped older messages (LOG P1035–P1075); comparison built 2026-11-14, `run2/COMPARISON.md` (classes agree 66 of 85, kappa 0.59; 19 class disagreements and 8 split gaps listed, LOG P1078); 2026-11-16 (LOG P1079): wording removed and the rest ranked by significance in `run2/RANKED.md`, with proposed calls on the 20 disputed ideas of significance 3 or more (`run2/adjudication/`); `run2/IDEAS.md` describes every idea K01–K85 (LOG P1080); 2026-11-16 (LOG P1081–P1082): significance-2 ideas dropped except K05 and K55, the rest kept or dropped by kind of contribution and re-scored by what it changed (`run2/rerank.csv`; 24 kept); K05 also gets a footnote in the main text (Peter, P1082), written with the marker rewrite; nine borderline drops sorted by Peter's would-have-seen-it test (LOG P1083: K02, K11, K27 restored; then the other 20 kind-c drops, LOG P1084: K13, K38, K42, K56 restored; then flags of minor importance dropped, LOG P1085: K02, K27, K38, K56; 27 kept); next: Peter decides whether originated ideas scored 3 are attributed, then reviews `RANKED.md`; after stage 2, a project-independent version of the procedure in `claude-config` (Peter, LOG P1015)). Was: blocked (on the end of the revisions — Peter, 2026-10-28: redo the attribution exercise then; the appendix's i-entries were renumbered i1–i12 by hand meanwhile, while `ai_appendix.py` and the two DOCS files keep the old i1–i14). Was: doing (started 2026-10-12) — table drafted in `DOCS/genai_contribution_attribution.md` (42 ideas: 17 h pre-log, 25 h-c, 0 c); generic prompt for the ChatGPT comparison in `DOCS/genai_attribution_prompt.md`. Idea and work splits both given (D71); work columns added 2026-10-12. Next: Peter runs the prompt in ChatGPT.
+Status: doing (2026-11-22, LOG P1119: Peter's review of `RANKED.md` complete, 24 contributions marked i1–i23 and p1 in manuscript order, K13, K45, K78 rejected; left: the appendix's "How the shares were estimated" paragraph, and the procedure in `claude-config`. Restarted from scratch 2026-11-12, LOG P934–P935, D94 — stage-1 prompt in `DOCS/genai_attribution_prompt.md`; run-2 upload set built in `DOCS/attribution_comparison/run2/`; Peter runs ChatGPT stage 1; Claude's stage-1 list done, 80 ideas in `run2/claude_stage1.csv`; ChatGPT's stage-1 list done 2026-11-13, 91 ideas in `run2/chatgpt_stage1.csv`, read in the per-entry form and with a narrowed MERGE (no splits or evidence, LOG P961–P1009); common list done 2026-11-13, 85 ideas K01–K85 in `run2/common/common_list.csv`, built by a fresh agent (LOG P1014); run procedure for next time in `DOCS/genai_attribution_procedure.md`; stage 2 by a second read with the fixed list (LOG P1018); Claude's stage 2 done 2026-11-13, `run2/claude_stage2.csv` (38 i, 40 p, 6 E, 1 none); ChatGPT's stage 2 done 2026-11-14, `run2/chatgpt_stage2.csv` (37 i, 46 p, 2 E), with the definitions and ledger carried in each message once LibreChat dropped older messages (LOG P1035–P1075); comparison built 2026-11-14, `run2/COMPARISON.md` (classes agree 66 of 85, kappa 0.59; 19 class disagreements and 8 split gaps listed, LOG P1078); 2026-11-16 (LOG P1079): wording removed and the rest ranked by significance in `run2/RANKED.md`, with proposed calls on the 20 disputed ideas of significance 3 or more (`run2/adjudication/`); `run2/IDEAS.md` describes every idea K01–K85 (LOG P1080); 2026-11-16 (LOG P1081–P1082): significance-2 ideas dropped except K05 and K55, the rest kept or dropped by kind of contribution and re-scored by what it changed (`run2/rerank.csv`; 24 kept); K05 also gets a footnote in the main text (Peter, P1082), written with the marker rewrite; nine borderline drops sorted by Peter's would-have-seen-it test (LOG P1083: K02, K11, K27 restored; then the other 20 kind-c drops, LOG P1084: K13, K38, K42, K56 restored; then flags of minor importance dropped, LOG P1085: K02, K27, K38, K56; 27 kept); next: Peter decides whether originated ideas scored 3 are attributed, then reviews `RANKED.md`; after stage 2, a project-independent version of the procedure in `claude-config` (Peter, LOG P1015)). Was: blocked (on the end of the revisions — Peter, 2026-10-28: redo the attribution exercise then; the appendix's i-entries were renumbered i1–i12 by hand meanwhile, while `ai_appendix.py` and the two DOCS files keep the old i1–i14). Was: doing (started 2026-10-12) — table drafted in `DOCS/genai_contribution_attribution.md` (42 ideas: 17 h pre-log, 25 h-c, 0 c); generic prompt for the ChatGPT comparison in `DOCS/genai_attribution_prompt.md`. Idea and work splits both given (D71); work columns added 2026-10-12. Next: Peter runs the prompt in ChatGPT.
 
 Added 2026-11-09 (LOG P813): the new appendix `sec:app_area_terms` (area-mismatch terms, the spread figure) needs an `\aic` entry in this exercise — Peter: "we will go through all of that when I have finally finished the paper".
 
@@ -2975,3 +2975,150 @@ Work: `L2eqa_AMSR_E_SST_nearest` (the `matchups_v2` value, masked where
 `cascade_stage_nearest` (the same cascade run on it), written into the per-year files with the
 originals kept, and copied to the share. Check: code 8 of `cascade_stage_nearest` must give Table 2's
 Nearest column — N 494,099, σ̂ 0.3202 / 0.2704 / 0.2322 °C (`run_2026-11-05_natural_vs_nearest.txt`).
+
+## Task #75 — Three-way σ by AMSR-E water vapour, and the Gentemann (2014) low-vapour correction
+
+Status: doing (work (1) done: extraction and merge on `satdat1` and `cornillon-laptop`, laptop copies refreshed and verified, 2026-11-23 23:30 UTC; (2) not started)
+
+Peter, 2026-11-21 (`LOG.md` P1107), after Brahim's review. Brahim asked whether the AMSR-E v7
+low-vapour correction of Gentemann (2014, Eqs. 2–3) is applied, and suggested comparing the
+three-way σ under dry and moist conditions, as was done for wind. Neither RSS nor this project
+applies the correction (D99).
+
+Work: (1) `extract_amsre_vapor.m` reads `L2eqa_AMSR_E_water_vapor` and
+`L2eqa_AMSR_E_cloud_liquid_water` from the URI MODIS L2 orbit files at every matchup, and computes the
+Gentemann correction on the native AMSR-E samples and regrids it to the matchup cells (D100); run on
+`satdat1`, then `add_vapor_to_matchups.m` writes four columns into the matchup files (revised P1108:
+was a sidecar beside them). (2) Three-way σ by vapour, within buoy-SST bins (vapour and SST are strongly correlated, so a
+plain dry/moist split would repeat `fig:sst_wind`). (3) Apply Eqs. 2–3 below 12 mm, rerun the
+cascade and clip, and report the change in N and in each σ (moved to #78, P1110, which regenerates every
+number). Notes in `ISSUE_ANALYSES/amsre_water_vapour/`.
+
+## Task #76 — Say in §6.5 whether the σ drift over the record
+
+Status: blocked (on Peter's reread of the `%P1107` paragraph)
+
+Peter, 2026-11-21 (`LOG.md` P1107), after Brahim's review. A paragraph in `sec:results_spatial`, after
+the seasonal profiles, from the annual-σ analysis of `ISSUE_ANALYSES/sigma_annual_by_latitude/`
+(P822–P823): no satellite drift; `σ_buoy` falls within most bands, but the pooled trend is not
+significant.
+
+## Task #77 — Where and when are the matchups removed by the iterative 3σ clip?
+
+Status: done (2026-11-21)
+
+Peter, 2026-11-21 (`LOG.md` P1107), after Brahim's review; not for the paper yet.
+`clipped_matchups_distribution.m`; results in `ISSUE_ANALYSES/clipped_matchups/README.md`.
+
+## Task #78 — Regenerate every number in the paper with the vapour-corrected AMSR-E SST
+
+Status: blocked (on Peter: the correction worsens AMSR-E agreement below 9 mm — keep, drop, or check Eq. 3 first; `ISSUE_ANALYSES/vapor_corrected_regeneration/README.md`, 2026-11-24)
+
+Peter, 2026-11-22 (`LOG.md` P1110), answering P1108's ask: rerun all numbers with
+`L2eqa_AMSR_E_SST + l2eqa_amsre_vapor_correction` (D100), and show a table of new versus old headline
+values. Route, as the JAXA generation (Task #60): a new generation in `matchup_source.m` (pcmask1c plus the
+correction, its own derived tables and caches, so the pcmask1c outputs stay as the "old" column); refresh
+the laptop's matchup files from the share first (SHA check, as P740); then the cascade, clip, three-way,
+bootstrap, correlated-error simulation, tables and figures; then the old-vs-new table, the §5 clause and the
+§6.4 clipped-matchup sentence (P1108). Also changes the `%P1107` trend paragraph (#76).
+
+## Task #79 — AMSR-E − buoy, then the three-way σ, against water vapour and cloud liquid water
+
+Status: doing (started 2026-11-29; P1160)
+
+Peter, 2026-11-29 (`LOG.md` P1158–P1160): on the current version (`pcmask1c`), (1) AMSR-E − buoy against
+vapour and against cloud liquid water over every row with an AMSR-E SST (20,210,945; cloud water missing on
+35,817), MODIS − buoy to follow; (2) three-way σ per instrument in ten equal-count groups of each, from the
+headline set. Cloud water takes 37 stored values in 0.01 mm steps, so equal-count groups need Peter's choice
+of grouping (first step: its histogram). Script `amsre_buoy_by_vapor_clw.m`; notes in
+`ISSUE_ANALYSES/amsre_water_vapour/`.
+
+Peter, 2026-11-29 (P1163): cloud water one group per stored value, with the counts in a second panel; σ by
+vapour within 15° latitude bands, each band moved to the 0–15°N band's σ_buoy; and a test on 2002 of whether
+the 0.01 mm storage of cloud water matters (unrounded re-interpolation from the orbit files; needs the share).
+Done 2026-11-29: AMSR-E − buoy by vapour, cloud-water histogram, σ by vapour, σ by vapour × latitude, σ per
+cloud-water value. Left: MODIS − buoy; the 2002 rounding test.
+Also done (P1164): the latitude plot with hemispheres pooled (`sigma_by_vapor_lat_folded.pdf`) and σ images on
+a vapour × latitude grid (`sigma_vapor_lat_image.pdf`).
+Also done (P1170): σ against wind, vapour and latitude in one three-panel figure (`sigma_wind_vapor_lat.pdf`).
+Also done (P1173, 2026-12-02): MODIS − buoy by vapour and cloud water (`modis_buoy_by_vapor_clw.pdf`). The 2002
+rounding test: `clw_unrounded.m` passes its method check on 20 orbits, but reads 69 s/orbit over the VPN;
+where to run the full year is Peter's call.
+Also done (P1180, 2026-12-03, `satdat1`): the 2002 rounding test on the full year — 2,309 orbits, 0 failed, method
+check 100 %; no headline row changes 0.01 mm bin, and ten equal-count groups of the unrounded values give the same
+σ curve as the stored values to about 0.01 K (`clw_rounding_sigma_2002.m`; README, "The cloud-water rounding test,
+2002"). Every part listed above is now done.
+
+## Task #80 — Make the ten source files self-contained
+
+Status: done (2026-12-02)
+
+Peter, 2026-11-29 (`LOG.md` P1157–P1162): add the three quantities the scripts recompute, so that every
+table, figure and number of the current version (`pcmask1c`) comes from the ten
+`PCC-matchups_natural_pcmask` files alone: `conv_modis_sst_cs`, `n3x3_nan`, and `in_cloudbin` (the
+cloud-edge figure's rows). `selfcontained_sidecars.m`, `add_selfcontained_to_matchups.m`; laptop first, the
+share copy when it can be mounted. Notes in `ISSUE_ANALYSES/selfcontained_matchups/`.
+
+Done 2026-12-02 (`LOG.md` P1173–P1178): the share's ten 60-column files moved to its `pre_selfcontained/`, the
+ten 63-column laptop files copied over and each `cmp`-identical
+(`~/Data/three-way/pcmask1c_derived/copy_share_selfcontained_2026-12-02.txt`; 2011 on a retry after the share
+dropped).
+
+## Task #81 — Figure 5 with in-situ winds only
+
+Status: done (2026-12-06)
+
+Peter, 2026-12-05 (`LOG.md` P1181): "build a set of parquet files with rows corresponding to the rows in the
+files in pcmask1c. Then generate a figure similar to Figure 5 in the paper using only in situ winds." The
+buoy wind is already a column of the source files (`buoy_wind_speed`); Peter, P1182: no new files.
+Figure done 2026-12-05 (`ISSUE_ANALYSES/insitu_wind/wind_matched_insitu.pdf`,
+`plot_wind_matched_insitu.m`). Night-only comparisons with AMSR-E wind, all night matchups and the same
+matchups, done 2026-12-06 (P1182; `wind_night_insitu_vs_amsre_all.pdf`, `…_same.pdf`).
+
+## Task #82 — σ_AMSR-E against wind and SST in the manuscript (Gentemann's comment)
+
+Status: done (2026-12-06)
+
+Chelle Gentemann, on the abstract's "σ̂_AMSR-E rises poleward, mainly with colder water, not higher
+wind": that wind also increases poleward and itself adds error. Abstract
+sentence reworded (`LOG.md` P1190); quick test and figures in `ISSUE_ANALYSES/amsre_sigma_sst_vs_wind/`
+(P1191–P1194). Peter, P1195–P1196: tag a checkpoint of the manuscript (git tag
+`earlier-checkpoint`, = `ea34fb4`), then restructure: §6.3 (`sec:results_wind`) retitled "wind speed and
+SST" and given the SST × wind result and `fig:sst_wind`, moved from `sec:results_spatial`; §7.2
+(`sec:discussion_aatsr`) gains a paragraph comparing with Tsamalis (2022) Fig. 9, which shows the AMSR-E
+uncertainty against wind and against SST separately. Tags `%P1196`.
+P1197: "falls as SST rises" in four places. P1198: equator-to-pole rise of σ_AMSR-E split with the
+`fig:sst_wind`a grid, about 90 % SST and 10 % wind (`sigma_amsre_wind_sst_attribution.m`). P1200: the split and
+its method added to §6.3, its numbers to §7.5 (retitled to include SST), and the Conclusions sentence reworded.
+P1203–P1205: abstract sentence on the poleward rise (previous work: wind; ≈90 % colder water). P1206: AI appendix
+i19 (idea 65/35) and i15 updated; reread of the live text: SST added to the Results introduction, §7.5's opening,
+the Conclusions' Tsamalis comparison and the Highlights.
+
+## Task #83 — Figures and Conclusions after the 30 Nov discussion with Chelle Gentemann
+
+Status: doing (started 2026-12-06; P1207)
+
+P1207: Figure 1 (`fig:wind_speed`) is in Gentemann (2014) as her Figure 3 (0–20 m/s, same wiggles above
+10 m/s). P1208: Figure 1 cut at 10 m/s as a preview (`ISSUE_ANALYSES/wind_speed_error_bars/wind_speed_stages13_to10.pdf`,
+not installed, text unchanged, awaiting Peter); Figure 4 (`fig:correlated_sim`) at full text width; the Hovmöller
+figure's latitude-band panels ticked −60…60 (`plot_hovmoller.m`). P1209: Figure 6 (`fig:sst_wind`) 2 × 2 with
+(d) the matchup count per bin (`plot_sigma_sst_wind_map(..., 'Counts', true)`), caption updated; Conclusions
+gain a paragraph on the 1 km MODIS problems (tails of Figure 2, misclassified cloud, uncorrected vapour; scales
+from pixels to hundreds of km; the 1 km follow-on), tagged `%P1209`. P1210: "hundreds" → "tens" of kilometres in that paragraph; §5's
+list of tail sources left as it is (Peter); Figure 1 at 10 m/s installed, the §5.2.4 sentence on the bias above
+10 m/s removed (`%P1210`), caption's error-bar clause now "at most 0.02 K".
+
+## Task #84 — Public repo brought up to date, then archived on Zenodo with a DOI
+
+Status: doing (started 2026-12-06; P1212)
+
+Chelle Gentemann's suggestion (P1211): cite the public repo through a Zenodo DOI. Step 1 (P1212): bring
+`three-way_SST_error_analysis_manuscript-public` up to date with everything since its last snapshot (of `3145634`,
+2026-11-21), redacted as in D97/D98: the new session-log and spine text read for redactions, new rows added to
+`DOCS/public_release/redactions.csv`, then `./publish.sh`. Later steps (Zenodo switch-on by Peter, `.zenodo.json`,
+licence, release, DOI in the §5 software statement) wait on Peter's answers to P1211's asks. Reviewed 2026-12-06 (P1212–P1214): five
+reviewers read the ~9,800 new lines; rows R313–R361 and six cuts added (co-author/committee and authorship
+deliberation, file-server credentials, the Zoom transcript with Chelle Gentemann, Brahim Boussidi's pasted review
+comments, Chelle's verbatim draft comment, this session's P39 onward); borderline calls redacted, not kept, since
+Peter was offline (P1214). New guard patterns in `patterns.json`.
+

@@ -1,0 +1,15 @@
+pcmask1v post-clip table: 495009 rows; correction non-zero in 48767
+night vapour 0-6 mm        N    3272 | mean c -0.308 | A-B mean +0.048 -> -0.260  sd 0.5517 -> 0.5517 | A-M mean -0.060 -> -0.368  sd 0.4847 -> 0.4862
+night vapour 6-8 mm        N    6877 | mean c -0.173 | A-B mean -0.018 -> -0.192  sd 0.5376 -> 0.5386 | A-M mean -0.087 -> -0.260  sd 0.4720 -> 0.4735
+night vapour 8-9 mm        N    3609 | mean c -0.069 | A-B mean -0.052 -> -0.121  sd 0.5320 -> 0.5323 | A-M mean -0.124 -> -0.193  sd 0.4693 -> 0.4700
+night vapour 9-10 mm       N    5127 | mean c +0.008 | A-B mean -0.086 -> -0.078  sd 0.5240 -> 0.5242 | A-M mean -0.161 -> -0.154  sd 0.4562 -> 0.4564
+night vapour 10-11 mm      N    4066 | mean c +0.069 | A-B mean -0.112 -> -0.043  sd 0.5262 -> 0.5262 | A-M mean -0.194 -> -0.125  sd 0.4532 -> 0.4532
+night vapour 11-12 mm      N    4219 | mean c +0.117 | A-B mean -0.133 -> -0.016  sd 0.5203 -> 0.5202 | A-M mean -0.217 -> -0.100  sd 0.4563 -> 0.4558
+night vapour 12-Inf mm     N  270326 | mean c +0.000 | A-B mean -0.033 -> -0.033  sd 0.3690 -> 0.3690 | A-M mean -0.006 -> -0.006  sd 0.4035 -> 0.4034
+day vapour 0-6 mm          N    2152 | mean c -0.307 | A-B mean +0.152 -> -0.155  sd 0.5456 -> 0.5409 | A-M mean +0.041 -> -0.266  sd 0.4824 -> 0.4787
+day vapour 6-8 mm          N    4785 | mean c -0.174 | A-B mean +0.010 -> -0.164  sd 0.5232 -> 0.5225 | A-M mean -0.081 -> -0.255  sd 0.4714 -> 0.4711
+day vapour 8-9 mm          N    2668 | mean c -0.069 | A-B mean -0.045 -> -0.114  sd 0.5048 -> 0.5049 | A-M mean -0.128 -> -0.198  sd 0.4607 -> 0.4611
+day vapour 9-10 mm         N    3709 | mean c +0.009 | A-B mean -0.075 -> -0.066  sd 0.5237 -> 0.5239 | A-M mean -0.168 -> -0.159  sd 0.4607 -> 0.4612
+day vapour 10-11 mm        N    2992 | mean c +0.069 | A-B mean -0.097 -> -0.028  sd 0.5241 -> 0.5239 | A-M mean -0.199 -> -0.129  sd 0.4630 -> 0.4628
+day vapour 11-12 mm        N    3100 | mean c +0.118 | A-B mean -0.129 -> -0.012  sd 0.5088 -> 0.5094 | A-M mean -0.237 -> -0.119  sd 0.4510 -> 0.4521
+day vapour 12-Inf mm       N  178107 | mean c +0.000 | A-B mean -0.023 -> -0.023  sd 0.3861 -> 0.3861 | A-M mean -0.027 -> -0.027  sd 0.4159 -> 0.4159

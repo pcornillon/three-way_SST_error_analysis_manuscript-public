@@ -1,2 +1,28 @@
 id,call,idea_c,work_c,significance,label,prompts,peter
 K05,approved,70,,,i1,"P431, P435, P439--P443, P493","I would raise the assistant's idea of the share to 70%. The main contribution was recognizing that we had not included the proximity_confidence flag in our analysis and on doing so it removed a lot of clearly bad AMSR-E values. It then did all of the reprocessing necessart to acquire the flag, apply it and carry the results through the system."
+K11,approved,25,70,,i2,"P71, P72, P167--P171, P187, P188, P201--P204, P211, P219, P225--P227, P229, P230, P232--P240, P242--P244, P247--P249, P251--P253, P255, P346, P347, P356, P415--P417, P488--P492, P511, P583, P584, P595, P871, P931--P933",Keep
+K13,rejected,0,40,,,,Do not keep--this is a minor contribution from Claude.
+K15,approved,10,65,,p1,"P202, P203, P205, P206, P209, P210, P272, P273, P379--P381, P383, P518--P521",We both had the idea so the assistant supported me but I would have said the same thing on my own.
+K18,approved,80,80,,i3,"P714--P716, P718",Keep
+K19,approved,75,80,,i4,"P722--P725, P727--P730, P732--P734, P736--P738",Keep
+K31,approved,50,80,,i5,"P40, P47, P53, P56, P68, P208, P209, P211, P214, P300, P333, P336, P337, P341--P344, P549, P586, P748, P751",Keep
+K33,approved,70,80,,i6,"P40, P53, P54, P56, P67, P71, P90, P336, P345, P584, P585, P589--P592, P612, P659, P673--P677, P745, P746, P748, P749, P757, P773, P783",Keep
+K34,approved,80,80,,i7,"P746, P751--P758, P761, P781, P782, P894, P895, P925",Keep
+K35,approved,70,90,,i10,"P310, P440, P709, P710, P713--P716, P721, P722, P729, P730, P732, P737, P874",Keep
+K39,approved,75,90,,i8,"P547, P548, P749",Keep
+K42,approved,50,60,,i9,"P38--P40, P53, P54, P118, P119, P124, P125, P395, P549--P554, P569, P710, P716, P748, P749, P776, P777, P874",Keep
+K45,rejected,50,80,,,,Do not keep. I think that this is a rather inconsequential contribution.
+K52,approved,50,70,,i11,"P82--P85, P442, P613--P617, P786, P787, P811, P829, P852, P853",Keep
+K53,approved,60,80,,i12,"P82--P86, P107, P108, P123, P440, P442, P589, P616, P617, P659, P786, P791, P792, P875",Keep
+K55,approved,60,75,,i13,"P358, P360, P362, P373--P375",Keep
+K68,approved,50,70,,i14,"P577--P582, P584--P586, P611, P658, P659, P671, P672, P717, P758, P761, P795--P797, P892, P893",Keep
+K69,approved,70,85,,i15,"P84, P373, P578, P581, P600, P659",Keep
+K72,approved,90,90,,i16,"P660, P661, P663, P818, P819",Keep
+K73,approved,70,85,,i17,"P45, P47, P49, P50, P56, P64, P70, P210, P211, P791, P792, P825--P829, P831--P847",Keep
+K74,approved,50,80,,i18,"P67, P68, P70, P74, P763, P792, P825, P837",Keep
+K78,rejected,,,,,,Do not keep. This is not a big deal in that it is quit obvious.
+K80,approved,40,75,,i19,"P628, P644, P647, P653--P656, P658, P660, P861, P862, P879",Keep
+K81,approved,50,90,,i20,"P644, P647, P660, P864, P865, P867, P869",Keep
+K82,approved,60,80,,i21,"P644, P647, P660, P866, P868, P869, P879",Keep
+K84,approved,40,80,,i22,"P202, P203, P205, P206, P272, P275--P277, P314, P316, P376, P377, P381, P883--P886",Keep
+K85,approved,50,75,,i23,"P276--P280, P287--P289, P299, P313, P314, P325, P326, P805--P810, P812, P813, P886, P901--P903",Keep

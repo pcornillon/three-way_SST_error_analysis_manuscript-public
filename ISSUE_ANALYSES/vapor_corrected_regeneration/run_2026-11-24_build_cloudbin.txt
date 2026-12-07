@@ -1,0 +1,15 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+build_cloudbin_matchups: 2002 -> 89070 rows
+build_cloudbin_matchups: 2003 -> 315474 rows
+build_cloudbin_matchups: 2004 -> 393464 rows
+build_cloudbin_matchups: 2005 -> 624202 rows
+build_cloudbin_matchups: 2006 -> 839624 rows
+build_cloudbin_matchups: 2007 -> 763421 rows
+build_cloudbin_matchups: 2008 -> 784250 rows
+build_cloudbin_matchups: 2009 -> 793775 rows
+build_cloudbin_matchups: 2010 -> 944096 rows
+build_cloudbin_matchups: 2011 -> 574978 rows
+one row per satellite cell: 6122354 -> 1736476 rows
+one row per buoy per orbit (within each NaN-count stratum): 1736476 -> 1413471 rows
+build_cloudbin_matchups: built 1413471 rows, cached to /Users/petercornillon/Data/three-way/pcmask1v_derived/matchups_cloudbin_pcmask1v.parquet
+[returned table printed by MATLAB after this line: 1413481 lines, removed 2026-11-24]

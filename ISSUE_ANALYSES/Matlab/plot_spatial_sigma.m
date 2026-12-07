@@ -97,7 +97,7 @@ function C = plot_spatial_sigma(varargin)
         if any(fl)
             patch(ax, C.lon(fl)' + [h; h - d; h], C.lat(fl)' + [h; h; h - d], 'r', 'EdgeColor', 'none');
         end
-        clim(ax, o.CLim); colormap(ax, parula); cb = colorbar(ax); cb.Label.String = 'σ̂ (°C)';
+        clim(ax, o.CLim); colormap(ax, parula); cb = colorbar(ax); cb.Label.String = 'σ̂ (K)';
         xlim(ax, [-180 180]); ylim(ax, [-60 60]); grid(ax, 'on'); box(ax, 'on');
         xlabel(ax, 'Longitude'); ylabel(ax, 'Latitude'); title(ax, names{j});
     end

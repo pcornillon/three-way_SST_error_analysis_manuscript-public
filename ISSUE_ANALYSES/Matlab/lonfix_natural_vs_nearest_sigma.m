@@ -29,7 +29,7 @@ function R = lonfix_natural_vs_nearest_sigma(years, outMat, gen)
     if nargin < 1 || isempty(years), years = 2002:2011; end
     if nargin < 3 || isempty(gen), gen = 'lonfix'; end
     S = matchup_source(gen);
-    masked = any(strcmp(gen, {'pcmask', 'pcmask5', 'pcmask1', 'pcmask1b', 'pcmask1c'}));
+    masked = any(strcmp(gen, {'pcmask', 'pcmask5', 'pcmask1', 'pcmask1b', 'pcmask1c', 'pcmask1v'}));
     one = isfield(S, 'onePerCell') && S.onePerCell;   % D85, Task #64: one row per satellite cell
     if nargin < 2 || isempty(outMat)
         outMat = fullfile(S.matDir, sprintf('natural_vs_nearest_sigma_%s.mat', gen));

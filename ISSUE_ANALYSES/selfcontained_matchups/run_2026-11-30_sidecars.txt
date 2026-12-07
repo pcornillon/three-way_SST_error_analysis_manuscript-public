@@ -1,0 +1,25 @@
+[Warning: Directory access failure: /Users/petercornillon/Documents/MATLAB] 
+2002: 1606530 rows; n3x3 not 9 values in 0; cloudbin cascade keeps 89070 (0.0 min)
+2003: 4037739 rows; n3x3 not 9 values in 0; cloudbin cascade keeps 315474 (0.1 min)
+2004: 4707858 rows; n3x3 not 9 values in 0; cloudbin cascade keeps 393464 (0.1 min)
+2005: 6712793 rows; n3x3 not 9 values in 0; cloudbin cascade keeps 624202 (0.1 min)
+2006: 8200749 rows; n3x3 not 9 values in 0; cloudbin cascade keeps 839624 (0.1 min)
+2007: 8659236 rows; n3x3 not 9 values in 0; cloudbin cascade keeps 763421 (0.2 min)
+2008: 10469430 rows; n3x3 not 9 values in 0; cloudbin cascade keeps 784250 (0.2 min)
+2009: 11159314 rows; n3x3 not 9 values in 0; cloudbin cascade keeps 793775 (0.2 min)
+2010: 12272871 rows; n3x3 not 9 values in 0; cloudbin cascade keeps 944096 (0.2 min)
+2011: 9345437 rows; n3x3 not 9 values in 0; cloudbin cascade keeps 574978 (0.2 min)
+one row per satellite cell: 6122354 -> 1736476 rows
+one row per buoy per orbit (within each stratum): 1736476 -> 1413471 rows
+check 1, replay = cached cloudbin table (1413471 rows): true
+check 2, headline conv_modis_sst_cs = cached filtered table (495187 rows): true
+2002: wrote /Users/petercornillon/Data/three-way/pcmask1c_derived/selfcontained_2002.parquet (in_cloudbin 29107)
+2003: wrote /Users/petercornillon/Data/three-way/pcmask1c_derived/selfcontained_2003.parquet (in_cloudbin 91721)
+2004: wrote /Users/petercornillon/Data/three-way/pcmask1c_derived/selfcontained_2004.parquet (in_cloudbin 117659)
+2005: wrote /Users/petercornillon/Data/three-way/pcmask1c_derived/selfcontained_2005.parquet (in_cloudbin 148168)
+2006: wrote /Users/petercornillon/Data/three-way/pcmask1c_derived/selfcontained_2006.parquet (in_cloudbin 182621)
+2007: wrote /Users/petercornillon/Data/three-way/pcmask1c_derived/selfcontained_2007.parquet (in_cloudbin 175179)
+2008: wrote /Users/petercornillon/Data/three-way/pcmask1c_derived/selfcontained_2008.parquet (in_cloudbin 179165)
+2009: wrote /Users/petercornillon/Data/three-way/pcmask1c_derived/selfcontained_2009.parquet (in_cloudbin 178243)
+2010: wrote /Users/petercornillon/Data/three-way/pcmask1c_derived/selfcontained_2010.parquet (in_cloudbin 194743)
+2011: wrote /Users/petercornillon/Data/three-way/pcmask1c_derived/selfcontained_2011.parquet (in_cloudbin 116865)

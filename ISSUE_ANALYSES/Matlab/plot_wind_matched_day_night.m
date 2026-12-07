@@ -155,7 +155,7 @@ function S = plot_wind_matched_day_night(varargin)
     grid(ax, 'on');  box(ax, 'on');
     set(ax, 'FontSize', 10, 'GridAlpha', 0.15);
     xlabel(ax, 'AMSR-E wind speed  [m s^{-1}]', 'FontSize', 11);
-    ylabel(ax, 'σ̂  [\circC]', 'FontSize', 11);
+    ylabel(ax, 'σ̂  [K]', 'FontSize', 11);
     xlim(ax, [e(1) - 0.5, e(end) + 0.5]);
     loc = 'east';  if opt.Buoy, loc = 'eastoutside'; fh.Position(3) = 820; end
     legend(ax, h(isgraphics(h)), names, 'Location', loc, 'FontSize', 9, 'Box', 'off');

@@ -1,0 +1,16 @@
+started 2026-11-23 12:47 UTC  W=10  MatchupDir=/Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask  Force
+2008: 10469430 rows read from /Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask/matchups_2008.parquet (4 s)
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 10 workers.
+2008: 5197 orbits in 193.2 min (2.23 s/orbit wall); 0 failed
+2008: method check over 4015702 matchup cells: max |stored - recomputed| SST 0.0025 degC, vapour 0.15 mm
+2008: correction non-zero in 1808100 of 10469430 rows (17.3 %); NaN in 4817589; range -0.448 to 0.150 degC
+2008: nearest check: native SST at the nearest sample equals L2eqa_AMSR_E_SST_nearest in 2463904 of 2661528 comparable rows (92.57 %)
+2008: wrote /Users/petercornillon/Data/three-way/pcmask1c_derived/amsre_vapor_2008.parquet (193.4 min total)
+2009: 11159314 rows read from /Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask/matchups_2009.parquet (3 s)
+2009: 5185 orbits in 185.9 min (2.15 s/orbit wall); 0 failed
+2009: method check over 4045578 matchup cells: max |stored - recomputed| SST 0.0025 degC, vapour 0.15 mm
+2009: correction non-zero in 1629928 of 11159314 rows (14.6 %); NaN in 5435250; range -0.450 to 0.150 degC
+2009: nearest check: native SST at the nearest sample equals L2eqa_AMSR_E_SST_nearest in 2458031 of 2640733 comparable rows (93.08 %)
+2009: wrote /Users/petercornillon/Data/three-way/pcmask1c_derived/amsre_vapor_2009.parquet (186.0 min total)
+finished 2026-11-23 19:07 UTC exit=0

@@ -1,6 +1,6 @@
 # `amsre_sigma_sst_vs_wind`
 
-**Functions:** `ISSUE_ANALYSES/Matlab/sigma_sst_wind_grid.m`, `plot_sigma_sst_wind_map.m`, `plot_sst_wind_class_map.m` (uses `grouped_three_way`) (uses `matchup_source`,
+**Functions:** `ISSUE_ANALYSES/Matlab/sigma_sst_wind_grid.m`, `sigma_amsre_wind_sst_attribution.m`, `plot_sigma_amsre_vs_sst_by_wind.m`, `plot_sigma_sst_wind_map.m`, `plot_sst_wind_class_map.m` (uses `grouped_three_way`) (uses `matchup_source`,
 `read_matchup_table`, `three_way_sigma`, `save_figure`).
 
 **Question (Peter, 2026-11-02, `LOG.md` P655):** σ_AMSR-E rises poleward, and §7 attributes the
@@ -195,3 +195,51 @@ Rise of `σ_AMSR-E` from 4–6 m/s to 10–12 m/s: +0.05 to +0.08 °C in every 2
 (12–16 m/s) the 7–13 °C rows also rise by 0.06–0.09 °C, but only in their last one or two (sparse)
 bins. §7.5's "rises steeply with wind speed only in warm water" is too strong: the rise is steepest
 between about 15 and 25 °C, smaller in cool water, and absent only below about 5 °C.
+
+## σ_AMSR-E on the SST × wind grid, drawn both ways (2026-12-06, `LOG.md` P1191–P1194)
+
+Prompted by Gentemann's comment on the abstract ("that wind also increases poleward and adds error of its own"). `plot_sigma_amsre_vs_sst_by_wind()` on the `pcmask1c` headline set (495,187), bins of
+2 °C buoy SST × 2 m/s AMSR-E wind, N ≥ 200, ±1 whole-orbit bootstrap SD (200 resamples; median
+0.008 K, largest 0.029 K); figure `sigma_amsre_vs_sst_by_wind.pdf`. (a) against wind, one line per
+SST bin; (b) against SST, one line per wind bin. SST is the buoy's: binning on AMSR-E SST would
+sort by AMSR-E's own error. The same grid as an image (wind across, SST up, σ printed in each
+cell; P1194): `sigma_amsre_sst_wind_image.pdf`. A first version (P1192) had buoy wind in place of (a); Peter replaced it
+(P1193): buoy winds exist only in water of 21 °C or warmer, where σ_AMSR-E also rose toward colder
+water at fixed wind (4–6 m/s: 0.225 K at 29–31 °C, 0.317 K at 21–23 °C).
+
+- At fixed wind, σ_AMSR-E rises from about 0.22–0.30 K above 27 °C to about 0.41–0.47 K below
+  9 °C, flattening below about 9 °C.
+- At fixed SST it rises with wind above 4–6 m/s in water warmer than about 12 °C, and changes
+  little in colder water; below 4 m/s it falls slightly with wind in warm water.
+
+## How much of the equator-to-pole rise is wind and how much SST (2026-12-06, `LOG.md` P1198)
+
+Peter: from Figure 6a (`fig:sst_wind`a), at the mean wind and SST of the Equator and of the high
+latitudes, estimate the rise of σ_AMSR-E due to wind and due to SST, and compare with the actual change.
+`sigma_amsre_wind_sst_attribution()`, `pcmask1c` headline set; log
+`run_2026-12-06_wind_sst_attribution.txt`. The grid (2 °C buoy SST × 2 m/s AMSR-E wind, N ≥ 200) is
+interpolated linearly between bin centres; each part is the change along one variable, averaged over
+the equatorial and the polar value of the other, so the two parts sum to the grid's own change.
+
+| | \|lat\| < 10° vs ≥ 50° | 15°S–25°N vs \|lat\| ≥ 40° |
+|---|---|---|
+| mean AMSR-E wind, equatorial → polar | 6.78 → 8.60 m/s | 6.85 → 8.37 m/s |
+| mean buoy SST, equatorial → polar | 27.4 → 6.6 °C | 27.1 → 10.4 °C |
+| actual σ_AMSR-E, solved per region | 0.268 → 0.420 K (+0.152) | 0.271 → 0.423 K (+0.151) |
+| wind part | +0.017 K (10 %) | +0.007 K (5 %) |
+| SST part | +0.153 K (90 %) | +0.143 K (95 %) |
+| parts summed / actual change | 1.12 | 0.99 |
+
+The wind part is small because the mean wind differs by under 2 m/s between the regions, and because
+σ_AMSR-E depends little on wind in cold water. Means stand in for the regional distributions of wind
+and SST, so the split is approximate; no bootstrap.
+
+
+## Does σ_AMSR-E rise with wind in the coldest water? (2026-12-06, `LOG.md` P1201)
+
+Weighted linear fit of σ_AMSR-E against wind in each 2 °C SST row of the grid, weights 1/err² from the
+whole-orbit bootstrap (200 resamples), SE inflated by the reduced χ² when above 1; scratch script, output
+`run_2026-12-06_wind_slope_by_sst_row.txt`. The slope is +0.004 to +0.010 K per m/s, 2–5 SE from zero, in every
+row from 5–7 °C to 27–29 °C; in 3–5 °C (+0.0009 ± 0.0016) and 1–3 °C (+0.0037 ± 0.0032), and in the warmest
+row, 29–31 °C (+0.0014 ± 0.0039, low-wind dip), it is not distinguishable from zero. A straight line
+understates the rise above 4–6 m/s in warm water, where σ has its minimum.

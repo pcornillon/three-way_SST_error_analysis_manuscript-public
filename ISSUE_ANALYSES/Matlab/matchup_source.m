@@ -28,6 +28,9 @@ function S = matchup_source(name)
 %               Task #65); outputs in ~/Data/three-way/pcmask1b_derived/.
 %     'pcmask1c' as 'pcmask1b', but "same buoy" is the same iQuam platform_id (D88, Task #65);
 %               outputs in ~/Data/three-way/pcmask1c_derived/.
+%     'pcmask1v' as 'pcmask1c', with the Gentemann (2014) vapour correction added to both AMSR-E
+%               SST columns (BUILD_VAPOR_MATCHUPS, Task #78, D99, D100); source
+%               PCC-matchups_natural_pcmask_vapor/, outputs in ~/Data/three-way/pcmask1v_derived/.
 %     'jaxa'    the pcmask rows with JAXA's AMSR-E SST in L2eqa_AMSR_E_SST and
 %               native_amsre_sst, and RSS wind without RSS's mask (BUILD_JAXA_MATCHUPS,
 %               Task #60); five regions, as the headline. Its own derived tables and caches.
@@ -103,6 +106,14 @@ function S = matchup_source(name)
             S          = rmfield(S, {'matDir', 'name', 'derived', 'regions'});
             S.outDir   = fullfile(home, 'Data', 'three-way', 'pcmask1c_derived');
             S.tag      = '_pcmask1c';
+        case 'pcmask1v'                                         % Task #78, D99, D100
+            S          = matchup_source('pcmask1c');            % the headline, with the vapour-
+            S          = rmfield(S, {'matDir', 'name', 'derived', 'regions', ...   % corrected AMSR-E SST
+                                     'onePerCell', 'onePerBuoy', 'buoyRule'});     % (BUILD_VAPOR_MATCHUPS)
+            S.dataDir  = fullfile(home, 'Data', 'three-way', 'PCC-matchups_natural_pcmask_vapor');
+            S.outDir   = fullfile(home, 'Data', 'three-way', 'pcmask1v_derived');
+            S.tag      = '_pcmask1v';
+            S.dropCols = {};                                    % built without them
         case 'jaxa'                                             % Task #60
             S.dataDir  = fullfile(home, 'Data', 'three-way', 'PCC-matchups_natural_jaxa');
             S.outDir   = fullfile(home, 'Data', 'three-way', 'jaxa_derived');
@@ -144,10 +155,10 @@ function S = matchup_source(name)
     if ~strcmpi(name, 'v2'), S.matDir = fullfile(S.matDir, lower(name)); end
     S.name = lower(name);
     S.regions = 'six';
-    if any(strcmpi(name, {'pcmask5', 'pcmask1', 'pcmask1b', 'pcmask1c', 'jaxa', 'jaxawind', 'pcmask5check'})), S.regions = 'five'; end
-    S.onePerCell = any(strcmpi(name, {'pcmask1', 'pcmask1b', 'pcmask1c'}));   % D85: one matchup per satellite cell
-    S.onePerBuoy = any(strcmpi(name, {'pcmask1b', 'pcmask1c'}));             % D87: then one per buoy per orbit
-    S.buoyRule = 'track';  if strcmpi(name, 'pcmask1c'), S.buoyRule = 'id'; end   % D88: by iQuam platform_id
+    if any(strcmpi(name, {'pcmask5', 'pcmask1', 'pcmask1b', 'pcmask1c', 'pcmask1v', 'jaxa', 'jaxawind', 'pcmask5check'})), S.regions = 'five'; end
+    S.onePerCell = any(strcmpi(name, {'pcmask1', 'pcmask1b', 'pcmask1c', 'pcmask1v'}));   % D85: one matchup per satellite cell
+    S.onePerBuoy = any(strcmpi(name, {'pcmask1b', 'pcmask1c', 'pcmask1v'}));             % D87: then one per buoy per orbit
+    S.buoyRule = 'track';  if any(strcmpi(name, {'pcmask1c', 'pcmask1v'})), S.buoyRule = 'id'; end   % D88: by iQuam platform_id
     outDir = S.outDir; tag = S.tag;
     S.derived = @(kind) fullfile(outDir, sprintf('matchups_%s%s.parquet', kind, tag));
 end

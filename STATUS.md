@@ -321,6 +321,77 @@ direction that matters, since those maps are used to say where each instrument i
 
 ## Active thread — shared state
 
+**Latest (2026-12-05 15:10 EST, session `53e9bf11`, `cornillon-laptop`, P1181).** Task #81 opened: Figure 5 with
+buoy winds only (`ISSUE_ANALYSES/insitu_wind/wind_matched_insitu.pdf`). Only 46,266 headline matchups have a buoy
+wind, mostly tropical moorings, so only 6–10 m/s has both branches. 2026-12-06 (P1182): no
+row-matched files (Peter); night-only comparisons with AMSR-E wind done — on the same matchups the two winds give
+σ within about 0.01 K. **Resume here:** the 2002 rounding test on satdat1; #81 open until Peter moves on.
+
+**Latest (2026-12-02 20:48 EST, session `53e9bf11`, `cornillon-laptop`, P1178).** #80 done: all ten 63-column
+files are on the share, each `cmp`-identical to the laptop copy; the old ones are in the share's
+`pre_selfcontained/`. **Resume here:** the 2002 cloud-water rounding test (#79) runs on satdat1 — Peter starts
+that session (`clw_unrounded.m`, `MatchupDir` option if satdat1 has no local 2002).
+
+**Latest (2026-12-02 14:00 EST, session `53e9bf11`, `cornillon-laptop`, P1173).** The share mounts again from
+.13. #80: the share's 60-column files moved to its `pre_selfcontained/`; the 63-column laptop files are being
+copied and `cmp`-checked (`~/Data/three-way/pcmask1c_derived/copy_share_selfcontained_2026-12-02.txt`). 2002–2010
+are copied and `cmp`-verified (2010 at 22:18 UTC). **2011 failed**: the share dropped during the copy
+(`fchmod failed`), so the share has no `matchups_2011.parquet` at all — only the 60-column one in
+`pre_selfcontained/`. Rerun 2011 alone (cp + cmp from `~/Data/three-way/PCC-matchups_natural_pcmask/`). #79: MODIS − buoy by vapour and cloud water done (`modis_buoy_by_vapor_clw.pdf`:
+M − B cools to about −0.18 K above 0.04 mm cloud water). The 2002 rounding test (`clw_unrounded.m`) is verified
+on 20 orbits but too slow over the VPN. **Resume here:** check the copy log for ten OKs and update
+`ISSUE_ANALYSES/selfcontained_matchups/README.md`; run the 2002 rounding test where Peter says.
+
+**Latest (2026-11-29 22:39 EST, session `eaac935a`, `cornillon-laptop`, P1163).** #79: σ per stored cloud-water value
+(σ_AMSR-E falls from 0.35 to about 0.25 K as cloud water rises; `sigma_by_clw_per_value.pdf`) and σ by vapour within
+15° latitude bands (`sigma_by_vapor_lat.pdf`: σ_AMSR-E falls and σ_MODIS rises with vapour inside every band). Notes
+in `ISSUE_ANALYSES/amsre_water_vapour/README.md`, "Task #79". **Resume here:** when the share mounts, copy the
+63-column files (#80) and run the 2002 cloud-water rounding test (#79, Peter said yes); MODIS − buoy by vapour and
+cloud water (#79).
+
+**Latest (2026-11-29 19:30 EST, session `eaac935a`, `cornillon-laptop`, P1162).** #80: the ten laptop source
+files are now self-contained, with 63 columns (`conv_modis_sst_cs`, `n3x3_nan`, `in_cloudbin`), verified against
+the cached tables. The share copy is still 60 columns: it would not mount; copy and `cmp` when it does.
+#79: three-way σ by vapour done (σ_AMSR-E 0.42 → 0.26 K, σ_MODIS 0.21 → 0.35 K, σ_buoy 0.32 → 0.18 K across the
+vapour deciles; confounded with SST and latitude). **Resume here:** the share copy (#80); Peter's cloud-water grouping
+(#79); Peter's call on a cloud-water rounding test of 2002 (needs the share).
+
+**Latest (2026-11-29 10:50 EST, session `eaac935a`, `cornillon-laptop`, P1155–P1160).** "The current version" now
+has a name, `pcmask1c`, defined in `CLAUDE.md` "The matchup dataset": the ten `PCC-matchups_natural_pcmask` files and
+the manuscript built from them, without the vapour correction. #78 waits on Peter's talk with Chelle Gentemann.
+Task #79 opened: AMSR-E − buoy by vapour (done, 20.2 M rows; lowest decile +0.21 K) and the cloud-water histogram
+(done). **Resume here:** Peter picks a cloud-water grouping from `ISSUE_ANALYSES/amsre_water_vapour/clw_histogram.pdf`;
+then A − B by cloud water, MODIS − buoy, and the three-way σ by vapour and cloud water (#79). Also open: making the ten
+files self-contained (three more columns; about 45 min of runs, not started).
+
+**Latest (2026-11-23 18:49 EST, session `eaac935a`, `cornillon-laptop`, P1148–P1149). Task #75 data in place.**
+The laptop's ten `PCC-matchups_natural_pcmask/matchups_yyyy.parquet` now match the share byte for byte
+(originals in `pre_vapor/`), with all four vapour columns and unchanged row counts. The correction is non-zero
+for 9.9 % of the headline set (mean −0.0055 K), concentrated poleward of 40° (91 % of 60–50°S, mean −0.11 K);
+every row with an AMSR-E SST has one. Numbers in `ISSUE_ANALYSES/amsre_water_vapour/README.md`.
+**Then (P1152):** #78 started: generation `pcmask1v` built and the headline rerun (σ 0.319 / 0.271 / 0.232 K,
+was 0.317 / 0.270 / 0.233). The correction makes AMSR-E 0.12–0.22 K cold against buoys and MODIS below 9 mm,
+where it was within 0.1 K. **Resume here:** #78 is `blocked` on Peter's call (apply, drop, or check Gentemann's
+Eq. 3 first); `ISSUE_ANALYSES/vapor_corrected_regeneration/README.md`. Nothing in the manuscript has changed.
+#75 item (2) is held until #78 settles.
+
+**Latest (2026-11-23 15:28 EST, session `b8c3a886`, `satdat1`). Task #75 extraction and merge done.** The share's ten
+`PCC-matchups_natural_pcmask/matchups_yyyy.parquet` now carry `l2eqa_amsre_water_vapor`,
+`l2eqa_amsre_cloud_liquid_water`, `l2eqa_amsre_vapor_correction` and `l2eqa_amsre_vapor_correction_nearest`
+(originals in `pre_vapor/`; every original column verified identical, row counts unchanged). Split run:
+`satdat1` 2002–2005 and 2008–2009, the laptop 2006–2007 and 2010–2011; every year 0 failed orbits (laptop
+2011 aside: after AMSR-E ended) and checks at the half-step limits. Numbers in
+`ISSUE_ANALYSES/amsre_water_vapour/README.md`, "Run on satdat1". Laptop copies refreshed 2026-11-23 (entry above).
+
+**Latest (2026-11-21 18:19 EST, session `3eea003d`, `cornillon-laptop`, P1107). Brahim's review.**
+The Gentemann (2014) low-vapour correction is applied neither by RSS nor here (D99). Trend paragraph
+added to §6.5 (`%P1107`, #76 `blocked` on Peter's reread). Clipped matchups analysed, not for the
+paper (#77, `ISSUE_ANALYSES/clipped_matchups/`). P1108 (2026-11-22): the correction is to be applied,
+regridded from the native samples, as columns in the matchup files (D100). **Resume here:** the `satdat1`
+run of `extract_amsre_vapor` + `add_vapor_to_matchups` (#75); then #78 (P1110, Peter's go-ahead): a new
+generation in `matchup_source.m`, refresh the laptop copies, regenerate every number with the correction,
+and an old-vs-new headline table; then the clause and the σ-by-vapour analysis.
+
 **Latest (2026-11-05 21:54 EST, session `466d9cfa`, `cornillon-laptop`, P739).** The laptop's
 ten source files are also trimmed to the AMSR-E record (Jul 2002 – Oct 2011; 808,552 Nov–Dec 2011
 rows, without satellite values, moved out; untrimmed file in `pre_trim/`); no paper number changes
@@ -517,6 +588,15 @@ MATLAB project still lists both — see below.
 Owned by the concurrent appendix session; the analysis lane does not write here.
 (Lane names are D12's: `prose` for `LATEX/sections/**`, `analysis` for
 `ISSUE_ANALYSES/**`.)
+
+### Version tagged; σ_AMSR-E wind and SST restructure — Task #82 `doing` (2026-12-06)
+
+A checkpoint of the manuscript is git tag (`ea34fb4`,
+`LATEX/` of 2026-11-23; Overleaf `140a402`). It is not yet labelled in Overleaf's History, which only
+Peter can do in the web interface. After it, for Chelle Gentemann's comment: the abstract's σ_AMSR-E
+sentence reworded (P1190); `sec:results_wind` now covers wind speed and SST, with `fig:sst_wind` moved
+into it; `sec:discussion_aatsr` compares with Tsamalis (2022) Fig. 9 (P1196). **Resume here:** Peter
+reads §6.3 and §7.2 in the PDF.
 
 ### Manuscript review, Round 2 — Task #70 `doing`; Task #71 drafted (2026-11-11)
 
@@ -1805,8 +1885,9 @@ result and handed to the manuscript lane. Run 1 (October) is recorded in
   Class upgraded to MDPI v6.5e (D95). Done: K05 (approved, idea share 70%, marker i1, with its own footnote). Marker labels are
   i/p numbered in approval order for now; renumber in manuscript order when the review is complete.
 
-**Next:** (1) Peter continues through `run2/RANKED.md`, one idea per prompt. (2) When done, renumber the
-markers in manuscript order. (3) The public copy, `three-way_SST_error_analysis_manuscript-public`, is published
+**Review complete (LOG P1119):** 24 contributions are marked, i1–i23 and p1 in manuscript order, each with a
+footnote and an Appendix C entry; K13, K45 and K78 were rejected. **Next:** (1) the appendix paragraph "How the
+shares were estimated" still says P.C. is reconciling the two models' estimates, which is now done. (2) The public copy, `three-way_SST_error_analysis_manuscript-public`, is published
 by `./publish.sh` (D97, D98); before each later publish, read the log text added since the last one and add any
 redactions to `DOCS/public_release/redactions.csv`. After stage 2: a project-independent procedure in `claude-config`, and the LibreChat lessons
 in `DOCS/genai_attribution_procedure.md`.

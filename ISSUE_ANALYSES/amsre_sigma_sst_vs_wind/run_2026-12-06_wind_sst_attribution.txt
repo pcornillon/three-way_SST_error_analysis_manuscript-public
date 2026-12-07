@@ -1,0 +1,20 @@
+=== |lat| < 10 vs |lat| >= 50 ===
+N: equatorial 118068, polar 22673
+mean AMSR-E wind: equatorial 6.78, polar 8.60 m/s
+mean buoy SST:    equatorial 27.43, polar 6.58 degC
+actual sigma_AMSR-E (solved per region): equatorial 0.268, polar 0.420, change +0.152 K
+grid at the means: sigma(Te,We) 0.268, sigma(Tp,Wp) 0.438, change +0.170 K
+  corners: sigma(Te,Wp) 0.283, sigma(Tp,We) 0.419
+wind part +0.017 K, SST part +0.153 K, sum +0.170 K
+fractions of the summed parts: wind 10 %, SST 90 %
+summed parts / actual change: 1.12
+=== 15S-25N vs |lat| >= 40 ===
+N: equatorial 226374, polar 63791
+mean AMSR-E wind: equatorial 6.85, polar 8.37 m/s
+mean buoy SST:    equatorial 27.13, polar 10.43 degC
+actual sigma_AMSR-E (solved per region): equatorial 0.271, polar 0.423, change +0.151 K
+grid at the means: sigma(Te,We) 0.272, sigma(Tp,Wp) 0.422, change +0.149 K
+  corners: sigma(Te,Wp) 0.285, sigma(Tp,We) 0.420
+wind part +0.007 K, SST part +0.143 K, sum +0.149 K
+fractions of the summed parts: wind 5 %, SST 95 %
+summed parts / actual change: 0.99

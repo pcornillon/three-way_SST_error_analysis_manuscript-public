@@ -1,0 +1,12 @@
+started 2026-11-23 19:07 UTC  Dir=/Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask  CodeDir=/Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask/amsre_vapor_sidecars
+2002: verified (56 original columns identical) and replaced; original in /Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask/pre_vapor (1.7 min)
+2003: verified (56 original columns identical) and replaced; original in /Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask/pre_vapor (4.1 min)
+2004: verified (56 original columns identical) and replaced; original in /Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask/pre_vapor (4.8 min)
+2005: verified (56 original columns identical) and replaced; original in /Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask/pre_vapor (7.1 min)
+2006: verified (56 original columns identical) and replaced; original in /Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask/pre_vapor (8.6 min)
+2007: verified (56 original columns identical) and replaced; original in /Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask/pre_vapor (9.1 min)
+2008: verified (56 original columns identical) and replaced; original in /Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask/pre_vapor (11.1 min)
+2009: verified (56 original columns identical) and replaced; original in /Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask/pre_vapor (11.6 min)
+2010: verified (56 original columns identical) and replaced; original in /Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask/pre_vapor (12.9 min)
+2011: verified (56 original columns identical) and replaced; original in /Volumes/MODIS_L2_Orbits/AQUA/PCC-matchups_natural_pcmask/pre_vapor (9.6 min)
+finished 2026-11-23 20:28 UTC exit=0

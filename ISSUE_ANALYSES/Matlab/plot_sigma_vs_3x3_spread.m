@@ -56,8 +56,8 @@ function R = plot_sigma_vs_3x3_spread(varargin)
             'MarkerFaceColor', cl{c}, 'LineWidth', 1.6, 'MarkerSize', 5, 'CapSize', 4);
     end
     grid(ax, 'on');  box(ax, 'on');  set(ax, 'FontSize', 10, 'GridAlpha', 0.15);
-    xlabel(ax, 'Spread of the 3\times3 L2eqa MODIS SST, decile median  [\circC]', 'FontSize', 11);
-    ylabel(ax, 'σ̂  [\circC]', 'FontSize', 11);
+    xlabel(ax, 'Spread of the 3\times3 L2eqa MODIS SST, decile median  [K]', 'FontSize', 11);
+    ylabel(ax, 'σ̂  [K]', 'FontSize', 11);
     legend(ax, h, {'AMSR-E', 'MODIS', 'buoy'}, 'Location', 'northwest', 'Box', 'off');
     hold(ax, 'off');
 
