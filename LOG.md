@@ -3644,3 +3644,11 @@ changed no file in any repo.
   → publish goes ahead without him; borderline calls redacted, not kept (reversible in the next snapshot)
 - ★ **P1215 (P42)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 22:26 CST · Task #84 — no reversals; CC BY 4.0; authors Mazumder and Cornillon; release now
   → `LICENSE` and `.zenodo.json` added to the public copy only (sources in `DOCS/public_release/`); snapshot republished; release waits on Peter switching on Zenodo (no webhook yet)
+- **P1216 (P43)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-07 00:02 CST · Task #84 — where is "GitHub" in Zenodo?
+  → the account menu (top right, under his name) → GitHub; then switch on the public repo
+- ★ **P1217 (P44)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-07 00:08 CST · Task #84 — Zenodo switch on for the public repo (screenshot)
+  → release v1.0; Zenodo DOI 10.5281/zenodo.24917434 (concept 10.5281/zenodo.24917433); DOI in §5 software statement, AI appendix (now the public repo's URL) and the Data Availability Statement
+- ★ **P1218 (P45)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-07 07:44 CST · Task #84 — is the Zenodo matchup deposit (10.5281/zenodo.24208339) the current version?
+  → no: v1.0 of 2026-11-13 = the `pre_vapor/` state (md5 of 2002 identical), 56 of the 63 columns; reproduces the headline exactly (example_headline.m); lacks `conv_modis_sst_cs`, `n3x3_nan`, `in_cloudbin` and the four vapour/cloud-water columns
+- ★ **P1219 (P46)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-07 07:53 CST · Task #84 — matchup deposit to be updated by Arup; what to tell him
+  → `DOCS/zenodo/README.md` and `columns.csv` updated for version 1.1 (63 columns, cloud-edge set, vapour columns not used); public repo republished; upload steps and checksums for Arup

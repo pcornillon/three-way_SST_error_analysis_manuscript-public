@@ -2,15 +2,15 @@
 
 Matchup tables behind
 
-> Mazumder, A., and P. Cornillon, *A Level-2 three-way error analysis of AMSR-E, MODIS, and
+> Mazumder, A., P. Cornillon, B. Boussidi, G. Puggioni and C. Gentemann, *A Level-2 three-way error analysis of AMSR-E, MODIS, and
 > in-situ sea surface temperature observations over the full AMSR-E record*, Remote Sensing,
 > [[CITE: volume, article number, year, DOI of the paper]].
 
-Please cite the paper and this data set ([[CITE: Zenodo DOI of this record]]) if you use the tables.
+Please cite the paper and this data set (doi:10.5281/zenodo.24208338, which resolves to the latest version) if you use the tables.
 
 Contact: Peter Cornillon (pcornillon@uri.edu), Arup Mazumder (arup.mazumder@uri.edu), Graduate
 School of Oceanography, University of Rhode Island.
-Licence: [[WHY: licence for the deposit, e.g. CC BY 4.0]].
+Licence: CC BY 4.0.
 
 ## In one line
 
@@ -22,7 +22,7 @@ paper's estimates.
 
 | File | Contents |
 |---|---|
-| `matchups_2002.parquet` … `matchups_2011.parquet` | one table per calendar year, one row per buoy–AMSR-E–MODIS matchup, 56 columns |
+| `matchups_2002.parquet` … `matchups_2011.parquet` | one table per calendar year, one row per buoy–AMSR-E–MODIS matchup, 63 columns |
 | `columns.csv` | every column: type, units, meaning |
 | `example_headline.py`, `example_headline.m` | read the tables, select the paper's matchups, solve the three-way system |
 | `README.md` | this file |
@@ -45,7 +45,7 @@ The paper analyses the nine complete years September 2002 – August 2011, 75,05
 first row of its Table 1). The tables also hold the four months either side, July–August 2002 and
 September–October 2011, which add 2,121,581 matchups and bring the total to 77,171,957.
 
-The tables are Apache Parquet, about 15 GB in all. They read directly with `pandas.read_parquet`
+The tables are Apache Parquet, about 16 GB in all. They read directly with `pandas.read_parquet`
 (with `pyarrow` installed) in Python, `parquetread` in MATLAB, and `arrow::read_parquet` in R.
 Reading only the columns you need (`columns=` / `SelectedVariableNames`) is much faster, because
 the two 9×9 blocks make up most of each file.
@@ -109,11 +109,35 @@ cascade run with it. Using it in place of the natural-neighbour field (select
 `cascade_stage_nearest == 8`) gives the paper's "Nearest" estimates: N = 494,099,
 `σ̂` = 0.320, 0.270 and 0.232 °C for AMSR-E, MODIS and the buoys.
 
+## The cloud-edge matchups: `in_cloudbin`
+
+The paper's figure of σ against nearby cloud uses a different set from the 495,187: the filter cascade
+run without the 3×3 screen (stage 4), so that matchups next to cloud are kept (the matched cell itself
+must still hold a convolved MODIS value), and without the 3σ clip; the one-per-satellite-cell selection
+(stage 6) is made over all of them, and the one-per-buoy-per-orbit selection (stage 7) within each
+class of `n3x3_nan`, the number of invalid cells in the 3×3 neighbourhood. `in_cloudbin` marks these 1,413,471
+matchups (all within September 2002 – August 2011); group them by `n3x3_nan` to reproduce the figure.
+
+## Version history
+
+- **1.1** (December 2026): seven columns added, so that every table, figure and number of the paper can
+  be built from the tables alone: `conv_modis_sst_cs`, `n3x3_nan`, `in_cloudbin`, and four AMSR-E
+  atmospheric columns, `l2eqa_amsre_water_vapor`, `l2eqa_amsre_cloud_liquid_water`,
+  `l2eqa_amsre_vapor_correction` and `l2eqa_amsre_vapor_correction_nearest`. No existing column or
+  row changed; the results of version 1.0 are reproduced exactly.
+- **1.0** (November 2026): first release, 56 columns.
+
 ## Things to know before using the tables
 
 - **Cool skin.** MODIS gives a skin temperature, AMSR-E a sub-skin one. The paper puts MODIS on the
   sub-skin scale by subtracting ΔT = −0.14 − 0.30 exp(−W/3.7) °C, with W the AMSR-E wind speed in
-  m/s (Donlon et al. 2002): `M = l2eqa_conv_modis_sst − ΔT`. The tables hold the uncorrected value.
+  m/s (Donlon et al. 2002): `M = l2eqa_conv_modis_sst − ΔT`. `conv_modis_sst_cs` holds the corrected
+  value, computed this way for every row; `l2eqa_conv_modis_sst` is the uncorrected one.
+- **The AMSR-E vapour correction is not used by the paper.** `l2eqa_amsre_vapor_correction` (and
+  `…_nearest`) is the low-vapour correction of Gentemann (2014, Eqs. 2–3), to be added to
+  `L2eqa_AMSR_E_SST` (or `…_nearest`) by a user who wants it; the paper's estimates use the RSS v7 SST
+  without it. The vapour, cloud-water and correction columns are NaN where AMSR-E has no value at the
+  cell (about 36 million rows).
 - **Masked AMSR-E values.** `L2eqa_AMSR_E_SST` and `l2eqa_amsre_wind_speed` are NaN unless every RSS
   sample used in the interpolation has proximity confidence 4 (good); `l2eqa_amsre_proximity_mask`
   is 1 where that holds. Rows were kept regardless, so require a finite value.
@@ -147,7 +171,7 @@ bounds AMSR-E [0.241, 0.393], MODIS [0.175, 0.356], buoy [0, 0.310] degC
 ```
 
 The bounds hold whatever the correlation between the AMSR-E and MODIS errors (see the paper,
-Section 6.2 [[WHY: check the section number in the published version]]). The buoy value and its
+Section 6.2). The buoy value and its
 bound include the mismatch between a point measurement and the AMSR-E footprint.
 
 ## Sources

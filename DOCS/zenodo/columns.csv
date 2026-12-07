@@ -55,3 +55,10 @@ SST_In_col_center,int32,—,0-based across-track index of the SST_In centre pixe
 SST_In_dist_km,double,km,Distance from the in-situ report to the SST_In centre pixel; NaN where none was found.
 cascade_stage,uint8,—,"The last stage of the paper's filter cascade (its Table 1) that the matchup survived: 1-8, with 8 = the 495,187 matchups of the paper; 11-18 the same for matchups outside September 2002 - August 2011. See README."
 cascade_stage_nearest,uint8,—,"As cascade_stage, but with L2eqa_AMSR_E_SST_nearest in place of L2eqa_AMSR_E_SST; code 8 = the 494,099 matchups of the paper's Nearest column."
+conv_modis_sst_cs,double,°C,"l2eqa_conv_modis_sst minus the cool-skin difference dT = -0.14 - 0.30 exp(-W/3.7), W = l2eqa_amsre_wind_speed (Donlon et al. 2002): the M of every three-way solution in the paper. Every row."
+n3x3_nan,uint8,—,"Number of invalid 10 km cells (no good 1 km MODIS pixel) in l2eqa_modis_3x3, 0-9. The cloud-edge index of the paper's figure of sigma against nearby cloud."
+in_cloudbin,logical,—,"True for the 1,413,471 matchups behind the paper's cloud-edge figure: the filter cascade without the 3x3 screen and without the clip, one matchup per satellite cell, then one per buoy per orbit within each n3x3_nan class. See README."
+l2eqa_amsre_water_vapor,double,mm,RSS v7 AMSR-E columnar water vapour at the matched 10 km cell. NaN where AMSR-E has no value. Not used by the paper.
+l2eqa_amsre_cloud_liquid_water,double,mm,"RSS v7 AMSR-E cloud liquid water at the matched 10 km cell, stored in 0.01 mm steps. NaN where AMSR-E has no value. Not used by the paper."
+l2eqa_amsre_vapor_correction,double,°C,"The low-vapour correction of Gentemann (2014, Eqs. 2-3), computed on the native AMSR-E samples and interpolated to the cell like L2eqa_AMSR_E_SST; ADD it to L2eqa_AMSR_E_SST. Not applied in the paper."
+l2eqa_amsre_vapor_correction_nearest,double,°C,The same correction for the native AMSR-E sample nearest the cell; ADD it to L2eqa_AMSR_E_SST_nearest. Not applied in the paper.

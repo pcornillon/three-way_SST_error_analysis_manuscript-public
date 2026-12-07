@@ -1,6 +1,6 @@
 # Session log — 2026-11-30_2217_EST
 <!-- session: 53e9bf11-fa52-4960-b920-17dd15f09e58 -->
-Models: claude-opus-5-5 (2026-11-30 – 2026-12-06 EST)
+Models: claude-opus-5-5 (2026-11-30 – 2026-12-07 EST)
 
 Lane: Tasks #79 and #80 — resuming after the NAS share would not mount (session `eaac935a`, P18–P22).
 

@@ -3123,5 +3123,13 @@ comments, Chelle's verbatim draft comment, this session's P39 onward); borderlin
 Peter was offline (P1214). New guard patterns in `patterns.json`. P1215: Peter: no reversals; licence CC BY 4.0; Zenodo
 authors Arup Mazumder and Peter Cornillon (ORCID 0000-0002-7296-3282; Arup's not known); release now. `LICENSE`
 (official legal code) and `.zenodo.json` are added by `public_snapshot.py` to the public copy only, from
-`DOCS/public_release/`. The release waits on Peter switching on the Zenodo integration (no webhook on the repo).
+`DOCS/public_release/`. The release waits on Peter switching on the Zenodo integration (no webhook on the repo). P1217: Peter switched the integration on; release
+`v1.0` of the public repo made 2026-12-07; Zenodo record v1.0, DOI 10.5281/zenodo.24917434 (concept DOI, all
+versions: 10.5281/zenodo.24917433), creators Mazumder and Cornillon, CC BY 4.0. The DOI is in the §5 software
+statement, the AI appendix (whose link pointed at the private repo; now the public one) and the Data Availability
+Statement, tags `%P1217`. Open: Arup's ORCID can be added on Zenodo; a later snapshot needs a new release (new
+version DOI) if the manuscript should cite it. P1218–P1219: the matchup deposit (10.5281/zenodo.24208339)
+is v1.0 of 2026-11-13, the 56-column `pre_vapor/` state; it reproduces the headline, but lacks the seven columns
+added since. Peter: update it; Arup, who owns the record, uploads version 1.1 (README and `columns.csv` updated in
+`DOCS/zenodo/`). Open: the new version DOI into the Data Availability Statement.
 

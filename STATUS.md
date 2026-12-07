@@ -598,9 +598,8 @@ sentence removed); Figure 4 at full width; Hovmöller side panels ticked −60�
 a matchup-count panel; the Conclusions end with a paragraph on the 1 km MODIS problems. Task #84: the
 public repo `three-way_SST_error_analysis_manuscript-public` was re-published from `c8bad80` with rows
 R313–R361 and six new cuts in `DOCS/public_release/`; borderline calls were redacted, not kept, because
-Peter was offline. **Resume here:** Peter answers P1211's asks (licence, Zenodo authors, release timing)
-and switches on the Zenodo integration for the public repo (only he can, as its owner); then
-`.zenodo.json`, the release, and the DOI in the §5 software statement.
+Peter was offline. Public repo archived on Zenodo, release v1.0, DOI 10.5281/zenodo.24917434, now cited in §5, the AI appendix and the
+Data Availability Statement. **Resume here:** nothing waiting on Task #84 except Arup's ORCID on the Zenodo record.
 
 ### Manuscript review, Round 2 — Task #70 `doing`; Task #71 drafted (2026-11-11)
 
