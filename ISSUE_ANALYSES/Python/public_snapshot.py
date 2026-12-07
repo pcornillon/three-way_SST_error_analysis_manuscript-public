@@ -47,6 +47,8 @@ redacted (`DOCS/public_release/`), since they quote it, the publisher's PDF of a
 personal remarks, internal network addresses and private links replaced by bracketed
 placeholders such as `[redacted: personal]`. Nothing about the paper's ideas, processing or
 writing has been removed.
+
+The contents of this public copy are licensed under CC BY 4.0 (`LICENSE`).
 """
 
 
@@ -94,6 +96,10 @@ def main(out):
         if new != txt:
             hits += 1
             open(p, 'w', encoding='utf-8').write(new)
+    # licence and Zenodo metadata of the public copy only (Task #84, LOG P1215): the private repo holds MDPI files
+    import shutil
+    shutil.copy('DOCS/public_release/LICENSE', os.path.join(out, 'LICENSE'))
+    shutil.copy('DOCS/public_release/zenodo.json', os.path.join(out, '.zenodo.json'))
     readme = os.path.join(out, 'README.md')
     lines = open(readme, encoding='utf-8').read().split('\n')
     lines[1:1] = [''] + NOTE.rstrip('\n').split('\n')

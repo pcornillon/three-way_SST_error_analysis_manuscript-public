@@ -3120,5 +3120,8 @@ licence, release, DOI in the §5 software statement) wait on Peter's answers to 
 reviewers read the ~9,800 new lines; rows R313–R361 and six cuts added (co-author/committee and authorship
 deliberation, file-server credentials, the Zoom transcript with Chelle Gentemann, Brahim Boussidi's pasted review
 comments, Chelle's verbatim draft comment, this session's P39 onward); borderline calls redacted, not kept, since
-Peter was offline (P1214). New guard patterns in `patterns.json`.
+Peter was offline (P1214). New guard patterns in `patterns.json`. P1215: Peter: no reversals; licence CC BY 4.0; Zenodo
+authors Arup Mazumder and Peter Cornillon (ORCID 0000-0002-7296-3282; Arup's not known); release now. `LICENSE`
+(official legal code) and `.zenodo.json` are added by `public_snapshot.py` to the public copy only, from
+`DOCS/public_release/`. The release waits on Peter switching on the Zenodo integration (no webhook on the repo).
 

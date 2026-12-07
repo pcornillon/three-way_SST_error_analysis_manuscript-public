@@ -589,14 +589,18 @@ Owned by the concurrent appendix session; the analysis lane does not write here.
 (Lane names are D12's: `prose` for `LATEX/sections/**`, `analysis` for
 `ISSUE_ANALYSES/**`.)
 
-### Version tagged; σ_AMSR-E wind and SST restructure — Task #82 `doing` (2026-12-06)
+### Chelle Gentemann's comments; public repo updated — Tasks #83 and #84 `doing` (2026-12-06)
 
-A checkpoint of the manuscript is git tag (`ea34fb4`,
-`LATEX/` of 2026-11-23; Overleaf `140a402`). It is not yet labelled in Overleaf's History, which only
-Peter can do in the web interface. After it, for Chelle Gentemann's comment: the abstract's σ_AMSR-E
-sentence reworded (P1190); `sec:results_wind` now covers wind speed and SST, with `fig:sst_wind` moved
-into it; `sec:discussion_aatsr` compares with Tsamalis (2022) Fig. 9 (P1196). **Resume here:** Peter
-reads §6.3 and §7.2 in the PDF.
+Task #82 (σ_AMSR-E against wind and SST: ≈90 % of the poleward rise goes with colder water) is `done`;
+the checkpoint before it is git tag `ea34fb4`, still to be labelled in Overleaf's History by Peter.
+Task #83, from the 30 Nov discussion with Chelle Gentemann: Figure 1 now stops at 10 m/s (high-wind
+sentence removed); Figure 4 at full width; Hovmöller side panels ticked −60…60; Figure 6 is 2 × 2 with
+a matchup-count panel; the Conclusions end with a paragraph on the 1 km MODIS problems. Task #84: the
+public repo `three-way_SST_error_analysis_manuscript-public` was re-published from `c8bad80` with rows
+R313–R361 and six new cuts in `DOCS/public_release/`; borderline calls were redacted, not kept, because
+Peter was offline. **Resume here:** Peter answers P1211's asks (licence, Zenodo authors, release timing)
+and switches on the Zenodo integration for the public repo (only he can, as its owner); then
+`.zenodo.json`, the release, and the DOI in the §5 software statement.
 
 ### Manuscript review, Round 2 — Task #70 `doing`; Task #71 drafted (2026-11-11)
 

@@ -3642,3 +3642,5 @@ changed no file in any repo.
   → no: it needs admin rights on the GitHub repo, which only its owner (Peter) has
 - **P1214 (P41)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 19:12 CST · Task #84 — how long will the review take (Peter landing)
   → publish goes ahead without him; borderline calls redacted, not kept (reversible in the next snapshot)
+- ★ **P1215 (P42)** [`2217_cornillon-laptop`](SESSIONS/2026-11-30_2217_EST_cornillon-laptop.md) · 2026-12-06 22:26 CST · Task #84 — no reversals; CC BY 4.0; authors Mazumder and Cornillon; release now
+  → `LICENSE` and `.zenodo.json` added to the public copy only (sources in `DOCS/public_release/`); snapshot republished; release waits on Peter switching on Zenodo (no webhook yet)

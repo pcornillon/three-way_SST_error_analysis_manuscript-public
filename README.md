@@ -11,6 +11,8 @@ personal remarks, internal network addresses and private links replaced by brack
 placeholders such as `[redacted: personal]`. Nothing about the paper's ideas, processing or
 writing has been removed.
 
+The contents of this public copy are licensed under CC BY 4.0 (`LICENSE`).
+
 A Level-2 three-way (triple-collocation) error analysis of sea surface temperature from
 AMSR-E, MODIS and in-situ buoys, over the full AMSR-E record (July 2002 – October 2011).
 The product is a manuscript for MDPI *Remote Sensing*: `LATEX/main.pdf`.

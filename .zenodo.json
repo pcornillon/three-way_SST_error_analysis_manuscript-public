@@ -1,0 +1,12 @@
+{
+  "upload_type": "software",
+  "title": "Working repository for a Level-2 three-way error analysis of AMSR-E, MODIS and in-situ sea surface temperature",
+  "creators": [
+    {"name": "Mazumder, Arup", "affiliation": "Graduate School of Oceanography, University of Rhode Island"},
+    {"name": "Cornillon, Peter", "affiliation": "Graduate School of Oceanography, University of Rhode Island", "orcid": "0000-0002-7296-3282"}
+  ],
+  "description": "<p>The working repository behind the manuscript <i>A Level-2 three-way error analysis of AMSR-E, MODIS, and in-situ sea surface temperature observations over the full AMSR-E record</i> (Mazumder et al., submitted to Remote Sensing). It holds the MATLAB and Python scripts that produce every number and figure in the paper, the notes of each investigation, the project's decision, task and status records, and the session logs of the work, which was carried out with generative AI (Claude Code). The manuscript sources are not included. Some personal remarks, internal addresses and private conversations have been redacted; see README.md.</p>",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": ["sea surface temperature", "triple collocation", "three-way error analysis", "AMSR-E", "MODIS", "drifting buoys", "Level 2", "satellite oceanography"]
+}
